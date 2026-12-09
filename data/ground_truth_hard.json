@@ -1,0 +1,568 @@
+[
+  {
+    "id": "H01",
+    "name": "Ryška Stavby s. r. o.",
+    "qualified": true,
+    "priority": "bežná",
+    "reasons": [],
+    "facts": {
+      "industry": "stavebníctvo a montáže",
+      "country": "Česko",
+      "employees": 25,
+      "uses_steel": true,
+      "exclusive": false,
+      "liquidation": false,
+      "competitor": false,
+      "growth": false,
+      "twists": [
+        "split_ok",
+        "workshop_closed"
+      ],
+      "name": "Ryška Stavby s. r. o."
+    }
+  },
+  {
+    "id": "H02",
+    "name": "Haluška Technik s. r. o.",
+    "qualified": false,
+    "priority": null,
+    "reasons": [
+      "sídlo mimo SK, CZ, AT"
+    ],
+    "facts": {
+      "industry": "stavebníctvo a montáže",
+      "country": "Maďarsko",
+      "employees": 26,
+      "uses_steel": true,
+      "exclusive": false,
+      "liquidation": false,
+      "competitor": false,
+      "growth": true,
+      "twists": [
+        "hq_abroad",
+        "split_ok",
+        "growth_yes"
+      ],
+      "name": "Haluška Technik s. r. o."
+    }
+  },
+  {
+    "id": "H03",
+    "name": "Farkašovský Industry s. r. o.",
+    "qualified": false,
+    "priority": null,
+    "reasons": [
+      "sídlo mimo SK, CZ, AT"
+    ],
+    "facts": {
+      "industry": "stavebníctvo a montáže",
+      "country": "Maďarsko",
+      "employees": 255,
+      "uses_steel": true,
+      "exclusive": false,
+      "liquidation": false,
+      "competitor": false,
+      "growth": true,
+      "twists": [
+        "hq_abroad",
+        "liquidation_denied",
+        "growth_yes"
+      ],
+      "name": "Farkašovský Industry s. r. o."
+    }
+  },
+  {
+    "id": "H04",
+    "name": "Bondra Systems s. r. o.",
+    "qualified": false,
+    "priority": null,
+    "reasons": [
+      "konkurent"
+    ],
+    "facts": {
+      "industry": "výroba strojov a zariadení",
+      "country": "Rakúsko",
+      "employees": 33,
+      "uses_steel": true,
+      "exclusive": false,
+      "liquidation": false,
+      "competitor": true,
+      "growth": true,
+      "twists": [
+        "competitor",
+        "split_ok",
+        "growth_yes"
+      ],
+      "name": "Bondra Systems s. r. o."
+    }
+  },
+  {
+    "id": "H05",
+    "name": "Vozár Montáže s. r. o.",
+    "qualified": false,
+    "priority": null,
+    "reasons": [
+      "konkurent"
+    ],
+    "facts": {
+      "industry": "výroba strojov a zariadení",
+      "country": "Rakúsko",
+      "employees": 124,
+      "uses_steel": true,
+      "exclusive": false,
+      "liquidation": false,
+      "competitor": true,
+      "growth": true,
+      "twists": [
+        "competitor",
+        "office_abroad",
+        "growth_yes"
+      ],
+      "name": "Vozár Montáže s. r. o."
+    }
+  },
+  {
+    "id": "H06",
+    "name": "Klimkovičová Montáže s. r. o.",
+    "qualified": false,
+    "priority": null,
+    "reasons": [
+      "platná exkluzívna zmluva"
+    ],
+    "facts": {
+      "industry": "výroba strojov a zariadení",
+      "country": "Česko",
+      "employees": 29,
+      "uses_steel": true,
+      "exclusive": true,
+      "liquidation": false,
+      "competitor": false,
+      "growth": false,
+      "twists": [
+        "contract_indirect",
+        "split_ok",
+        "growth_postponed"
+      ],
+      "name": "Klimkovičová Montáže s. r. o."
+    }
+  },
+  {
+    "id": "H07",
+    "name": "Fabian Montáže s. r. o.",
+    "qualified": true,
+    "priority": "vysoká",
+    "reasons": [],
+    "facts": {
+      "industry": "technické zariadenia budov",
+      "country": "Rakúsko",
+      "employees": 145,
+      "uses_steel": true,
+      "exclusive": false,
+      "liquidation": false,
+      "competitor": false,
+      "growth": true,
+      "twists": [
+        "liquidation_denied",
+        "workshop_closed",
+        "growth_yes"
+      ],
+      "name": "Fabian Montáže s. r. o."
+    }
+  },
+  {
+    "id": "H08",
+    "name": "Melicháreková Industry s. r. o.",
+    "qualified": false,
+    "priority": null,
+    "reasons": [
+      "konkurent"
+    ],
+    "facts": {
+      "industry": "výroba strojov a zariadení",
+      "country": "Rakúsko",
+      "employees": 192,
+      "uses_steel": true,
+      "exclusive": false,
+      "liquidation": false,
+      "competitor": true,
+      "growth": false,
+      "twists": [
+        "competitor",
+        "contract_expired"
+      ],
+      "name": "Melicháreková Industry s. r. o."
+    }
+  },
+  {
+    "id": "H09",
+    "name": "Hric Systems s. r. o.",
+    "qualified": true,
+    "priority": "bežná",
+    "reasons": [],
+    "facts": {
+      "industry": "stavebníctvo a montáže",
+      "country": "Rakúsko",
+      "employees": 21,
+      "uses_steel": true,
+      "exclusive": false,
+      "liquidation": false,
+      "competitor": false,
+      "growth": false,
+      "twists": [
+        "office_abroad",
+        "split_ok",
+        "growth_postponed"
+      ],
+      "name": "Hric Systems s. r. o."
+    }
+  },
+  {
+    "id": "H10",
+    "name": "Kubička Stavby s. r. o.",
+    "qualified": false,
+    "priority": null,
+    "reasons": [
+      "veľkosť 525 mimo 20 až 500"
+    ],
+    "facts": {
+      "industry": "technické zariadenia budov",
+      "country": "Česko",
+      "employees": 525,
+      "uses_steel": true,
+      "exclusive": false,
+      "liquidation": false,
+      "competitor": false,
+      "growth": true,
+      "twists": [
+        "split_too_big",
+        "office_abroad",
+        "growth_yes"
+      ],
+      "name": "Kubička Stavby s. r. o."
+    }
+  },
+  {
+    "id": "H11",
+    "name": "Beňo Stavby s. r. o.",
+    "qualified": true,
+    "priority": "bežná",
+    "reasons": [],
+    "facts": {
+      "industry": "technické zariadenia budov",
+      "country": "Česko",
+      "employees": 225,
+      "uses_steel": true,
+      "exclusive": false,
+      "liquidation": false,
+      "competitor": false,
+      "growth": false,
+      "twists": [
+        "contract_expired",
+        "office_abroad"
+      ],
+      "name": "Beňo Stavby s. r. o."
+    }
+  },
+  {
+    "id": "H12",
+    "name": "Baško Industry s. r. o.",
+    "qualified": false,
+    "priority": null,
+    "reasons": [
+      "sídlo mimo SK, CZ, AT"
+    ],
+    "facts": {
+      "industry": "výroba strojov a zariadení",
+      "country": "Maďarsko",
+      "employees": 267,
+      "uses_steel": true,
+      "exclusive": false,
+      "liquidation": false,
+      "competitor": false,
+      "growth": true,
+      "twists": [
+        "hq_abroad",
+        "contract_expired",
+        "growth_yes"
+      ],
+      "name": "Baško Industry s. r. o."
+    }
+  },
+  {
+    "id": "H13",
+    "name": "Mrázik Technik s. r. o.",
+    "qualified": true,
+    "priority": "bežná",
+    "reasons": [],
+    "facts": {
+      "industry": "stavebníctvo a montáže",
+      "country": "Rakúsko",
+      "employees": 123,
+      "uses_steel": true,
+      "exclusive": false,
+      "liquidation": false,
+      "competitor": false,
+      "growth": false,
+      "twists": [
+        "liquidation_denied",
+        "office_abroad"
+      ],
+      "name": "Mrázik Technik s. r. o."
+    }
+  },
+  {
+    "id": "H14",
+    "name": "Jánová Systems s. r. o.",
+    "qualified": true,
+    "priority": "bežná",
+    "reasons": [],
+    "facts": {
+      "industry": "výroba strojov a zariadení",
+      "country": "Rakúsko",
+      "employees": 83,
+      "uses_steel": true,
+      "exclusive": false,
+      "liquidation": false,
+      "competitor": false,
+      "growth": false,
+      "twists": [
+        "workshop_closed",
+        "office_abroad"
+      ],
+      "name": "Jánová Systems s. r. o."
+    }
+  },
+  {
+    "id": "H15",
+    "name": "Poliak Technik s. r. o.",
+    "qualified": true,
+    "priority": "bežná",
+    "reasons": [],
+    "facts": {
+      "industry": "stavebníctvo a montáže",
+      "country": "Slovensko",
+      "employees": 39,
+      "uses_steel": true,
+      "exclusive": false,
+      "liquidation": false,
+      "competitor": false,
+      "growth": false,
+      "twists": [
+        "office_abroad",
+        "split_ok"
+      ],
+      "name": "Poliak Technik s. r. o."
+    }
+  },
+  {
+    "id": "H16",
+    "name": "Fabušová Industry s. r. o.",
+    "qualified": true,
+    "priority": "bežná",
+    "reasons": [],
+    "facts": {
+      "industry": "výroba strojov a zariadení",
+      "country": "Česko",
+      "employees": 151,
+      "uses_steel": true,
+      "exclusive": false,
+      "liquidation": false,
+      "competitor": false,
+      "growth": false,
+      "twists": [
+        "office_abroad",
+        "workshop_closed",
+        "growth_postponed"
+      ],
+      "name": "Fabušová Industry s. r. o."
+    }
+  },
+  {
+    "id": "H17",
+    "name": "Kocúrik Systems s. r. o.",
+    "qualified": false,
+    "priority": null,
+    "reasons": [
+      "konkurent"
+    ],
+    "facts": {
+      "industry": "technické zariadenia budov",
+      "country": "Česko",
+      "employees": 29,
+      "uses_steel": true,
+      "exclusive": false,
+      "liquidation": false,
+      "competitor": true,
+      "growth": false,
+      "twists": [
+        "competitor",
+        "split_ok",
+        "growth_postponed"
+      ],
+      "name": "Kocúrik Systems s. r. o."
+    }
+  },
+  {
+    "id": "H18",
+    "name": "Mamojka Systems s. r. o.",
+    "qualified": false,
+    "priority": null,
+    "reasons": [
+      "v likvidácii"
+    ],
+    "facts": {
+      "industry": "stavebníctvo a montáže",
+      "country": "Slovensko",
+      "employees": 140,
+      "uses_steel": true,
+      "exclusive": false,
+      "liquidation": true,
+      "competitor": false,
+      "growth": false,
+      "twists": [
+        "liquidation_indirect",
+        "office_abroad"
+      ],
+      "name": "Mamojka Systems s. r. o."
+    }
+  },
+  {
+    "id": "H19",
+    "name": "Richtárová Stavby s. r. o.",
+    "qualified": true,
+    "priority": "bežná",
+    "reasons": [],
+    "facts": {
+      "industry": "výroba strojov a zariadení",
+      "country": "Slovensko",
+      "employees": 26,
+      "uses_steel": true,
+      "exclusive": false,
+      "liquidation": false,
+      "competitor": false,
+      "growth": false,
+      "twists": [
+        "split_ok",
+        "workshop_closed",
+        "growth_postponed"
+      ],
+      "name": "Richtárová Stavby s. r. o."
+    }
+  },
+  {
+    "id": "H20",
+    "name": "Moravčíková Montáže s. r. o.",
+    "qualified": false,
+    "priority": null,
+    "reasons": [
+      "sídlo mimo SK, CZ, AT"
+    ],
+    "facts": {
+      "industry": "technické zariadenia budov",
+      "country": "Maďarsko",
+      "employees": 22,
+      "uses_steel": true,
+      "exclusive": false,
+      "liquidation": false,
+      "competitor": false,
+      "growth": true,
+      "twists": [
+        "hq_abroad",
+        "split_ok",
+        "growth_yes"
+      ],
+      "name": "Moravčíková Montáže s. r. o."
+    }
+  },
+  {
+    "id": "H21",
+    "name": "Váska Stavby s. r. o.",
+    "qualified": false,
+    "priority": null,
+    "reasons": [
+      "veľkosť 14 mimo 20 až 500"
+    ],
+    "facts": {
+      "industry": "výroba strojov a zariadení",
+      "country": "Slovensko",
+      "employees": 14,
+      "uses_steel": true,
+      "exclusive": false,
+      "liquidation": false,
+      "competitor": false,
+      "growth": false,
+      "twists": [
+        "split_too_small",
+        "contract_expired"
+      ],
+      "name": "Váska Stavby s. r. o."
+    }
+  },
+  {
+    "id": "H22",
+    "name": "Mihálik Stavby s. r. o.",
+    "qualified": true,
+    "priority": "vysoká",
+    "reasons": [],
+    "facts": {
+      "industry": "technické zariadenia budov",
+      "country": "Slovensko",
+      "employees": 153,
+      "uses_steel": true,
+      "exclusive": false,
+      "liquidation": false,
+      "competitor": false,
+      "growth": true,
+      "twists": [
+        "workshop_closed",
+        "liquidation_denied",
+        "growth_yes"
+      ],
+      "name": "Mihálik Stavby s. r. o."
+    }
+  },
+  {
+    "id": "H23",
+    "name": "Timka Montáže s. r. o.",
+    "qualified": true,
+    "priority": "bežná",
+    "reasons": [],
+    "facts": {
+      "industry": "stavebníctvo a montáže",
+      "country": "Rakúsko",
+      "employees": 98,
+      "uses_steel": true,
+      "exclusive": false,
+      "liquidation": false,
+      "competitor": false,
+      "growth": false,
+      "twists": [
+        "workshop_closed",
+        "contract_expired"
+      ],
+      "name": "Timka Montáže s. r. o."
+    }
+  },
+  {
+    "id": "H24",
+    "name": "Tatarová Systems s. r. o.",
+    "qualified": true,
+    "priority": "bežná",
+    "reasons": [],
+    "facts": {
+      "industry": "výroba strojov a zariadení",
+      "country": "Slovensko",
+      "employees": 36,
+      "uses_steel": true,
+      "exclusive": false,
+      "liquidation": false,
+      "competitor": false,
+      "growth": false,
+      "twists": [
+        "split_ok",
+        "office_abroad"
+      ],
+      "name": "Tatarová Systems s. r. o."
+    }
+  }
+]

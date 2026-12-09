@@ -10,7 +10,10 @@ Each agent is one Claude call with structured output (a Pydantic model), so
 the state always holds validated data, not free text. The review loop is
 limited to MAX_ROUNDS.
 
-Run one company:  uv run agents.py L07
+single_agent() is the baseline: one call that reads the profile and the ICP
+and decides at once, with no separate facts step and no review.
+
+Run one company:  uv run agents.py L07      (H01..H24 = the harder set)
 """
 
 import operator
@@ -54,8 +57,11 @@ class Verdict(BaseModel):
 
 
 class Review(BaseModel):
-    decision: Literal["approve", "redo_research", "redo_analysis"]
-    note: str = Field(description="čo je zle a čo opraviť; pri approve krátke potvrdenie")
+    # the note comes first: the model writes its check before it picks a decision.
+    # With the decision first it sometimes returned work and then concluded it was right.
+    note: str = Field(description="kontrola faktov a rozhodnutia; ak niečo nesedí, čo presne opraviť")
+    decision: Literal["approve", "redo_research", "redo_analysis"] = Field(
+        description="approve, ak kontrola nenašla chybu, ktorá mení výsledok")
 
 
 # ---------- shared state ----------
@@ -120,7 +126,8 @@ def reviewer(state: LeadState) -> Command[Literal["researcher", "analyst", "__en
         "Si kontrolór kvality. Porovnaj fakty a rozhodnutie s pôvodným profilom a s ICP. "
         "approve = všetko sedí. redo_research = fakty nezodpovedajú textu (napíš ktoré). "
         "redo_analysis = fakty sedia, ale rozhodnutie podľa ICP je zlé (napíš prečo). "
-        "Neschvaľuj z ohľaduplnosti, ale ani nevracaj kvôli formulácii.",
+        "Prácu vráť len vtedy, keď chyba mení výsledok (kvalifikovaný áno/nie alebo prioritu), "
+        "nie kvôli formulácii dôvodov.",
         f"ICP:\n{ICP}\n\nPROFIL FIRMY:\n{state['profile']}\n\n"
         f"FAKTY:\n{state['facts'].model_dump_json(indent=1)}\n\n"
         f"ROZHODNUTIE:\n{state['verdict'].model_dump_json(indent=1)}",
@@ -129,7 +136,7 @@ def reviewer(state: LeadState) -> Command[Literal["researcher", "analyst", "__en
     rounds = state["rounds"] + 1
     update = {"review": review, "rounds": rounds, "feedback": review.note,
               "tokens_in": t_in, "tokens_out": t_out,
-              "log": [f"reviewer (kolo {rounds}): {review.decision} – {review.note[:90]}"]}
+              "log": [f"reviewer (kolo {rounds}): {review.decision} – {review.note}"]}
     # handoff: the Reviewer decides who continues; after MAX_ROUNDS the last verdict stands
     if review.decision == "approve" or rounds >= MAX_ROUNDS:
         return Command(update=update, goto=END)
@@ -146,8 +153,22 @@ graph.add_edge("analyst", "reviewer")
 app = graph.compile()
 
 
+def load_profile(company_id: str) -> str:
+    folder = "companies_hard" if company_id.startswith("H") else "companies"
+    return Path(f"data/{folder}/{company_id}.md").read_text(encoding="utf-8")
+
+
+def single_agent(company_id: str) -> tuple[Verdict, int, int]:
+    return ask(
+        "Si analytik obchodu. Prečítaj profil firmy a podľa ICP rozhodni, či je lead kvalifikovaný, "
+        "urč prioritu a vymenuj všetky nesplnené pravidlá.",
+        f"ICP:\n{ICP}\n\nPROFIL FIRMY:\n{load_profile(company_id)}",
+        Verdict,
+    )
+
+
 def run_lead(company_id: str) -> LeadState:
-    profile = Path(f"data/companies/{company_id}.md").read_text(encoding="utf-8")
+    profile = load_profile(company_id)
     return app.invoke({"company_id": company_id, "profile": profile, "facts": None, "verdict": None,
                        "review": None, "feedback": "", "rounds": 0, "tokens_in": 0, "tokens_out": 0, "log": []})
 

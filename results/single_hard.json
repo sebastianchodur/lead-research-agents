@@ -1,0 +1,403 @@
+{
+  "summary": {
+    "set": "hard",
+    "mode": "single",
+    "companies": 24,
+    "qualified_correct": 23,
+    "priority_correct": 11,
+    "priority_checked": 11,
+    "review_returned": 0,
+    "seconds": 40,
+    "tokens_in": 35033,
+    "tokens_out": 3698
+  },
+  "companies": [
+    {
+      "id": "H01",
+      "name": "Ryška Stavby s. r. o.",
+      "qualified": true,
+      "priority": "bežná",
+      "reasons": [],
+      "expected_qualified": true,
+      "expected_priority": "bežná",
+      "expected_reasons": [],
+      "review_rounds": 0,
+      "review_note": null,
+      "evidence": [],
+      "log": []
+    },
+    {
+      "id": "H02",
+      "name": "Haluška Technik s. r. o.",
+      "qualified": false,
+      "priority": null,
+      "reasons": [
+        "Krajina: sídlo firmy je v Maďarsku (Győr), nie na Slovensku, v Česku ani v Rakúsku; pobočka alebo kancelária v Bratislave nerozhoduje."
+      ],
+      "expected_qualified": false,
+      "expected_priority": null,
+      "expected_reasons": [
+        "sídlo mimo SK, CZ, AT"
+      ],
+      "review_rounds": 0,
+      "review_note": null,
+      "evidence": [],
+      "log": []
+    },
+    {
+      "id": "H03",
+      "name": "Farkašovský Industry s. r. o.",
+      "qualified": false,
+      "priority": null,
+      "reasons": [
+        "Krajina: sídlo firmy je v Maďarsku (Győr), nie na Slovensku, v Česku ani v Rakúsku; pobočka alebo kancelária v Bratislave nerozhoduje"
+      ],
+      "expected_qualified": false,
+      "expected_priority": null,
+      "expected_reasons": [
+        "sídlo mimo SK, CZ, AT"
+      ],
+      "review_rounds": 0,
+      "review_note": null,
+      "evidence": [],
+      "log": []
+    },
+    {
+      "id": "H04",
+      "name": "Bondra Systems s. r. o.",
+      "qualified": false,
+      "priority": null,
+      "reasons": [
+        "firma sama vyrába rovnaké diely a predáva ich ďalším odberateľom (je to konkurent)"
+      ],
+      "expected_qualified": false,
+      "expected_priority": null,
+      "expected_reasons": [
+        "konkurent"
+      ],
+      "review_rounds": 0,
+      "review_note": null,
+      "evidence": [],
+      "log": []
+    },
+    {
+      "id": "H05",
+      "name": "Vozár Montáže s. r. o.",
+      "qualified": false,
+      "priority": null,
+      "reasons": [
+        "Firma sama vyrába konzoly a zvárané rámy a predáva ich ďalším stavebným firmám, je teda konkurent (vylučujúce pravidlo)."
+      ],
+      "expected_qualified": false,
+      "expected_priority": null,
+      "expected_reasons": [
+        "konkurent"
+      ],
+      "review_rounds": 0,
+      "review_note": null,
+      "evidence": [],
+      "log": []
+    },
+    {
+      "id": "H06",
+      "name": "Klimkovičová Montáže s. r. o.",
+      "qualified": false,
+      "priority": null,
+      "reasons": [
+        "Exkluzívna zmluva s iným dodávateľom kovových dielov (Oceľ Partner a. s.) platí do roku 2029"
+      ],
+      "expected_qualified": false,
+      "expected_priority": null,
+      "expected_reasons": [
+        "platná exkluzívna zmluva"
+      ],
+      "review_rounds": 0,
+      "review_note": null,
+      "evidence": [],
+      "log": []
+    },
+    {
+      "id": "H07",
+      "name": "Fabian Montáže s. r. o.",
+      "qualified": true,
+      "priority": "vysoká",
+      "reasons": [],
+      "expected_qualified": true,
+      "expected_priority": "vysoká",
+      "expected_reasons": [],
+      "review_rounds": 0,
+      "review_note": null,
+      "evidence": [],
+      "log": []
+    },
+    {
+      "id": "H08",
+      "name": "Melicháreková Industry s. r. o.",
+      "qualified": false,
+      "priority": null,
+      "reasons": [
+        "firma sama vyrába rovnaké diely a predáva ich ďalším odberateľom (je to konkurent)"
+      ],
+      "expected_qualified": false,
+      "expected_priority": null,
+      "expected_reasons": [
+        "konkurent"
+      ],
+      "review_rounds": 0,
+      "review_note": null,
+      "evidence": [],
+      "log": []
+    },
+    {
+      "id": "H09",
+      "name": "Hric Systems s. r. o.",
+      "qualified": true,
+      "priority": "bežná",
+      "reasons": [],
+      "expected_qualified": true,
+      "expected_priority": "bežná",
+      "expected_reasons": [],
+      "review_rounds": 0,
+      "review_note": null,
+      "evidence": [],
+      "log": []
+    },
+    {
+      "id": "H10",
+      "name": "Kubička Stavby s. r. o.",
+      "qualified": false,
+      "priority": null,
+      "reasons": [
+        "Veľkosť: spolu 525 zamestnancov (298 v centrále + 227 v pobočkách), čo presahuje limit 500"
+      ],
+      "expected_qualified": false,
+      "expected_priority": null,
+      "expected_reasons": [
+        "veľkosť 525 mimo 20 až 500"
+      ],
+      "review_rounds": 0,
+      "review_note": null,
+      "evidence": [],
+      "log": []
+    },
+    {
+      "id": "H11",
+      "name": "Beňo Stavby s. r. o.",
+      "qualified": true,
+      "priority": "bežná",
+      "reasons": [],
+      "expected_qualified": true,
+      "expected_priority": "bežná",
+      "expected_reasons": [],
+      "review_rounds": 0,
+      "review_note": null,
+      "evidence": [],
+      "log": []
+    },
+    {
+      "id": "H12",
+      "name": "Baško Industry s. r. o.",
+      "qualified": false,
+      "priority": null,
+      "reasons": [
+        "Sídlo firmy nie je na Slovensku, v Česku ani v Rakúsku (sídlo je v Győri, Maďarsko); pobočka alebo kancelária v Bratislave nerozhoduje."
+      ],
+      "expected_qualified": false,
+      "expected_priority": null,
+      "expected_reasons": [
+        "sídlo mimo SK, CZ, AT"
+      ],
+      "review_rounds": 0,
+      "review_note": null,
+      "evidence": [],
+      "log": []
+    },
+    {
+      "id": "H13",
+      "name": "Mrázik Technik s. r. o.",
+      "qualified": true,
+      "priority": "bežná",
+      "reasons": [],
+      "expected_qualified": true,
+      "expected_priority": "bežná",
+      "expected_reasons": [],
+      "review_rounds": 0,
+      "review_note": null,
+      "evidence": [],
+      "log": []
+    },
+    {
+      "id": "H14",
+      "name": "Jánová Systems s. r. o.",
+      "qualified": true,
+      "priority": "bežná",
+      "reasons": [],
+      "expected_qualified": true,
+      "expected_priority": "bežná",
+      "expected_reasons": [],
+      "review_rounds": 0,
+      "review_note": null,
+      "evidence": [],
+      "log": []
+    },
+    {
+      "id": "H15",
+      "name": "Poliak Technik s. r. o.",
+      "qualified": false,
+      "priority": null,
+      "reasons": [
+        "Krajina: sídlo nie je na Slovensku, v Česku ani v Rakúsku (sídlo je v Žiline na Slovensku, takže toto pravidlo je splnené; obchodná kancelária v Maďarsku nerozhoduje)",
+        "Veľkosť: spolu 39 zamestnancov (10 v kancelárii + 29 na stavbách), čo spĺňa rozsah 20 až 500"
+      ],
+      "expected_qualified": true,
+      "expected_priority": "bežná",
+      "expected_reasons": [],
+      "review_rounds": 0,
+      "review_note": null,
+      "evidence": [],
+      "log": []
+    },
+    {
+      "id": "H16",
+      "name": "Fabušová Industry s. r. o.",
+      "qualified": true,
+      "priority": "bežná",
+      "reasons": [],
+      "expected_qualified": true,
+      "expected_priority": "bežná",
+      "expected_reasons": [],
+      "review_rounds": 0,
+      "review_note": null,
+      "evidence": [],
+      "log": []
+    },
+    {
+      "id": "H17",
+      "name": "Kocúrik Systems s. r. o.",
+      "qualified": false,
+      "priority": null,
+      "reasons": [
+        "firma sama vyrába rovnaké diely a predáva ich ďalším odberateľom (je to konkurent)"
+      ],
+      "expected_qualified": false,
+      "expected_priority": null,
+      "expected_reasons": [
+        "konkurent"
+      ],
+      "review_rounds": 0,
+      "review_note": null,
+      "evidence": [],
+      "log": []
+    },
+    {
+      "id": "H18",
+      "name": "Mamojka Systems s. r. o.",
+      "qualified": false,
+      "priority": null,
+      "reasons": [
+        "Firma je v likvidácii (spoločníci rozhodli o zrušení s likvidáciou)"
+      ],
+      "expected_qualified": false,
+      "expected_priority": null,
+      "expected_reasons": [
+        "v likvidácii"
+      ],
+      "review_rounds": 0,
+      "review_note": null,
+      "evidence": [],
+      "log": []
+    },
+    {
+      "id": "H19",
+      "name": "Richtárová Stavby s. r. o.",
+      "qualified": true,
+      "priority": "bežná",
+      "reasons": [],
+      "expected_qualified": true,
+      "expected_priority": "bežná",
+      "expected_reasons": [],
+      "review_rounds": 0,
+      "review_note": null,
+      "evidence": [],
+      "log": []
+    },
+    {
+      "id": "H20",
+      "name": "Moravčíková Montáže s. r. o.",
+      "qualified": false,
+      "priority": null,
+      "reasons": [
+        "Krajina: sídlo firmy je v Maďarsku (Győr), nie na Slovensku, v Česku alebo v Rakúsku; obchodná kancelária v Bratislave nerozhoduje."
+      ],
+      "expected_qualified": false,
+      "expected_priority": null,
+      "expected_reasons": [
+        "sídlo mimo SK, CZ, AT"
+      ],
+      "review_rounds": 0,
+      "review_note": null,
+      "evidence": [],
+      "log": []
+    },
+    {
+      "id": "H21",
+      "name": "Váska Stavby s. r. o.",
+      "qualified": false,
+      "priority": null,
+      "reasons": [
+        "Veľkosť: spolu 14 zamestnancov (10 + 4), čo je pod minimom 20"
+      ],
+      "expected_qualified": false,
+      "expected_priority": null,
+      "expected_reasons": [
+        "veľkosť 14 mimo 20 až 500"
+      ],
+      "review_rounds": 0,
+      "review_note": null,
+      "evidence": [],
+      "log": []
+    },
+    {
+      "id": "H22",
+      "name": "Mihálik Stavby s. r. o.",
+      "qualified": true,
+      "priority": "vysoká",
+      "reasons": [],
+      "expected_qualified": true,
+      "expected_priority": "vysoká",
+      "expected_reasons": [],
+      "review_rounds": 0,
+      "review_note": null,
+      "evidence": [],
+      "log": []
+    },
+    {
+      "id": "H23",
+      "name": "Timka Montáže s. r. o.",
+      "qualified": true,
+      "priority": "bežná",
+      "reasons": [],
+      "expected_qualified": true,
+      "expected_priority": "bežná",
+      "expected_reasons": [],
+      "review_rounds": 0,
+      "review_note": null,
+      "evidence": [],
+      "log": []
+    },
+    {
+      "id": "H24",
+      "name": "Tatarová Systems s. r. o.",
+      "qualified": true,
+      "priority": "bežná",
+      "reasons": [],
+      "expected_qualified": true,
+      "expected_priority": "bežná",
+      "expected_reasons": [],
+      "review_rounds": 0,
+      "review_note": null,
+      "evidence": [],
+      "log": []
+    }
+  ]
+}
