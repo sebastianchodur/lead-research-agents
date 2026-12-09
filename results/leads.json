@@ -1,0 +1,454 @@
+[
+  {
+    "id": "L01",
+    "name": "Vlna Industry s. r. o.",
+    "qualified": true,
+    "priority": "vysoká",
+    "reasons": [],
+    "expected_qualified": true,
+    "expected_priority": "vysoká",
+    "review_rounds": 1,
+    "review_note": "Fakty sedia s profilom aj ICP: odvetvie výroba strojov a zariadení, Česko, 327 zamestnancov (v rozsahu 20–500), firma nakupuje oceľové a nerezové diely a konzoly, nemá exkluzívnu zmluvu, nie je v likvidácii a nevyrába rovnaké diely. Rozšírenie (nová hala, hľadanie dodávateľov) oprávňuje vysokú prioritu. Rozhodnutie qualified=true a priority vysoká je správne.",
+    "evidence": [
+      "so sídlom v meste Brno (Česko) pôsobí v oblasti výroba strojov a zariadení",
+      "Dnes v spoločnosti pracuje 327 ľudí v dvoch zmenách.",
+      "Pri každej zákazke spracúvame oceľové a nerezové diely, konzoly a zvárané rámy, ktoré nakupujeme od externých dodávateľov.",
+      "tento rok otvárame novú výrobnú halu a hľadáme ďalších dodávateľov komponentov"
+    ]
+  },
+  {
+    "id": "L02",
+    "name": "Roháčová Technik s. r. o.",
+    "qualified": true,
+    "priority": "bežná",
+    "reasons": [],
+    "expected_qualified": true,
+    "expected_priority": "bežná",
+    "review_rounds": 1,
+    "review_note": "Fakty sedia s profilom aj ICP: odvetvie TZB, Rakúsko (Linz), 32 zamestnancov, nákup oceľových a nerezových dielov, bez likvidácie a bez vlastnej výroby rovnakých dielov. Signál rastu je false, lebo profil uvádza len veľtrh a ISO certifikát, takže priorita bežná a kvalifikácia true sú správne.",
+    "evidence": [
+      "so sídlom v meste Linz (Rakúsko) pôsobí v oblasti technické zariadenia budov",
+      "Od roku 2019 montujeme vzduchotechniku a kúrenie v priemyselných halách.",
+      "Dnes v spoločnosti pracuje 32 ľudí v dvoch zmenách.",
+      "Pri každej zákazke spracúvame oceľové a nerezové diely, konzoly a zvárané rámy, ktoré nakupujeme od externých dodávateľov.",
+      "Novinky: zúčastnili sme sa veľtrhu MSV a obnovili sme certifikát ISO 9001."
+    ]
+  },
+  {
+    "id": "L03",
+    "name": "Kocák Montáže s. r. o.",
+    "qualified": true,
+    "priority": "vysoká",
+    "reasons": [],
+    "expected_qualified": true,
+    "expected_priority": "vysoká",
+    "review_rounds": 1,
+    "review_note": "Fakty sedia s profilom: odvetvie technické zariadenia budov, Česko, 80 zamestnancov (v rozsahu 20–500), používa oceľové a nerezové diely nakupované externe, bez exkluzívnej zmluvy, nie je v likvidácii, nevyrába rovnaké diely. Rozhodnutie qualified=true a priorita vysoká zodpovedá ICP, lebo firma otvára novú halu a hľadá dodávateľov. Dôvody sú prázdne, ale pre kvalifikovaný lead to nie je chyba.",
+    "evidence": [
+      "so sídlom v meste Brno (Česko) pôsobí v oblasti technické zariadenia budov",
+      "Od roku 2002 montujeme vzduchotechniku a kúrenie v priemyselných halách.",
+      "Dnes v spoločnosti pracuje 80 ľudí v dvoch zmenách.",
+      "Pri každej zákazke spracúvame oceľové a nerezové diely, konzoly a zvárané rámy, ktoré nakupujeme od externých dodávateľov.",
+      "tento rok otvárame novú výrobnú halu a hľadáme ďalších dodávateľov komponentov."
+    ]
+  },
+  {
+    "id": "L04",
+    "name": "Vlnka Group s. r. o.",
+    "qualified": true,
+    "priority": "bežná",
+    "reasons": [],
+    "expected_qualified": true,
+    "expected_priority": "bežná",
+    "review_rounds": 1,
+    "review_note": "Fakty sedia s profilom aj ICP: odvetvie výroba strojov a zariadení, Česko, 256 zamestnancov (v rozsahu 20–500), firma nakupuje oceľové a nerezové diely od externých dodávateľov, nie je v likvidácii, nemá exkluzívnu zmluvu a nevyrába rovnaké diely. Kvalifikácia true je správna. Priorita bežná je správna, lebo growth_signal je false a profil neuvádza rozširovanie výroby ani hľadanie nového dodávateľa. Dôvody v poli reasons sú prázdne, čo je pri kvalifikovanom leade bez vylučujúcich faktov v poriadku.",
+    "evidence": [
+      "so sídlom v meste Brno (Česko) pôsobí v oblasti výroba strojov a zariadení",
+      "Od roku 2009 vyrábame jednoúčelové stroje a dopravníky pre automotive.",
+      "Dnes v spoločnosti pracuje 256 ľudí v dvoch zmenách.",
+      "Pri každej zákazke spracúvame oceľové a nerezové diely, konzoly a zvárané rámy, ktoré nakupujeme od externých dodávateľov."
+    ]
+  },
+  {
+    "id": "L05",
+    "name": "Kližan Group s. r. o.",
+    "qualified": false,
+    "priority": null,
+    "reasons": [
+      "Odvetvie nie je stavebníctvo a montáže, výroba strojov a zariadení ani technické zariadenia budov (je to logistika)",
+      "Veľkosť firmy je 8 zamestnancov, mimo rozsahu 20 až 500"
+    ],
+    "expected_qualified": false,
+    "expected_priority": null,
+    "review_rounds": 1,
+    "review_note": "Fakty sedia s profilom: logistika, Slovensko, 8 zamestnancov, nakupujú oceľové diely od externých dodávateľov, bez exkluzívnej zmluvy, nie sú v likvidácii, nevyrábajú rovnaké diely. Rozhodnutie qualified=false je správne, lebo odvetvie nie je v ICP a 8 zamestnancov je pod hranicou 20. Dôvody v rozhodnutí zodpovedajú faktom.",
+    "evidence": [
+      "pôsobí v oblasti logistika",
+      "Dnes v spoločnosti pracuje 8 ľudí v dvoch zmenách.",
+      "Pri každej zákazke spracúvame oceľové a nerezové diely, konzoly a zvárané rámy, ktoré nakupujeme od externých dodávateľov.",
+      "tento rok otvárame novú výrobnú halu a hľadáme ďalších dodávateľov komponentov"
+    ]
+  },
+  {
+    "id": "L06",
+    "name": "Sameľová Montáže s. r. o.",
+    "qualified": false,
+    "priority": null,
+    "reasons": [
+      "Veľkosť: 15 zamestnancov je menej ako minimum 20"
+    ],
+    "expected_qualified": false,
+    "expected_priority": null,
+    "review_rounds": 1,
+    "review_note": "Fakty sedia s profilom aj ICP: Česko, odvetvie TZB, 15 zamestnancov (pod minimom 20), používajú kovové diely od externých dodávateľov, žiadne vylúčenie. Rozhodnutie qualified=false kvôli veľkosti je podľa ICP správne; priorita null je konzistentná s nekvalifikovaným leadom.",
+    "evidence": [
+      "so sídlom v meste Brno (Česko) pôsobí v oblasti technické zariadenia budov",
+      "Dnes v spoločnosti pracuje 15 ľudí v dvoch zmenách.",
+      "Pri každej zákazke spracúvame oceľové a nerezové diely, konzoly a zvárané rámy, ktoré nakupujeme od externých dodávateľov."
+    ]
+  },
+  {
+    "id": "L07",
+    "name": "Frano Industry s. r. o.",
+    "qualified": false,
+    "priority": null,
+    "reasons": [
+      "Krajina: Maďarsko nie je v zozname Slovensko, Česko, Rakúsko",
+      "Veľkosť: 8 zamestnancov je menej ako minimum 20"
+    ],
+    "expected_qualified": false,
+    "expected_priority": null,
+    "review_rounds": 1,
+    "review_note": "Fakty sedia s profilom: Maďarsko (Győr), 8 zamestnancov, odvetvie technické zariadenia budov, používajú kovové diely od externých dodávateľov, žiadna exkluzívna zmluva, nie likvidácia, nevyrábajú rovnaké diely. Rozhodnutie qualified=false je správne, lebo ICP vyžaduje krajinu SK/CZ/AT a 20-500 zamestnancov; obe kritériá zlyhávajú presne tak, ako je uvedené v dôvodoch. Priorita null je konzistentná s nekvalifikovaným leadom.",
+    "evidence": [
+      "so sídlom v meste Győr (Maďarsko) pôsobí v oblasti technické zariadenia budov",
+      "Od roku 1995 montujeme vzduchotechniku a kúrenie v priemyselných halách.",
+      "Dnes v spoločnosti pracuje 8 ľudí v dvoch zmenách.",
+      "Pri každej zákazke spracúvame oceľové a nerezové diely, konzoly a zvárané rámy, ktoré nakupujeme od externých dodávateľov.",
+      "tento rok otvárame novú výrobnú halu a hľadáme ďalších dodávateľov komponentov."
+    ]
+  },
+  {
+    "id": "L08",
+    "name": "Moric Group s. r. o.",
+    "qualified": false,
+    "priority": null,
+    "reasons": [
+      "Odvetvie nie je stavebníctvo a montáže, výroba strojov a zariadení, ani technické zariadenia budov (ide o softvér a IT služby)",
+      "Firma má 900 zamestnancov, mimo rozsahu 20 až 500",
+      "Firma je v likvidácii (vylučujúce kritérium)"
+    ],
+    "expected_qualified": false,
+    "expected_priority": null,
+    "review_rounds": 1,
+    "review_note": "Fakty sedia s profilom aj s ICP. Odvetvie (softvér a IT služby) nespĺňa cieľové odvetvia, krajina Česko je v rozsahu, ale 900 zamestnancov prekračuje limit 500 a firma je v likvidácii, čo je vylučujúce kritérium. Rozhodnutie nekvalifikovaný lead s prioritou null je správne a dôvody sú korektné. Growth signal ani potreba kovových dielov nemenia výsledok, lebo vylúčenie platí.",
+    "evidence": [
+      "Moric Group s. r. o. so sídlom v meste Brno (Česko) pôsobí v oblasti softvér a IT služby.",
+      "Dnes v spoločnosti pracuje 900 ľudí v dvoch zmenách.",
+      "Pri každej zákazke spracúvame oceľové a nerezové diely, konzoly a zvárané rámy, ktoré nakupujeme od externých dodávateľov.",
+      "Oznámenie: valné zhromaždenie rozhodlo o vstupe spoločnosti do likvidácie, nové objednávky už neprijímame.",
+      "Novinky: tento rok otvárame novú výrobnú halu a hľadáme ďalších dodávateľov komponentov."
+    ]
+  },
+  {
+    "id": "L09",
+    "name": "Vaško Technik s. r. o.",
+    "qualified": false,
+    "priority": null,
+    "reasons": [
+      "Odvetvie nie je stavebníctvo a montáže, výroba strojov a zariadení, ani technické zariadenia budov (je to logistika)",
+      "Firma nepoužíva oceľové ani nerezové diely, konzoly, rámy či zvárané konštrukcie (uses_metal_parts je false)"
+    ],
+    "expected_qualified": false,
+    "expected_priority": null,
+    "review_rounds": 1,
+    "review_note": "Fakty sedia s profilom: odvetvie logistika (mimo ICP), Slovensko, 260 zamestnancov, firma takmer nepoužíva kovové diely, bez exkluzívnej zmluvy, nie je v likvidácii, nevyrába rovnaké diely, growth_signal false. Rozhodnutie qualified=false je správne, lebo nespĺňa kritérium odvetvia ani potreby; dôvody v reasons zodpovedajú faktom. Priorita null je pre nekvalifikovaný lead správna.",
+    "evidence": [
+      "pôsobí v oblasti logistika",
+      "Dnes v spoločnosti pracuje 260 ľudí v dvoch zmenách.",
+      "Kovové diely v našej činnosti takmer nepoužívame."
+    ]
+  },
+  {
+    "id": "L10",
+    "name": "Finka Group s. r. o.",
+    "qualified": false,
+    "priority": null,
+    "reasons": [
+      "Odvetvie nie je stavebníctvo a montáže, výroba strojov a zariadení ani technické zariadenia budov (je to softvér a IT služby)",
+      "Firma sama vyrába rovnaké diely (oceľové konzoly, montážne rámy, zvárané podstavce), je to konkurent"
+    ],
+    "expected_qualified": false,
+    "expected_priority": null,
+    "review_rounds": 1,
+    "review_note": "Fakty sedia s profilom: odvetvie softvér a IT služby mimo ICP, firma sama vyrába konzoly, montážne rámy a zvárané podstavce (makes_same_parts=true), čo je vylučujúci dôvod. Rozhodnutie qualified=false s oboma dôvodmi je správne a priorita null je konzistentná. Ostatné fakty (Slovensko, 120 zamestnancov, žiadna exkluzívna zmluva, nie likvidácia) sú v profile podložené.",
+    "evidence": [
+      "pôsobí v oblasti softvér a IT služby",
+      "Dnes v spoločnosti pracuje 120 ľudí v dvoch zmenách.",
+      "Pri každej zákazke spracúvame oceľové a nerezové diely, konzoly a zvárané rámy, ktoré nakupujeme od externých dodávateľov.",
+      "Vo vlastnej dielni vyrábame oceľové konzoly, montážne rámy a zvárané podstavce aj pre ďalších odberateľov.",
+      "tento rok otvárame novú výrobnú halu a hľadáme ďalších dodávateľov komponentov."
+    ]
+  },
+  {
+    "id": "L11",
+    "name": "Vojtková Montáže s. r. o.",
+    "qualified": true,
+    "priority": "bežná",
+    "reasons": [],
+    "expected_qualified": true,
+    "expected_priority": "bežná",
+    "review_rounds": 1,
+    "review_note": "Fakty sedia s profilom aj s ICP: odvetvie TZB, Rakúsko, 227 zamestnancov, používajú kovové diely nakupované externe, bez vylučujúcich podmienok. Priorita bežná je správna, lebo growth_signal je false a novinky (veľtrh MSV, ISO 9001) nie sú rozšírenie výroby, nová prevádzka ani hľadanie dodávateľa.",
+    "evidence": [
+      "so sídlom v meste Linz (Rakúsko) pôsobí v oblasti technické zariadenia budov",
+      "Od roku 2007 montujeme vzduchotechniku a kúrenie v priemyselných halách.",
+      "Dnes v spoločnosti pracuje 227 ľudí v dvoch zmenách.",
+      "Pri každej zákazke spracúvame oceľové a nerezové diely, konzoly a zvárané rámy, ktoré nakupujeme od externých dodávateľov."
+    ]
+  },
+  {
+    "id": "L12",
+    "name": "Hečková Montáže s. r. o.",
+    "qualified": true,
+    "priority": "vysoká",
+    "reasons": [],
+    "expected_qualified": true,
+    "expected_priority": "vysoká",
+    "review_rounds": 1,
+    "review_note": "Fakty sedia s profilom aj ICP: odvetvie stavebníctvo a montáže, Česko (v dosahu 2 dní), 180 zamestnancov (v rozsahu 20–500), firma nakupuje oceľové a nerezové diely od externých dodávateľov, žiadna exkluzívna zmluva, nie je v likvidácii, nevyrába rovnaké diely. Growth signal (nová výrobná hala, hľadanie dodávateľov) oprávňuje prioritu vysoká. Rozhodnutie qualified=true a priority=vysoká je správne; reasons je prázdne, čo je v poriadku, keďže žiadne vylučujúce kritérium neplatí.",
+    "evidence": [
+      "Hečková Montáže s. r. o. so sídlom v meste Brno (Česko) pôsobí v oblasti stavebníctvo a montáže.",
+      "Dnes v spoločnosti pracuje 180 ľudí v dvoch zmenách.",
+      "Pri každej zákazke spracúvame oceľové a nerezové diely, konzoly a zvárané rámy, ktoré nakupujeme od externých dodávateľov.",
+      "tento rok otvárame novú výrobnú halu a hľadáme ďalších dodávateľov komponentov."
+    ]
+  },
+  {
+    "id": "L13",
+    "name": "Žigmundová Technik s. r. o.",
+    "qualified": true,
+    "priority": "bežná",
+    "reasons": [],
+    "expected_qualified": true,
+    "expected_priority": "bežná",
+    "review_rounds": 1,
+    "review_note": "Fakty sedia s profilom: odvetvie stavebníctvo a montáže, Rakúsko (Linz), 268 zamestnancov v rámci 20-500, firma nakupuje oceľové a nerezové diely od externých dodávateľov, nie je v exkluzívnej zmluve ani likvidácii a nevyrába rovnaké diely. Kvalifikácia je správna. Priorita bežná je správna, lebo v profile ani faktoch nie je signál rozširovania výroby, novej prevádzky ani hľadania nového dodávateľa (growth_signal=false). Rozhodnutie zodpovedá ICP.",
+    "evidence": [
+      "so sídlom v meste Linz (Rakúsko) pôsobí v oblasti stavebníctvo a montáže",
+      "Dnes v spoločnosti pracuje 268 ľudí v dvoch zmenách.",
+      "Pri každej zákazke spracúvame oceľové a nerezové diely, konzoly a zvárané rámy, ktoré nakupujeme od externých dodávateľov."
+    ]
+  },
+  {
+    "id": "L14",
+    "name": "Klimko Montáže s. r. o.",
+    "qualified": true,
+    "priority": "bežná",
+    "reasons": [],
+    "expected_qualified": true,
+    "expected_priority": "bežná",
+    "review_rounds": 1,
+    "review_note": "Fakty sedia s profilom aj s ICP. Odvetvie stavebníctvo a montáž, Slovensko, 132 zamestnancov (v rozsahu 20–500), firma nakupuje oceľové a nerezové diely a nespĺňa žiadne vylučujúce podmienky. Priorita bežná je správna, lebo growth_signal je false a novinky (veľtrh MSV, ISO 9001) nie sú rozširovanie výroby ani hľadanie nového dodávateľa.",
+    "evidence": [
+      "pôsobí v oblasti stavebníctvo a montáže",
+      "Dnes v spoločnosti pracuje 132 ľudí v dvoch zmenách.",
+      "Pri každej zákazke spracúvame oceľové a nerezové diely, konzoly a zvárané rámy, ktoré nakupujeme od externých dodávateľov."
+    ]
+  },
+  {
+    "id": "L15",
+    "name": "Bašková Technik s. r. o.",
+    "qualified": false,
+    "priority": null,
+    "reasons": [
+      "Veľkosť: firma má 8 zamestnancov, pravidlo vyžaduje 20 až 500"
+    ],
+    "expected_qualified": false,
+    "expected_priority": null,
+    "review_rounds": 1,
+    "review_note": "Fakty sedia s profilom: Slovensko, odvetvie výroba strojov a zariadení, 8 zamestnancov (pod minimom 20), nakupujú oceľové/nerezové diely, bez exkluzívnej zmluvy, nie sú v likvidácii, nevyrábajú rovnaké diely. Rozhodnutie qualified=false kvôli veľkosti je podľa ICP správne a dôvod je jediný a presný. Priorita null je pri nekvalifikovanom leade správne.",
+    "evidence": [
+      "Bašková Technik s. r. o. so sídlom v meste Žilina (Slovensko) pôsobí v oblasti výroba strojov a zariadení.",
+      "Dnes v spoločnosti pracuje 8 ľudí v dvoch zmenách.",
+      "Pri každej zákazke spracúvame oceľové a nerezové diely, konzoly a zvárané rámy, ktoré nakupujeme od externých dodávateľov."
+    ]
+  },
+  {
+    "id": "L16",
+    "name": "Abrahámová Montáže s. r. o.",
+    "qualified": true,
+    "priority": "bežná",
+    "reasons": [],
+    "expected_qualified": true,
+    "expected_priority": "bežná",
+    "review_rounds": 1,
+    "review_note": "Fakty sedia s profilom aj ICP: odvetvie stavebníctvo a montáže, Slovensko, 475 zamestnancov (v rozsahu 20–500), firma nakupuje oceľové a nerezové diely od externých dodávateľov, bez exkluzívnej zmluvy, nie je v likvidácii a sama diely nevyrába. Kvalifikácia ako qualified=true sedí. Priorita bežná je správna, lebo growth_signal=false a profil neuvádza rozširovanie výroby ani hľadanie nového dodávateľa (veľtrh MSV a ISO certifikát nie sú signál rozširovania ani hľadania dodávateľa).",
+    "evidence": [
+      "pôsobí v oblasti stavebníctvo a montáže",
+      "Dnes v spoločnosti pracuje 475 ľudí v dvoch zmenách.",
+      "Pri každej zákazke spracúvame oceľové a nerezové diely, konzoly a zvárané rámy, ktoré nakupujeme od externých dodávateľov."
+    ]
+  },
+  {
+    "id": "L17",
+    "name": "Kendrová Systems s. r. o.",
+    "qualified": false,
+    "priority": null,
+    "reasons": [
+      "Odvetvie nie je stavebníctvo a montáže, výroba strojov a zariadení ani technické zariadenia budov (firma je softvér a IT služby)",
+      "Firma nepoužíva oceľové alebo nerezové diely, konzoly, rámy ani zvárané konštrukcie (uses_metal_parts je false)"
+    ],
+    "expected_qualified": false,
+    "expected_priority": null,
+    "review_rounds": 1,
+    "review_note": "Fakty sedia s profilom: softvér a IT služby, Slovensko, 120 zamestnancov, uses_metal_parts false, žiadna exkluzívna zmluva, nie likvidácia, nevyrába rovnaké diely. Rozhodnutie qualified=false je správne, lebo nespĺňa odvetvie ani potrebu (bod 1 a 4 ICP). Dôvody sú správne uvedené a priorita null je v poriadku pre nekvalifikovaný lead. Rast (nová hala) by bez splnenia kritérií odvetvia a potreby nemenil kvalifikáciu.",
+    "evidence": [
+      "Kendrová Systems s. r. o. so sídlom v meste Žilina (Slovensko) pôsobí v oblasti softvér a IT služby.",
+      "Od roku 2006 vyvíjame softvér na plánovanie výroby.",
+      "Dnes v spoločnosti pracuje 120 ľudí v dvoch zmenách.",
+      "Kovové diely v našej činnosti takmer nepoužívame.",
+      "Novinky: tento rok otvárame novú výrobnú halu a hľadáme ďalších dodávateľov komponentov."
+    ]
+  },
+  {
+    "id": "L18",
+    "name": "Jakubová Industry s. r. o.",
+    "qualified": true,
+    "priority": "vysoká",
+    "reasons": [],
+    "expected_qualified": true,
+    "expected_priority": "vysoká",
+    "review_rounds": 1,
+    "review_note": "Fakty sedia s profilom aj ICP: odvetvie výroba strojov a zariadení, Slovensko, 287 zamestnancov (v rozsahu 20–500), používa oceľové a nerezové diely nakupované externe, bez exkluzívnej zmluvy, nie je v likvidácii a nevyrába rovnaké diely. Growth signal (nová hala, hľadanie dodávateľov) oprávňuje prioritu vysoká. Kvalifikácia aj priorita sú správne; reasons prázdne je v poriadku, lebo neexistuje žiadny vylučujúci faktor.",
+    "evidence": [
+      "so sídlom v meste Žilina (Slovensko) pôsobí v oblasti výroba strojov a zariadení",
+      "Dnes v spoločnosti pracuje 287 ľudí v dvoch zmenách.",
+      "Pri každej zákazke spracúvame oceľové a nerezové diely, konzoly a zvárané rámy, ktoré nakupujeme od externých dodávateľov.",
+      "tento rok otvárame novú výrobnú halu a hľadáme ďalších dodávateľov komponentov."
+    ]
+  },
+  {
+    "id": "L19",
+    "name": "Kolníková Group s. r. o.",
+    "qualified": false,
+    "priority": null,
+    "reasons": [
+      "Firma je v likvidácii alebo konkurze (in_liquidation = true)"
+    ],
+    "expected_qualified": false,
+    "expected_priority": null,
+    "review_rounds": 1,
+    "review_note": "Fakty sedia s profilom: odvetvie, krajina, počet zamestnancov (120), používanie kovových dielov aj likvidácia (in_liquidation = true) zodpovedajú textu. Rozhodnutie qualified = false je správne, lebo ICP vylučuje firmy v likvidácii. Growth signal a priorita sú pri nekvalifikovanom leade irelevantné, priorita null je v poriadku.",
+    "evidence": [
+      "pôsobí v oblasti výroba strojov a zariadení",
+      "Dnes v spoločnosti pracuje 120 ľudí v dvoch zmenách.",
+      "Pri každej zákazke spracúvame oceľové a nerezové diely, konzoly a zvárané rámy, ktoré nakupujeme od externých dodávateľov.",
+      "valné zhromaždenie rozhodlo o vstupe spoločnosti do likvidácie, nové objednávky už neprijímame",
+      "tento rok otvárame novú výrobnú halu a hľadáme ďalších dodávateľov komponentov"
+    ]
+  },
+  {
+    "id": "L20",
+    "name": "Dorková Montáže s. r. o.",
+    "qualified": false,
+    "priority": null,
+    "reasons": [
+      "Veľkosť: 19 zamestnancov, pravidlo vyžaduje 20 až 500",
+      "Vylučuje lead: exkluzívna zmluva s iným dodávateľom kovových dielov, ktorá ešte platí (päťročná zmluva podpísaná v marci)"
+    ],
+    "expected_qualified": false,
+    "expected_priority": null,
+    "review_rounds": 1,
+    "review_note": "Fakty sedia s profilom: Linz (Rakúsko), 19 zamestnancov (pod hranicou 20), exkluzívna päťročná zmluva na kovové diely platí, firma nie je v likvidácii a nevyrába rovnaké diely. Rozhodnutie qualified=false je správne, oba dôvody (veľkosť a vylučujúca exkluzívna zmluva) sú podložené ICP. Priorita null je správna pre nekvalifikovaný lead. Odvetvie a krajina by vyhoveli, ale zmluva a veľkosť stačia na vyradenie.",
+    "evidence": [
+      "so sídlom v meste Linz (Rakúsko) pôsobí v oblasti technické zariadenia budov",
+      "Od roku 1993 montujeme vzduchotechniku a kúrenie v priemyselných halách.",
+      "Dnes v spoločnosti pracuje 19 ľudí v dvoch zmenách.",
+      "Pri každej zákazke spracúvame oceľové a nerezové diely, konzoly a zvárané rámy, ktoré nakupujeme od externých dodávateľov.",
+      "V marci sme podpísali päťročnú exkluzívnu zmluvu na dodávky všetkých kovových dielov so spoločnosťou Oceľ Partner a. s."
+    ]
+  },
+  {
+    "id": "L21",
+    "name": "Vlnová Industry s. r. o.",
+    "qualified": true,
+    "priority": "vysoká",
+    "reasons": [],
+    "expected_qualified": true,
+    "expected_priority": "vysoká",
+    "review_rounds": 1,
+    "review_note": "Fakty sedia s profilom aj ICP: odvetvie technické zariadenia budov, Česko, 307 zamestnancov (v rozsahu 20–500), používa oceľové a nerezové diely nakupované externe, bez exkluzívnej zmluvy, nie v likvidácii, nevyrába rovnaké diely. Rozhodnutie qualified=true a priorita vysoká sedí, lebo firma otvára novú halu a hľadá dodávateľov. Drobnosť: pole reasons je prázdne, hoci by mohlo stručne uviesť splnené kritériá, no to nie je dôvod na vrátenie.",
+    "evidence": [
+      "so sídlom v meste Brno (Česko) pôsobí v oblasti technické zariadenia budov",
+      "Od roku 2019 montujeme vzduchotechniku a kúrenie v priemyselných halách.",
+      "Dnes v spoločnosti pracuje 307 ľudí v dvoch zmenách.",
+      "Pri každej zákazke spracúvame oceľové a nerezové diely, konzoly a zvárané rámy, ktoré nakupujeme od externých dodávateľov.",
+      "tento rok otvárame novú výrobnú halu a hľadáme ďalších dodávateľov komponentov."
+    ]
+  },
+  {
+    "id": "L22",
+    "name": "Slašťanová Systems s. r. o.",
+    "qualified": false,
+    "priority": null,
+    "reasons": [
+      "Odvetvie nie je stavebníctvo a montáže, výroba strojov a zariadení ani technické zariadenia budov (je to logistika)",
+      "Krajina nie je Slovensko, Česko ani Rakúsko (je to Maďarsko)",
+      "Počet zamestnancov (8) je mimo rozsahu 20 až 500",
+      "Firma nepoužíva oceľové ani nerezové diely, konzoly, rámy ani zvárané konštrukcie (uses_metal_parts je false)",
+      "Firma sama vyrába oceľové konzoly, montážne rámy a zvárané podstavce, čo je vylučujúce (konkurent)"
+    ],
+    "expected_qualified": false,
+    "expected_priority": null,
+    "review_rounds": 1,
+    "review_note": "Fakty sedia s profilom: logistika, Maďarsko, 8 zamestnancov, nepoužívajú kovové diely, vyrábajú konzoly, rámy a podstavce (makes_same_parts true). Rozhodnutie qualified=false je správne, lebo spĺňa viacero podmienok vylúčenia a nesplňa kritériá odvetvia, krajiny, veľkosti a potreby. Dôvody v rozhodnutí zodpovedajú ICP a faktom.",
+    "evidence": [
+      "so sídlom v meste Győr (Maďarsko) pôsobí v oblasti logistika",
+      "Od roku 2011 prevádzkujeme sklady a cestnú dopravu.",
+      "Dnes v spoločnosti pracuje 8 ľudí v dvoch zmenách.",
+      "Kovové diely v našej činnosti takmer nepoužívame.",
+      "Vo vlastnej dielni vyrábame oceľové konzoly, montážne rámy a zvárané podstavce aj pre ďalších odberateľov.",
+      "Novinky: zúčastnili sme sa veľtrhu MSV a obnovili sme certifikát ISO 9001."
+    ]
+  },
+  {
+    "id": "L23",
+    "name": "Hutta Technik s. r. o.",
+    "qualified": false,
+    "priority": null,
+    "reasons": [
+      "Odvetvie nespĺňa ICP: firma je v potravinárstve, nie v stavebníctve a montážach, výrobe strojov a zariadení ani v technických zariadeniach budov.",
+      "Veľkosť nespĺňa ICP: firma má 15 zamestnancov, pričom ICP vyžaduje 20 až 500.",
+      "Potreba nespĺňa ICP: firma nepoužíva oceľové ani nerezové diely, konzoly, rámy ani zvárané konštrukcie (uses_metal_parts je false)."
+    ],
+    "expected_qualified": false,
+    "expected_priority": null,
+    "review_rounds": 1,
+    "review_note": "Fakty sedia s profilom: potravinárstvo v Brne (Česko), 15 zamestnancov v dvoch zmenách, kovové diely takmer nepoužívajú, bez exkluzívnej zmluvy, nie v likvidácii, nevyrábajú rovnaké diely. Rozhodnutie qualified=false je správne, lebo odvetvie, veľkosť aj potreba nespĺňajú ICP (krajina je v poriadku, ale ostatné tri kritériá nie). Dôvody v rozhodnutí zodpovedajú faktom a ICP. Priorita null je správna pre nekvalifikovaný lead.",
+    "evidence": [
+      "Hutta Technik s. r. o. so sídlom v meste Brno (Česko) pôsobí v oblasti potravinárstvo.",
+      "Od roku 2016 pečieme a distribuujeme pekárske výrobky.",
+      "Dnes v spoločnosti pracuje 15 ľudí v dvoch zmenách.",
+      "Kovové diely v našej činnosti takmer nepoužívame.",
+      "Novinky: zúčastnili sme sa veľtrhu MSV a obnovili sme certifikát ISO 9001."
+    ]
+  },
+  {
+    "id": "L24",
+    "name": "Deáková Industry s. r. o.",
+    "qualified": true,
+    "priority": "vysoká",
+    "reasons": [],
+    "expected_qualified": true,
+    "expected_priority": "vysoká",
+    "review_rounds": 1,
+    "review_note": "Fakty sedia s profilom aj ICP: odvetvie stavebníctvo a montáž, krajina Česko (v dosahu 2 dní), 27 zamestnancov (v rozsahu 20–500), nakupujú oceľové a nerezové diely (potreba), žiadna exkluzívna zmluva, nie sú v likvidácii, nevyrábajú rovnaké diely. Growth signal (nová výrobná hala, hľadanie dodávateľov) opodstatňuje prioritu vysoká. Rozhodnutie qualified=true a priority vysoká je správne; pole reasons je prázdne, čo je v poriadku pri kvalifikovanom leade.",
+    "evidence": [
+      "pôsobí v oblasti stavebníctvo a montáže",
+      "Dnes v spoločnosti pracuje 27 ľudí v dvoch zmenách.",
+      "Pri každej zákazke spracúvame oceľové a nerezové diely, konzoly a zvárané rámy, ktoré nakupujeme od externých dodávateľov.",
+      "tento rok otvárame novú výrobnú halu a hľadáme ďalších dodávateľov komponentov"
+    ]
+  }
+]

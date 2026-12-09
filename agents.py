@@ -1,0 +1,159 @@
+"""
+Lead research with three agents in a LangGraph graph:
+
+  Researcher  reads the company profile and pulls out the facts (with quotes).
+  Analyst     applies the ideal customer profile (icp.md) to those facts.
+  Reviewer    checks both against the original text and either approves the
+              lead or hands it back to the Researcher or the Analyst with a note.
+
+Each agent is one Claude call with structured output (a Pydantic model), so
+the state always holds validated data, not free text. The review loop is
+limited to MAX_ROUNDS.
+
+Run one company:  uv run agents.py L07
+"""
+
+import operator
+import os
+import sys
+from pathlib import Path
+from typing import Annotated, Literal, TypedDict
+
+import anthropic
+from dotenv import load_dotenv
+from langgraph.graph import END, START, StateGraph
+from langgraph.types import Command
+from pydantic import BaseModel, Field
+
+load_dotenv()
+
+MODEL = os.getenv("LLM_MODEL", "claude-haiku-5-5")
+MAX_ROUNDS = 2
+ICP = Path(__file__).with_name("icp.md").read_text(encoding="utf-8")
+client = anthropic.Anthropic()
+
+
+# ---------- what each agent returns ----------
+
+class Facts(BaseModel):
+    industry: str = Field(description="odvetvie firmy vlastnými slovami z profilu")
+    country: str
+    employees: int | None = Field(description="počet zamestnancov, null ak nie je uvedený")
+    uses_metal_parts: bool = Field(description="nakupuje oceľové/nerezové diely, konzoly, rámy")
+    exclusive_supplier_contract: bool
+    in_liquidation: bool
+    makes_same_parts: bool = Field(description="sama vyrába rovnaké kovové diely pre iných (konkurent)")
+    growth_signal: bool = Field(description="rozširuje výrobu, otvára prevádzku alebo hľadá dodávateľa")
+    evidence: list[str] = Field(description="doslovné citáty z profilu, ktoré fakty dokladajú")
+
+
+class Verdict(BaseModel):
+    qualified: bool
+    priority: Literal["vysoká", "bežná"] | None = Field(description="len pre kvalifikované, inak null")
+    reasons: list[str] = Field(description="ktoré pravidlá ICP lead nespĺňa; prázdne ak je kvalifikovaný")
+
+
+class Review(BaseModel):
+    decision: Literal["approve", "redo_research", "redo_analysis"]
+    note: str = Field(description="čo je zle a čo opraviť; pri approve krátke potvrdenie")
+
+
+# ---------- shared state ----------
+
+class LeadState(TypedDict):
+    company_id: str
+    profile: str
+    facts: Facts | None
+    verdict: Verdict | None
+    review: Review | None
+    feedback: str               # note from the Reviewer for the next attempt
+    rounds: int
+    tokens_in: Annotated[int, operator.add]
+    tokens_out: Annotated[int, operator.add]
+    log: Annotated[list[str], operator.add]
+
+
+def ask(system: str, user: str, schema: type[BaseModel]):
+    response = client.messages.parse(
+        model=MODEL,
+        max_tokens=4000,
+        output_config={"effort": "low"},
+        system=system,
+        messages=[{"role": "user", "content": user}],
+        output_format=schema,
+    )
+    return response.parsed_output, response.usage.input_tokens, response.usage.output_tokens
+
+
+def with_feedback(text: str, state: LeadState) -> str:
+    if state["feedback"]:
+        text += f"\n\nPOZNÁMKA OD KONTROLÓRA K PREDCHÁDZAJÚCEMU POKUSU:\n{state['feedback']}"
+    return text
+
+
+# ---------- agents (graph nodes) ----------
+
+def researcher(state: LeadState) -> dict:
+    facts, t_in, t_out = ask(
+        "Si researcher B2B leadov. Z profilu firmy vytiahni fakty. Uvádzaj len to, čo v texte naozaj je, "
+        "a ku každému dôležitému faktu pridaj doslovný citát. Nič neodhaduj.",
+        with_feedback(f"PROFIL FIRMY:\n{state['profile']}", state),
+        Facts,
+    )
+    return {"facts": facts, "tokens_in": t_in, "tokens_out": t_out,
+            "log": [f"researcher: {facts.country}, {facts.employees} ľudí, kovové diely={facts.uses_metal_parts}"]}
+
+
+def analyst(state: LeadState) -> dict:
+    verdict, t_in, t_out = ask(
+        "Si analytik obchodu. Podľa ICP rozhodni, či je lead kvalifikovaný, urč prioritu a vymenuj "
+        "všetky nesplnené pravidlá. Rozhoduj len podľa faktov, ktoré dostaneš.",
+        with_feedback(f"ICP:\n{ICP}\n\nFAKTY O FIRME (JSON):\n{state['facts'].model_dump_json(indent=1)}", state),
+        Verdict,
+    )
+    label = f"ÁNO ({verdict.priority})" if verdict.qualified else "nie: " + "; ".join(verdict.reasons)
+    return {"verdict": verdict, "tokens_in": t_in, "tokens_out": t_out, "log": [f"analyst: {label}"]}
+
+
+def reviewer(state: LeadState) -> Command[Literal["researcher", "analyst", "__end__"]]:
+    review, t_in, t_out = ask(
+        "Si kontrolór kvality. Porovnaj fakty a rozhodnutie s pôvodným profilom a s ICP. "
+        "approve = všetko sedí. redo_research = fakty nezodpovedajú textu (napíš ktoré). "
+        "redo_analysis = fakty sedia, ale rozhodnutie podľa ICP je zlé (napíš prečo). "
+        "Neschvaľuj z ohľaduplnosti, ale ani nevracaj kvôli formulácii.",
+        f"ICP:\n{ICP}\n\nPROFIL FIRMY:\n{state['profile']}\n\n"
+        f"FAKTY:\n{state['facts'].model_dump_json(indent=1)}\n\n"
+        f"ROZHODNUTIE:\n{state['verdict'].model_dump_json(indent=1)}",
+        Review,
+    )
+    rounds = state["rounds"] + 1
+    update = {"review": review, "rounds": rounds, "feedback": review.note,
+              "tokens_in": t_in, "tokens_out": t_out,
+              "log": [f"reviewer (kolo {rounds}): {review.decision} – {review.note[:90]}"]}
+    # handoff: the Reviewer decides who continues; after MAX_ROUNDS the last verdict stands
+    if review.decision == "approve" or rounds >= MAX_ROUNDS:
+        return Command(update=update, goto=END)
+    return Command(update=update, goto="researcher" if review.decision == "redo_research" else "analyst")
+
+
+graph = StateGraph(LeadState)
+graph.add_node("researcher", researcher)
+graph.add_node("analyst", analyst)
+graph.add_node("reviewer", reviewer)
+graph.add_edge(START, "researcher")
+graph.add_edge("researcher", "analyst")
+graph.add_edge("analyst", "reviewer")
+app = graph.compile()
+
+
+def run_lead(company_id: str) -> LeadState:
+    profile = Path(f"data/companies/{company_id}.md").read_text(encoding="utf-8")
+    return app.invoke({"company_id": company_id, "profile": profile, "facts": None, "verdict": None,
+                       "review": None, "feedback": "", "rounds": 0, "tokens_in": 0, "tokens_out": 0, "log": []})
+
+
+if __name__ == "__main__":
+    result = run_lead(sys.argv[1] if len(sys.argv) > 1 else "L01")
+    for line in result["log"]:
+        print(line)
+    print(f"tokeny: vstup {result['tokens_in']}, výstup {result['tokens_out']}")

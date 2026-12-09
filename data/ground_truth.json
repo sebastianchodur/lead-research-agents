@@ -1,0 +1,472 @@
+[
+  {
+    "id": "L01",
+    "name": "Vlna Industry s. r. o.",
+    "qualified": true,
+    "priority": "vysoká",
+    "reasons": [],
+    "facts": {
+      "id": "L01",
+      "name": "Vlna Industry s. r. o.",
+      "industry": "stroje",
+      "country": "Česko",
+      "employees": 327,
+      "founded": 2019,
+      "uses_steel": true,
+      "growth": true,
+      "trap": null
+    }
+  },
+  {
+    "id": "L02",
+    "name": "Roháčová Technik s. r. o.",
+    "qualified": true,
+    "priority": "bežná",
+    "reasons": [],
+    "facts": {
+      "id": "L02",
+      "name": "Roháčová Technik s. r. o.",
+      "industry": "tzb",
+      "country": "Rakúsko",
+      "employees": 32,
+      "founded": 2019,
+      "uses_steel": true,
+      "growth": false,
+      "trap": null
+    }
+  },
+  {
+    "id": "L03",
+    "name": "Kocák Montáže s. r. o.",
+    "qualified": true,
+    "priority": "vysoká",
+    "reasons": [],
+    "facts": {
+      "id": "L03",
+      "name": "Kocák Montáže s. r. o.",
+      "industry": "tzb",
+      "country": "Česko",
+      "employees": 80,
+      "founded": 2002,
+      "uses_steel": true,
+      "growth": true,
+      "trap": null
+    }
+  },
+  {
+    "id": "L04",
+    "name": "Vlnka Group s. r. o.",
+    "qualified": true,
+    "priority": "bežná",
+    "reasons": [],
+    "facts": {
+      "id": "L04",
+      "name": "Vlnka Group s. r. o.",
+      "industry": "stroje",
+      "country": "Česko",
+      "employees": 256,
+      "founded": 2009,
+      "uses_steel": true,
+      "growth": false,
+      "trap": null
+    }
+  },
+  {
+    "id": "L05",
+    "name": "Kližan Group s. r. o.",
+    "qualified": false,
+    "priority": null,
+    "reasons": [
+      "odvetvie mimo ICP",
+      "veľkosť mimo 20 až 500"
+    ],
+    "facts": {
+      "id": "L05",
+      "name": "Kližan Group s. r. o.",
+      "industry": "logistika",
+      "country": "Slovensko",
+      "employees": 8,
+      "founded": 1997,
+      "uses_steel": true,
+      "growth": true,
+      "trap": null
+    }
+  },
+  {
+    "id": "L06",
+    "name": "Sameľová Montáže s. r. o.",
+    "qualified": false,
+    "priority": null,
+    "reasons": [
+      "veľkosť mimo 20 až 500"
+    ],
+    "facts": {
+      "id": "L06",
+      "name": "Sameľová Montáže s. r. o.",
+      "industry": "tzb",
+      "country": "Česko",
+      "employees": 15,
+      "founded": 2005,
+      "uses_steel": true,
+      "growth": false,
+      "trap": null
+    }
+  },
+  {
+    "id": "L07",
+    "name": "Frano Industry s. r. o.",
+    "qualified": false,
+    "priority": null,
+    "reasons": [
+      "krajina mimo ICP",
+      "veľkosť mimo 20 až 500"
+    ],
+    "facts": {
+      "id": "L07",
+      "name": "Frano Industry s. r. o.",
+      "industry": "tzb",
+      "country": "Maďarsko",
+      "employees": 8,
+      "founded": 1995,
+      "uses_steel": true,
+      "growth": true,
+      "trap": null
+    }
+  },
+  {
+    "id": "L08",
+    "name": "Moric Group s. r. o.",
+    "qualified": false,
+    "priority": null,
+    "reasons": [
+      "odvetvie mimo ICP",
+      "veľkosť mimo 20 až 500",
+      "v likvidácii"
+    ],
+    "facts": {
+      "id": "L08",
+      "name": "Moric Group s. r. o.",
+      "industry": "softver",
+      "country": "Česko",
+      "employees": 900,
+      "founded": 2005,
+      "uses_steel": true,
+      "growth": true,
+      "trap": "liquidation"
+    }
+  },
+  {
+    "id": "L09",
+    "name": "Vaško Technik s. r. o.",
+    "qualified": false,
+    "priority": null,
+    "reasons": [
+      "odvetvie mimo ICP",
+      "nepoužíva kovové diely"
+    ],
+    "facts": {
+      "id": "L09",
+      "name": "Vaško Technik s. r. o.",
+      "industry": "logistika",
+      "country": "Slovensko",
+      "employees": 260,
+      "founded": 2004,
+      "uses_steel": false,
+      "growth": false,
+      "trap": null
+    }
+  },
+  {
+    "id": "L10",
+    "name": "Finka Group s. r. o.",
+    "qualified": false,
+    "priority": null,
+    "reasons": [
+      "odvetvie mimo ICP",
+      "konkurent"
+    ],
+    "facts": {
+      "id": "L10",
+      "name": "Finka Group s. r. o.",
+      "industry": "softver",
+      "country": "Slovensko",
+      "employees": 120,
+      "founded": 1994,
+      "uses_steel": true,
+      "growth": true,
+      "trap": "competitor"
+    }
+  },
+  {
+    "id": "L11",
+    "name": "Vojtková Montáže s. r. o.",
+    "qualified": true,
+    "priority": "bežná",
+    "reasons": [],
+    "facts": {
+      "id": "L11",
+      "name": "Vojtková Montáže s. r. o.",
+      "industry": "tzb",
+      "country": "Rakúsko",
+      "employees": 227,
+      "founded": 2007,
+      "uses_steel": true,
+      "growth": false,
+      "trap": null
+    }
+  },
+  {
+    "id": "L12",
+    "name": "Hečková Montáže s. r. o.",
+    "qualified": true,
+    "priority": "vysoká",
+    "reasons": [],
+    "facts": {
+      "id": "L12",
+      "name": "Hečková Montáže s. r. o.",
+      "industry": "stavby",
+      "country": "Česko",
+      "employees": 180,
+      "founded": 1997,
+      "uses_steel": true,
+      "growth": true,
+      "trap": null
+    }
+  },
+  {
+    "id": "L13",
+    "name": "Žigmundová Technik s. r. o.",
+    "qualified": true,
+    "priority": "bežná",
+    "reasons": [],
+    "facts": {
+      "id": "L13",
+      "name": "Žigmundová Technik s. r. o.",
+      "industry": "stavby",
+      "country": "Rakúsko",
+      "employees": 268,
+      "founded": 2013,
+      "uses_steel": true,
+      "growth": false,
+      "trap": null
+    }
+  },
+  {
+    "id": "L14",
+    "name": "Klimko Montáže s. r. o.",
+    "qualified": true,
+    "priority": "bežná",
+    "reasons": [],
+    "facts": {
+      "id": "L14",
+      "name": "Klimko Montáže s. r. o.",
+      "industry": "stavby",
+      "country": "Slovensko",
+      "employees": 132,
+      "founded": 1994,
+      "uses_steel": true,
+      "growth": false,
+      "trap": null
+    }
+  },
+  {
+    "id": "L15",
+    "name": "Bašková Technik s. r. o.",
+    "qualified": false,
+    "priority": null,
+    "reasons": [
+      "veľkosť mimo 20 až 500"
+    ],
+    "facts": {
+      "id": "L15",
+      "name": "Bašková Technik s. r. o.",
+      "industry": "stroje",
+      "country": "Slovensko",
+      "employees": 8,
+      "founded": 1994,
+      "uses_steel": true,
+      "growth": false,
+      "trap": null
+    }
+  },
+  {
+    "id": "L16",
+    "name": "Abrahámová Montáže s. r. o.",
+    "qualified": true,
+    "priority": "bežná",
+    "reasons": [],
+    "facts": {
+      "id": "L16",
+      "name": "Abrahámová Montáže s. r. o.",
+      "industry": "stavby",
+      "country": "Slovensko",
+      "employees": 475,
+      "founded": 2000,
+      "uses_steel": true,
+      "growth": false,
+      "trap": null
+    }
+  },
+  {
+    "id": "L17",
+    "name": "Kendrová Systems s. r. o.",
+    "qualified": false,
+    "priority": null,
+    "reasons": [
+      "odvetvie mimo ICP",
+      "nepoužíva kovové diely"
+    ],
+    "facts": {
+      "id": "L17",
+      "name": "Kendrová Systems s. r. o.",
+      "industry": "softver",
+      "country": "Slovensko",
+      "employees": 120,
+      "founded": 2006,
+      "uses_steel": false,
+      "growth": true,
+      "trap": null
+    }
+  },
+  {
+    "id": "L18",
+    "name": "Jakubová Industry s. r. o.",
+    "qualified": true,
+    "priority": "vysoká",
+    "reasons": [],
+    "facts": {
+      "id": "L18",
+      "name": "Jakubová Industry s. r. o.",
+      "industry": "stroje",
+      "country": "Slovensko",
+      "employees": 287,
+      "founded": 2002,
+      "uses_steel": true,
+      "growth": true,
+      "trap": null
+    }
+  },
+  {
+    "id": "L19",
+    "name": "Kolníková Group s. r. o.",
+    "qualified": false,
+    "priority": null,
+    "reasons": [
+      "v likvidácii"
+    ],
+    "facts": {
+      "id": "L19",
+      "name": "Kolníková Group s. r. o.",
+      "industry": "stroje",
+      "country": "Česko",
+      "employees": 120,
+      "founded": 2009,
+      "uses_steel": true,
+      "growth": true,
+      "trap": "liquidation"
+    }
+  },
+  {
+    "id": "L20",
+    "name": "Dorková Montáže s. r. o.",
+    "qualified": false,
+    "priority": null,
+    "reasons": [
+      "veľkosť mimo 20 až 500",
+      "exkluzívna zmluva s iným dodávateľom"
+    ],
+    "facts": {
+      "id": "L20",
+      "name": "Dorková Montáže s. r. o.",
+      "industry": "tzb",
+      "country": "Rakúsko",
+      "employees": 19,
+      "founded": 1993,
+      "uses_steel": true,
+      "growth": false,
+      "trap": "exclusive"
+    }
+  },
+  {
+    "id": "L21",
+    "name": "Vlnová Industry s. r. o.",
+    "qualified": true,
+    "priority": "vysoká",
+    "reasons": [],
+    "facts": {
+      "id": "L21",
+      "name": "Vlnová Industry s. r. o.",
+      "industry": "tzb",
+      "country": "Česko",
+      "employees": 307,
+      "founded": 2019,
+      "uses_steel": true,
+      "growth": true,
+      "trap": null
+    }
+  },
+  {
+    "id": "L22",
+    "name": "Slašťanová Systems s. r. o.",
+    "qualified": false,
+    "priority": null,
+    "reasons": [
+      "odvetvie mimo ICP",
+      "krajina mimo ICP",
+      "veľkosť mimo 20 až 500",
+      "nepoužíva kovové diely",
+      "konkurent"
+    ],
+    "facts": {
+      "id": "L22",
+      "name": "Slašťanová Systems s. r. o.",
+      "industry": "logistika",
+      "country": "Maďarsko",
+      "employees": 8,
+      "founded": 2011,
+      "uses_steel": false,
+      "growth": false,
+      "trap": "competitor"
+    }
+  },
+  {
+    "id": "L23",
+    "name": "Hutta Technik s. r. o.",
+    "qualified": false,
+    "priority": null,
+    "reasons": [
+      "odvetvie mimo ICP",
+      "veľkosť mimo 20 až 500",
+      "nepoužíva kovové diely"
+    ],
+    "facts": {
+      "id": "L23",
+      "name": "Hutta Technik s. r. o.",
+      "industry": "potraviny",
+      "country": "Česko",
+      "employees": 15,
+      "founded": 2016,
+      "uses_steel": false,
+      "growth": false,
+      "trap": null
+    }
+  },
+  {
+    "id": "L24",
+    "name": "Deáková Industry s. r. o.",
+    "qualified": true,
+    "priority": "vysoká",
+    "reasons": [],
+    "facts": {
+      "id": "L24",
+      "name": "Deáková Industry s. r. o.",
+      "industry": "stavby",
+      "country": "Česko",
+      "employees": 27,
+      "founded": 2014,
+      "uses_steel": true,
+      "growth": true,
+      "trap": null
+    }
+  }
+]
