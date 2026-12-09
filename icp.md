@@ -15,6 +15,8 @@ Modelová výroba s. r. o. je fiktívna strojárska firma. Vyrába oceľové kon
 - firma je v likvidácii alebo konkurze,
 - firma sama vyrába rovnaké diely a predáva ich ďalším odberateľom (je to konkurent).
 
+Vylučujúci dôvod sa počíta, len keď ho zdroj uvádza. Ak web o zmluve, likvidácii alebo vlastnej výrobe mlčí, pravidlo je splnené; obchodník to overí pri prvom kontakte. Neznáme môžu byť len pravidlá 1 až 4.
+
 ## Priorita (len pre kvalifikované leady)
 
 - **vysoká:** firma práve rozširuje výrobu, otvára novú prevádzku alebo hľadá nového dodávateľa (odložený alebo zrušený plán sa nepočíta),

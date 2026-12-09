@@ -1,0 +1,50 @@
+[
+  {
+    "id": "H07",
+    "name": "Fabian Montáže s. r. o.",
+    "path": "fabian-montaze/index.html",
+    "expected": "áno"
+  },
+  {
+    "id": "H22",
+    "name": "Mihálik Stavby s. r. o.",
+    "path": "mihalik-stavby/index.html",
+    "expected": "áno"
+  },
+  {
+    "id": "H15",
+    "name": "Poliak Technik s. r. o.",
+    "path": "poliak-technik/index.html",
+    "expected": "áno"
+  },
+  {
+    "id": "H10",
+    "name": "Kubička Stavby s. r. o.",
+    "path": "kubicka-stavby/index.html",
+    "expected": "nie"
+  },
+  {
+    "id": "H18",
+    "name": "Mamojka Systems s. r. o.",
+    "path": "mamojka-systems/index.html",
+    "expected": "nie"
+  },
+  {
+    "id": "H20",
+    "name": "Moravčíková Montáže s. r. o.",
+    "path": "moravcikova-montaze/index.html",
+    "expected": "nie"
+  },
+  {
+    "id": "H17",
+    "name": "Kocúrik Systems s. r. o.",
+    "path": "kocurik-systems/index.html",
+    "expected": "nie"
+  },
+  {
+    "id": "H23",
+    "name": "Timka Montáže s. r. o.",
+    "path": "timka-montaze/index.html",
+    "expected": "overiť"
+  }
+]

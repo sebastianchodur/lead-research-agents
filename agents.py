@@ -39,19 +39,32 @@ client = anthropic.Anthropic()
 # ---------- what each agent returns ----------
 
 class Facts(BaseModel):
+    company_name: str = Field(description="názov firmy, ako ho uvádza text")
     industry: str = Field(description="odvetvie firmy vlastnými slovami z profilu")
-    country: str
-    employees: int | None = Field(description="počet zamestnancov, null ak nie je uvedený")
-    uses_metal_parts: bool = Field(description="nakupuje oceľové/nerezové diely, konzoly, rámy")
-    exclusive_supplier_contract: bool
-    in_liquidation: bool
+    country: str = Field(description="krajina sídla firmy; 'neuvedené', ak to text neuvádza")
+    employees: int | None = Field(description="počet zamestnancov spolu, null ak nie je uvedený")
+    uses_metal_parts: bool | None = Field(description="nakupuje oceľové/nerezové diely, konzoly, rámy; null ak text mlčí")
+    exclusive_supplier_contract: bool = Field(description="platná exkluzívna zmluva; false, ak text nič také neuvádza")
+    in_liquidation: bool = Field(description="false, ak text nič také neuvádza")
     makes_same_parts: bool = Field(description="sama vyrába rovnaké kovové diely pre iných (konkurent)")
     growth_signal: bool = Field(description="rozširuje výrobu, otvára prevádzku alebo hľadá dodávateľa")
     evidence: list[str] = Field(description="doslovné citáty z profilu, ktoré fakty dokladajú")
 
 
+class Criterion(BaseModel):
+    rule: str = Field(description="krátky názov pravidla z ICP, napr. Odvetvie, Sídlo, Veľkosť, Kovové diely, "
+                                  "Exkluzívna zmluva, Likvidácia, Konkurent")
+    status: Literal["splnené", "nesplnené", "neznáme"] = Field(
+        description="splnené = firma je v poriadku podľa tohto pravidla (pri vylučujúcom pravidle: dôvod nenastal); "
+                    "nesplnené = pravidlo lead vyraďuje (napr. 525 zamestnancov pri limite 500)")
+    detail: str = Field(description="jedna veta, na čom status stojí")
+
+
 class Verdict(BaseModel):
-    qualified: bool
+    # criteria first, decision after: same lesson as with the Reviewer
+    criteria: list[Criterion] = Field(description="každé pravidlo ICP vrátane vylučujúcich, každé raz")
+    qualified: bool = Field(description="true len ak sú všetky kritériá splnené")
+    needs_check: bool = Field(description="true, ak nič nie je nesplnené, ale niektoré kritérium je neznáme")
     priority: Literal["vysoká", "bežná"] | None = Field(description="len pre kvalifikované, inak null")
     reasons: list[str] = Field(description="ktoré pravidlá ICP lead nespĺňa; prázdne ak je kvalifikovaný")
 
@@ -69,6 +82,7 @@ class Review(BaseModel):
 class LeadState(TypedDict):
     company_id: str
     profile: str
+    icp: str                    # rules can be edited in the app, so they travel in the state
     facts: Facts | None
     verdict: Verdict | None
     review: Review | None
@@ -112,12 +126,19 @@ def researcher(state: LeadState) -> dict:
 
 def analyst(state: LeadState) -> dict:
     verdict, t_in, t_out = ask(
-        "Si analytik obchodu. Podľa ICP rozhodni, či je lead kvalifikovaný, urč prioritu a vymenuj "
-        "všetky nesplnené pravidlá. Rozhoduj len podľa faktov, ktoré dostaneš.",
-        with_feedback(f"ICP:\n{ICP}\n\nFAKTY O FIRME (JSON):\n{state['facts'].model_dump_json(indent=1)}", state),
+        "Si analytik obchodu. Pre každé pravidlo ICP urč, či je splnené, nesplnené alebo neznáme, "
+        "potom rozhodni, či je lead kvalifikovaný, urč prioritu a vymenuj nesplnené pravidlá. "
+        "Rozhoduj len podľa faktov, ktoré dostaneš. Chýbajúci údaj je neznámy, nie nesplnený: "
+        "lead bez nesplneného pravidla, ale s neznámym, nie je kvalifikovaný a má needs_check=true.",
+        with_feedback(f"ICP:\n{state['icp']}\n\nFAKTY O FIRME (JSON):\n{state['facts'].model_dump_json(indent=1)}", state),
         Verdict,
     )
-    label = f"ÁNO ({verdict.priority})" if verdict.qualified else "nie: " + "; ".join(verdict.reasons)
+    if verdict.qualified:
+        label = f"ÁNO ({verdict.priority})"
+    elif verdict.needs_check:
+        label = "overiť: " + ", ".join(c.rule for c in verdict.criteria if c.status == "neznáme")
+    else:
+        label = "nie: " + "; ".join(verdict.reasons)
     return {"verdict": verdict, "tokens_in": t_in, "tokens_out": t_out, "log": [f"analyst: {label}"]}
 
 
@@ -127,8 +148,9 @@ def reviewer(state: LeadState) -> Command[Literal["researcher", "analyst", "__en
         "approve = všetko sedí. redo_research = fakty nezodpovedajú textu (napíš ktoré). "
         "redo_analysis = fakty sedia, ale rozhodnutie podľa ICP je zlé (napíš prečo). "
         "Prácu vráť len vtedy, keď chyba mení výsledok (kvalifikovaný áno/nie alebo prioritu), "
-        "nie kvôli formulácii dôvodov.",
-        f"ICP:\n{ICP}\n\nPROFIL FIRMY:\n{state['profile']}\n\n"
+        "nie kvôli formulácii dôvodov. Skontroluj aj, či stav každého kritéria zodpovedá rozhodnutiu: "
+        "nekvalifikovaný lead bez needs_check musí mať aspoň jedno kritérium nesplnené.",
+        f"ICP:\n{state['icp']}\n\nPROFIL FIRMY:\n{state['profile']}\n\n"
         f"FAKTY:\n{state['facts'].model_dump_json(indent=1)}\n\n"
         f"ROZHODNUTIE:\n{state['verdict'].model_dump_json(indent=1)}",
         Review,
@@ -167,10 +189,20 @@ def single_agent(company_id: str) -> tuple[Verdict, int, int]:
     )
 
 
+def initial_state(company_id: str, profile: str, icp: str = ICP) -> LeadState:
+    return {"company_id": company_id, "profile": profile, "icp": icp, "facts": None, "verdict": None,
+            "review": None, "feedback": "", "rounds": 0, "tokens_in": 0, "tokens_out": 0, "log": []}
+
+
+def fit_score(verdict: Verdict) -> int:
+    """Share of ICP rules met, in %. Unknown counts as not met."""
+    if not verdict.criteria:
+        return 0
+    return round(100 * sum(c.status == "splnené" for c in verdict.criteria) / len(verdict.criteria))
+
+
 def run_lead(company_id: str) -> LeadState:
-    profile = load_profile(company_id)
-    return app.invoke({"company_id": company_id, "profile": profile, "facts": None, "verdict": None,
-                       "review": None, "feedback": "", "rounds": 0, "tokens_in": 0, "tokens_out": 0, "log": []})
+    return app.invoke(initial_state(company_id, load_profile(company_id)))
 
 
 if __name__ == "__main__":
