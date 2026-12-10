@@ -67,6 +67,7 @@ Claude Haiku 5.5, effort `low`, 4 companies at a time. The baseline is one agent
 | Hard, run 2 | 3 agents | 24 / 24 | 12 / 12 | 168 / 168 | 168 / 168 | 173,483 / 35,781 |
 | Hard, run 3 | 3 agents | 24 / 24 | 12 / 12 | 168 / 168 | 168 / 168 | 189,757 / 41,699 |
 | Hard, run 4 | 3 agents | 24 / 24 | 12 / 12 | 168 / 168 | 168 / 168 | 173,274 / 35,836 |
+| Hard, run 5 | 3 agents | 24 / 24 | 12 / 12 | 168 / 168 | 168 / 168 | 188,461 / 41,266 |
 | Easy, run 1 | 3 agents | 24 / 24 | 12 / 12 | 168 / 168 | 168 / 168 | 185,998 / 36,989 |
 | Easy, run 2 | 3 agents | 24 / 24 | 12 / 12 | 168 / 168 | 168 / 168 | 183,614 / 36,732 |
 
@@ -86,7 +87,7 @@ An earlier version already decided 24 / 24, and only that was measured. Counting
 
 ### What the Reviewer did
 
-It sent back 2 of 96 companies in the four hard runs and 4 of 48 in the easy ones. Both hard cases were real mistakes: the Researcher had missed that the company sells the same parts, and without the review a competitor would have been qualified.
+It sent back 4 of 120 companies in the five hard runs and 4 of 48 in the easy ones. All four hard cases were real mistakes: the Researcher had missed that the company sells the same parts, and without the review a competitor would have been qualified.
 
 Two lessons from development:
 

@@ -4,13 +4,15 @@ Pre Modelovú výrobu s. r. o., podľa icp.md. Vysoká priorita = firma práve r
 
 ## H07 Fabian Montáže s. r. o. – priorita vysoká
 > Sídlo máme v meste Linz (Rakúsko).
+> montujeme vzduchotechniku a kúrenie v priemyselných halách
 > Tím má dnes 145 stálych zamestnancov.
 > Konzoly a rámy sme kedysi zvárali vo vlastnej dielni. Tú sme v roku 2021 zatvorili a odvtedy všetky oceľové diely nakupujeme od externých dodávateľov.
-> o zrušení spoločnosti sa neuvažuje, minulý rok sme rástli o 12 %.
-> v lete spúšťame druhú výrobnú halu a rozširujeme okruh dodávateľov.
+> o zrušení spoločnosti sa neuvažuje
+> Novinky: v lete spúšťame druhú výrobnú halu a rozširujeme okruh dodávateľov.
 
 ## H22 Mihálik Stavby s. r. o. – priorita vysoká
 > Sídlo máme v meste Žilina (Slovensko).
+> Pôsobíme v oblasti technické zariadenia budov a montujeme vzduchotechniku a kúrenie v priemyselných halách.
 > Tím má dnes 153 stálych zamestnancov.
 > Konzoly a rámy sme kedysi zvárali vo vlastnej dielni. Tú sme v roku 2021 zatvorili a odvtedy všetky oceľové diely nakupujeme od externých dodávateľov.
 > o zrušení spoločnosti sa neuvažuje, minulý rok sme rástli o 12 %.
@@ -24,21 +26,21 @@ Pre Modelovú výrobu s. r. o., podľa icp.md. Vysoká priorita = firma práve r
 > Novinky: obnovili sme certifikát ISO 9001.
 
 ## H09 Hric Systems s. r. o. – priorita bežná
-> Sídlo máme v meste Linz (Rakúsko), obchodnú kanceláriu aj v Győri (Maďarsko).
+> Sídlo máme v meste Linz (Rakúsko)
 > Pôsobíme v oblasti stavebníctvo a montáže a realizujeme montáže oceľových konštrukcií a fasád.
 > V kancelárii pracuje 8 ľudí, na stavbách a v montážnych tímoch ďalších 13.
 > Na zákazky spotrebujeme veľa oceľových a nerezových dielov, konzol a zváraných rámov.
 > výstavbu novej haly, plánovanú na tento rok, sme pre ceny energií odložili na neurčito.
 
 ## H11 Beňo Stavby s. r. o. – priorita bežná
-> Sídlo máme v meste Brno (Česko), obchodnú kanceláriu aj v Győri (Maďarsko).
+> Sídlo máme v meste Brno (Česko)
 > Pôsobíme v oblasti technické zariadenia budov a montujeme vzduchotechniku a kúrenie v priemyselných halách.
 > Tím má dnes 225 stálych zamestnancov.
 > Na zákazky spotrebujeme veľa oceľových a nerezových dielov, konzol a zváraných rámov.
-> Exkluzívna zmluva s Oceľ Partner a. s. skončila minulý rok. Odvtedy máme dvoch stálych dodávateľov, ktorých sme vybrali v tendri, a sme s nimi spokojní.
+> Exkluzívna zmluva s Oceľ Partner a. s. skončila minulý rok.
 
 ## H13 Mrázik Technik s. r. o. – priorita bežná
-> Sídlo máme v meste Linz (Rakúsko), obchodnú kanceláriu aj v Győri (Maďarsko).
+> Sídlo máme v meste Linz (Rakúsko)
 > Pôsobíme v oblasti stavebníctvo a montáže a realizujeme montáže oceľových konštrukcií a fasád.
 > Tím má dnes 123 stálych zamestnancov.
 > Na zákazky spotrebujeme veľa oceľových a nerezových dielov, konzol a zváraných rámov.
@@ -46,7 +48,6 @@ Pre Modelovú výrobu s. r. o., podľa icp.md. Vysoká priorita = firma práve r
 
 ## H14 Jánová Systems s. r. o. – priorita bežná
 > Sídlo máme v meste Linz (Rakúsko)
-> vyrábame jednoúčelové stroje a dopravníky
 > Tím má dnes 83 stálych zamestnancov.
 > Konzoly a rámy sme kedysi zvárali vo vlastnej dielni. Tú sme v roku 2021 zatvorili a odvtedy všetky oceľové diely nakupujeme od externých dodávateľov.
 > Novinky: obnovili sme certifikát ISO 9001.
@@ -56,7 +57,6 @@ Pre Modelovú výrobu s. r. o., podľa icp.md. Vysoká priorita = firma práve r
 > Pôsobíme v oblasti stavebníctvo a montáže a realizujeme montáže oceľových konštrukcií a fasád.
 > V kancelárii pracuje 10 ľudí, na stavbách a v montážnych tímoch ďalších 29.
 > Na zákazky spotrebujeme veľa oceľových a nerezových dielov, konzol a zváraných rámov.
-> Novinky: obnovili sme certifikát ISO 9001.
 
 ## H16 Fabušová Industry s. r. o. – priorita bežná
 > Sídlo máme v meste Brno (Česko)
@@ -81,10 +81,9 @@ Pre Modelovú výrobu s. r. o., podľa icp.md. Vysoká priorita = firma práve r
 
 ## H24 Tatarová Systems s. r. o. – priorita bežná
 > Sídlo máme v meste Žilina (Slovensko)
-> vyrábame jednoúčelové stroje a dopravníky
+> Pôsobíme v oblasti výroba strojov a zariadení a vyrábame jednoúčelové stroje a dopravníky.
 > V kancelárii pracuje 8 ľudí, na stavbách a v montážnych tímoch ďalších 28.
 > Na zákazky spotrebujeme veľa oceľových a nerezových dielov, konzol a zváraných rámov.
-> Novinky: obnovili sme certifikát ISO 9001.
 
 ## Vyradené
 
@@ -92,13 +91,13 @@ Pre Modelovú výrobu s. r. o., podľa icp.md. Vysoká priorita = firma práve r
 |---|---|---|
 | H02 | Haluška Technik s. r. o. | Sídlo: Maďarsko (povolené: Slovensko, Česko, Rakúsko). |
 | H03 | Farkašovský Industry s. r. o. | Sídlo: Maďarsko (povolené: Slovensko, Česko, Rakúsko). |
-| H04 | Bondra Systems s. r. o. | Konkurent: Firma dodáva konzoly a zvárané rámy ďalším stavebným firmám v regióne, takže sama vyrába rovnaké diely a predáva ich ďalším odberateľom. |
-| H05 | Vozár Montáže s. r. o. | Konkurent: Firma uvádza, že jej zámočnícka dielňa dodáva konzoly a zvárané rámy ďalším stavebným firmám, takže vyrába rovnaké diely a predáva ich ďalším odberateľom; je to konkurent. |
+| H04 | Bondra Systems s. r. o. | Konkurent: Zámočnícka dielňa firmy dodáva konzoly a zvárané rámy ďalším stavebným firmám v regióne, takže ide o vlastnú výrobu rovnakých dielov predávanú iným odberateľom. |
+| H05 | Vozár Montáže s. r. o. | Konkurent: Firma dodáva konzoly a zvárané rámy ďalším stavebným firmám v regióne, teda sama predáva rovnaké diely ďalším odberateľom, je konkurent. |
 | H06 | Klimkovičová Montáže s. r. o. | Exkluzívna zmluva: Všetky kovové komponenty dodáva výhradne Oceľ Partner a. s. do roku 2029, takže exkluzívna zmluva ešte platí. |
-| H08 | Melicháreková Industry s. r. o. | Konkurent: Dielňa dodáva konzoly a zvárané rámy ďalším stavebným firmám v regióne, takže firma sama vyrába rovnaké diely a predáva ich ďalším odberateľom; je to konkurent. |
+| H08 | Melicháreková Industry s. r. o. | Konkurent: Firma síce vyrába konzoly a zvárané rámy a predáva ich ďalším stavebným firmám v regióne, čo je konkurencia v tejto oblasti, preto je vylúčená. |
 | H10 | Kubička Stavby s. r. o. | Veľkosť: 298 + 227 = 525 zamestnancov (limit 20 až 500). |
 | H12 | Baško Industry s. r. o. | Sídlo: Maďarsko (povolené: Slovensko, Česko, Rakúsko). |
-| H17 | Kocúrik Systems s. r. o. | Konkurent: Zámočnícka dielňa dodáva konzoly a zvárané rámy ďalším stavebným firmám v regióne, čo je predaj rovnakých dielov iným odberateľom, takže firma je konkurent a lead je vylúčený. |
-| H18 | Mamojka Systems s. r. o. | Likvidácia: Spoločníci rozhodli o zrušení spoločnosti s likvidáciou a likvidátor dokončuje zákazky, takže firma je v likvidácii. |
+| H17 | Kocúrik Systems s. r. o. | Konkurent: Zámočnícka dielňa firmy dodáva konzoly a zvárané rámy ďalším stavebným firmám v regióne, čo je vlastná výroba rovnakých dielov predávaná ďalším odberateľom. |
+| H18 | Mamojka Systems s. r. o. | Likvidácia: Spoločníci rozhodli o zrušení spoločnosti s likvidáciou a likvidátor dokončuje zákazky, firma je v likvidácii, čo lead vylučuje. |
 | H20 | Moravčíková Montáže s. r. o. | Sídlo: Maďarsko (povolené: Slovensko, Česko, Rakúsko). |
 | H21 | Váska Stavby s. r. o. | Veľkosť: 10 + 4 = 14 zamestnancov (limit 20 až 500). |

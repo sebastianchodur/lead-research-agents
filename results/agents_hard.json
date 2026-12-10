@@ -9,14 +9,14 @@
     "facts_correct": 168,
     "rules_correct": 168,
     "checks": 168,
-    "quotes": 128,
+    "quotes": 126,
     "quotes_not_in_text": 0,
-    "review_returned": 0,
+    "review_returned": 2,
     "not_approved": 0,
-    "seconds": 54,
+    "seconds": 59,
     "workers": 4,
-    "tokens_in": 173274,
-    "tokens_out": 35836
+    "tokens_in": 188461,
+    "tokens_out": 41266
   },
   "companies": [
     {
@@ -24,6 +24,8 @@
       "name": "Ryška Stavby s. r. o.",
       "result": "Kvalifikovaný",
       "facts": {
+        "company_name": "Ryška Stavby s. r. o.",
+        "industry": "stavebníctvo a montáže",
         "country": "Česko",
         "employees": 25,
         "uses_metal_parts": true,
@@ -53,11 +55,11 @@
       "missing_quotes": [],
       "review_rounds": 1,
       "approved": true,
-      "review_note": "Fakty sedia s profilom: sídlo Brno (Česko), krajina Česko, zamestnanci 10 a 15, odvetvie stavebníctvo a montáže, používanie oceľových dielov a žiadny signál rastu ani vlastnej výroby. Exkluzívna zmluva a likvidácia nie sú v zdroji uvedené, takže pravidlá platia podľa ICP. Výsledok Kvalifikovaný a priorita bežná zodpovedajú pravidlám, pretože chýba signál rozširovania a 25 zamestnancov je v rozsahu 20 až 500.",
+      "review_note": "Fakty sedia s profilom: odvetvie stavebníctvo a montáže, sídlo Brno (Česko), 10 + 15 = 25 zamestnancov, používa oceľové diely a dielňa sa zatvorila v roku 2021, takže nie je konkurent. Exkluzívna zmluva a likvidácia nie sú v zdroji uvedené, preto sú splnené. Growth_signal false je správne, certifikát ISO 9001 nie je rozširovanie výroby. Priorita bežná zodpovedá ICP. Stavy pravidiel aj výsledok Kvalifikovaný sú v súlade s ICP.",
       "log": [
         "researcher: Česko, 10+15 ľudí, kovové diely=True",
         "analyst: Kvalifikovaný (priorita bežná)",
-        "reviewer (kolo 1): approve – Fakty sedia s profilom: sídlo Brno (Česko), krajina Česko, zamestnanci 10 a 15, odvetvie stavebníctvo a montáže, používanie oceľových dielov a žiadny signál rastu ani vlastnej výroby. Exkluzívna zmluva a likvidácia nie sú v zdroji uvedené, takže pravidlá platia podľa ICP. Výsledok Kvalifikovaný a priorita bežná zodpovedajú pravidlám, pretože chýba signál rozširovania a 25 zamestnancov je v rozsahu 20 až 500."
+        "reviewer (kolo 1): approve – Fakty sedia s profilom: odvetvie stavebníctvo a montáže, sídlo Brno (Česko), 10 + 15 = 25 zamestnancov, používa oceľové diely a dielňa sa zatvorila v roku 2021, takže nie je konkurent. Exkluzívna zmluva a likvidácia nie sú v zdroji uvedené, preto sú splnené. Growth_signal false je správne, certifikát ISO 9001 nie je rozširovanie výroby. Priorita bežná zodpovedá ICP. Stavy pravidiel aj výsledok Kvalifikovaný sú v súlade s ICP."
       ],
       "qualified": true,
       "priority": "bežná",
@@ -65,14 +67,16 @@
       "expected_qualified": true,
       "expected_priority": "bežná",
       "expected_reasons": [],
-      "tokens_in": 7118,
-      "tokens_out": 1231
+      "tokens_in": 7110,
+      "tokens_out": 1156
     },
     {
       "id": "H02",
       "name": "Haluška Technik s. r. o.",
       "result": "Vyradený",
       "facts": {
+        "company_name": "Haluška Technik s. r. o.",
+        "industry": "stavebníctvo a montáže; montáže oceľových konštrukcií a fasád",
         "country": "Maďarsko",
         "employees": 26,
         "uses_metal_parts": true,
@@ -102,11 +106,11 @@
       "missing_quotes": [],
       "review_rounds": 1,
       "approved": true,
-      "review_note": "Fakty sedia s profilom: sídlo Győr (Maďarsko), 14+12 zamestnancov, odvetvie a kovové diely potvrdené, exkluzívna zmluva, likvidácia a konkurent sú null (zdroj nič neuvádza). Rozhodnutie Vyradený kvôli krajine Maďarsko je podľa ICP správne, sídlo rozhoduje, obchodná kancelária v Bratislave nie. Priorita je null, čo zodpovedá nekvalifikovanému leadu. Stavy pravidiel sú v súlade s ICP.",
+      "review_note": "Kontrola faktov a pravidiel nenašla chybu. Sídlo Győr (Maďarsko) a krajina Maďarsko zodpovedajú profilu, 14 + 12 = 26 zamestnancov je správne, uses_metal_parts a growth_signal sedia na citáty z profilu a citáty sú v texte doslova. Pravidlo Sídlo je správne nesplnené, lead je preto vyradený a priorita je správne prázdna. Exkluzívna zmluva, likvidácia a konkurent sú správne splnené, lebo zdroj o nich mlčí.",
       "log": [
         "researcher: Maďarsko, 14+12 ľudí, kovové diely=True",
         "analyst: Vyradený: Sídlo",
-        "reviewer (kolo 1): approve – Fakty sedia s profilom: sídlo Győr (Maďarsko), 14+12 zamestnancov, odvetvie a kovové diely potvrdené, exkluzívna zmluva, likvidácia a konkurent sú null (zdroj nič neuvádza). Rozhodnutie Vyradený kvôli krajine Maďarsko je podľa ICP správne, sídlo rozhoduje, obchodná kancelária v Bratislave nie. Priorita je null, čo zodpovedá nekvalifikovanému leadu. Stavy pravidiel sú v súlade s ICP."
+        "reviewer (kolo 1): approve – Kontrola faktov a pravidiel nenašla chybu. Sídlo Győr (Maďarsko) a krajina Maďarsko zodpovedajú profilu, 14 + 12 = 26 zamestnancov je správne, uses_metal_parts a growth_signal sedia na citáty z profilu a citáty sú v texte doslova. Pravidlo Sídlo je správne nesplnené, lead je preto vyradený a priorita je správne prázdna. Exkluzívna zmluva, likvidácia a konkurent sú správne splnené, lebo zdroj o nich mlčí."
       ],
       "qualified": false,
       "priority": null,
@@ -118,14 +122,16 @@
       "expected_reasons": [
         "sídlo mimo SK, CZ, AT"
       ],
-      "tokens_in": 7143,
-      "tokens_out": 924
+      "tokens_in": 7139,
+      "tokens_out": 1361
     },
     {
       "id": "H03",
       "name": "Farkašovský Industry s. r. o.",
       "result": "Vyradený",
       "facts": {
+        "company_name": "Farkašovský Industry s. r. o.",
+        "industry": "stavebníctvo a montáže",
         "country": "Maďarsko",
         "employees": 255,
         "uses_metal_parts": true,
@@ -147,7 +153,7 @@
       "wrong_rules": [],
       "evidence": [
         "Sídlo máme v Győri (Maďarsko), obchodnú kanceláriu aj v Bratislave.",
-        "realizujeme montáže oceľových konštrukcií a fasád",
+        "Pôsobíme v oblasti stavebníctvo a montáže a realizujeme montáže oceľových konštrukcií a fasád.",
         "Tím má dnes 255 stálych zamestnancov.",
         "Na zákazky spotrebujeme veľa oceľových a nerezových dielov, konzol a zváraných rámov.",
         "o zrušení spoločnosti sa neuvažuje, minulý rok sme rástli o 12 %.",
@@ -156,11 +162,11 @@
       "missing_quotes": [],
       "review_rounds": 1,
       "approved": true,
-      "review_note": "Fakty aj stavy pravidiel sedia s profilom a ICP. Sídlo Maďarsko je správne nesplnené, veľkosť 255 zamestnancov je v limite, likvidácia, exkluzívna zmluva a konkurent sú správne splnené, lead je správne vyradený a priorita je null.",
+      "review_note": "Fakty sedia s profilom: odvetvie stavebníctvo a montáže, sídlo Győr v Maďarsku, 255 zamestnancov, používanie oceľových a nerezových dielov, nie v likvidácii, bez vlastnej výroby a bez exkluzívnej zmluvy uvedenej v zdroji. Stavy pravidiel sú správne podľa ICP: sídlo v Maďarsku je nesplnené, pobočka v Bratislave nerozhoduje, ostatné pravidlá sú splnené, výsledok Vyradený a priorita null sú v súlade s ICP.",
       "log": [
         "researcher: Maďarsko, 255 ľudí, kovové diely=True",
         "analyst: Vyradený: Sídlo",
-        "reviewer (kolo 1): approve – Fakty aj stavy pravidiel sedia s profilom a ICP. Sídlo Maďarsko je správne nesplnené, veľkosť 255 zamestnancov je v limite, likvidácia, exkluzívna zmluva a konkurent sú správne splnené, lead je správne vyradený a priorita je null."
+        "reviewer (kolo 1): approve – Fakty sedia s profilom: odvetvie stavebníctvo a montáže, sídlo Győr v Maďarsku, 255 zamestnancov, používanie oceľových a nerezových dielov, nie v likvidácii, bez vlastnej výroby a bez exkluzívnej zmluvy uvedenej v zdroji. Stavy pravidiel sú správne podľa ICP: sídlo v Maďarsku je nesplnené, pobočka v Bratislave nerozhoduje, ostatné pravidlá sú splnené, výsledok Vyradený a priorita null sú v súlade s ICP."
       ],
       "qualified": false,
       "priority": null,
@@ -172,14 +178,16 @@
       "expected_reasons": [
         "sídlo mimo SK, CZ, AT"
       ],
-      "tokens_in": 7163,
-      "tokens_out": 1106
+      "tokens_in": 7188,
+      "tokens_out": 1349
     },
     {
       "id": "H04",
       "name": "Bondra Systems s. r. o.",
       "result": "Vyradený",
       "facts": {
+        "company_name": "Bondra Systems s. r. o.",
+        "industry": "výroba strojov a zariadení, jednoúčelové stroje a dopravníky",
         "country": "Rakúsko",
         "employees": 33,
         "uses_metal_parts": true,
@@ -205,35 +213,40 @@
         "V kancelárii pracuje 13 ľudí, na stavbách a v montážnych tímoch ďalších 20.",
         "Na zákazky spotrebujeme veľa oceľových a nerezových dielov, konzol a zváraných rámov.",
         "Naša zámočnícka dielňa dodáva konzoly a zvárané rámy aj ďalším stavebným firmám v regióne.",
-        "v lete spúšťame druhú výrobnú halu a rozširujeme okruh dodávateľov."
+        "v lete spúšťame druhú výrobnú halu a rozširujeme okruh dodávateľov"
       ],
       "missing_quotes": [],
-      "review_rounds": 1,
+      "review_rounds": 2,
       "approved": true,
-      "review_note": "Fakty sedia s profilom firmy aj s ICP. Odvetvie, sídlo Rakúsko, 13 + 20 = 33 zamestnancov, používanie kovových dielov, vlastná výroba a predaj konzol a rámov ďalším firmám aj rast (druhá výrobná hala) majú oporu v texte. Exkluzívna zmluva a likvidácia sú null, lebo zdroj o nich mlčí. Stav Konkurent nesplnené a výsledok Vyradený zodpovedajú pravidlám, priorita null je správne pre nekvalifikovaný lead.",
+      "review_note": "Fakty sedia s profilom: sídlo Linz (Rakúsko), 13+20 zamestnancov, výroba strojov a zariadení, spotreba oceľových a nerezových dielov, vlastná dielňa predáva konzoly a rámy iným firmám, rast (druhá hala). Pravidlo Konkurent je vyhodnotené správne ako nesplnené, lebo zdroj uvádza vlastnú výrobu rovnakých dielov predávanú ďalším odberateľom. Výsledok Vyradený a priorita null sú v súlade s ICP. Citáty sú prázdne a evidence zodpovedá textu. Chyba nebola nájdená.",
       "log": [
         "researcher: Rakúsko, 13+20 ľudí, kovové diely=True",
+        "analyst: Kvalifikovaný (priorita vysoká)",
+        "reviewer (kolo 1): redo_research – Fakt makes_same_parts je null, hoci text uvádza, že zámočnícka dielňa dodáva konzoly a zvárané rámy ďalším stavebným firmám v regióne. To je vlastná výroba rovnakých dielov predávaná ďalším odberateľom, čo je podľa ICP vylučujúci dôvod (konkurent). Treba nastaviť makes_same_parts na true, pravidlo Konkurent zmeniť na nesplnené a výsledok prehodnotiť, lead teda nie je kvalifikovaný a priorita sa neuvádza. Ostatné fakty (odvetvie, Rakúsko, 13 + 20 = 33 zamestnancov, kovové diely, growth_signal) sedia s textom.",
+        "researcher: Rakúsko, 13+20 ľudí, kovové diely=True",
         "analyst: Vyradený: Konkurent",
-        "reviewer (kolo 1): approve – Fakty sedia s profilom firmy aj s ICP. Odvetvie, sídlo Rakúsko, 13 + 20 = 33 zamestnancov, používanie kovových dielov, vlastná výroba a predaj konzol a rámov ďalším firmám aj rast (druhá výrobná hala) majú oporu v texte. Exkluzívna zmluva a likvidácia sú null, lebo zdroj o nich mlčí. Stav Konkurent nesplnené a výsledok Vyradený zodpovedajú pravidlám, priorita null je správne pre nekvalifikovaný lead."
+        "reviewer (kolo 2): approve – Fakty sedia s profilom: sídlo Linz (Rakúsko), 13+20 zamestnancov, výroba strojov a zariadení, spotreba oceľových a nerezových dielov, vlastná dielňa predáva konzoly a rámy iným firmám, rast (druhá hala). Pravidlo Konkurent je vyhodnotené správne ako nesplnené, lebo zdroj uvádza vlastnú výrobu rovnakých dielov predávanú ďalším odberateľom. Výsledok Vyradený a priorita null sú v súlade s ICP. Citáty sú prázdne a evidence zodpovedá textu. Chyba nebola nájdená."
       ],
       "qualified": false,
       "priority": null,
       "reasons": [
-        "Konkurent: Firma dodáva konzoly a zvárané rámy ďalším stavebným firmám v regióne, takže sama vyrába rovnaké diely a predáva ich ďalším odberateľom."
+        "Konkurent: Zámočnícka dielňa firmy dodáva konzoly a zvárané rámy ďalším stavebným firmám v regióne, takže ide o vlastnú výrobu rovnakých dielov predávanú iným odberateľom."
       ],
       "expected_qualified": false,
       "expected_priority": null,
       "expected_reasons": [
         "konkurent"
       ],
-      "tokens_in": 7268,
-      "tokens_out": 2000
+      "tokens_in": 15131,
+      "tokens_out": 4550
     },
     {
       "id": "H05",
       "name": "Vozár Montáže s. r. o.",
       "result": "Vyradený",
       "facts": {
+        "company_name": "Vozár Montáže s. r. o.",
+        "industry": "výroba strojov a zariadení (jednoúčelové stroje a dopravníky)",
         "country": "Rakúsko",
         "employees": 124,
         "uses_metal_parts": true,
@@ -255,7 +268,6 @@
       "wrong_rules": [],
       "evidence": [
         "Sídlo máme v meste Linz (Rakúsko)",
-        "Pôsobíme v oblasti výroba strojov a zariadení a vyrábame jednoúčelové stroje a dopravníky.",
         "Tím má dnes 124 stálych zamestnancov.",
         "Na zákazky spotrebujeme veľa oceľových a nerezových dielov, konzol a zváraných rámov.",
         "Naša zámočnícka dielňa dodáva konzoly a zvárané rámy aj ďalším stavebným firmám v regióne.",
@@ -264,30 +276,32 @@
       "missing_quotes": [],
       "review_rounds": 1,
       "approved": true,
-      "review_note": "Fakty sedia s profilom: sídlo Linz (Rakúsko), 124 zamestnancov, odvetvie výroba strojov, oceľové a nerezové diely a rast (druhá hala, nový okruh dodávateľov) sú v texte. Citáty v evidencii existujú. Exkluzívna zmluva a likvidácia sú null, lebo zdroj o nich mlčí, takže pravidlá sú správne splnené. Pravidlo Konkurent je správne nesplnené, lebo zámočnícka dielňa dodáva konzoly a zvárané rámy ďalším stavebným firmám. Výsledok Vyradený a priorita null sú v súlade s ICP.",
+      "review_note": "Fakty sedia s profilom: odvetvie, krajina Rakúsko (sídlo Linz), 124 zamestnancov, oceľové a nerezové diely, nulové polia pre zmluvu a likvidáciu a growth_signal zodpovedajú textu. Pravidlá sedia s ICP: konkurent je nesplnený, lebo firma dodáva konzoly a rámy ďalším stavebným firmám. Ostatné pravidlá sú splnené, pretože zdroj zmluvu a likvidáciu nespomína. Vyradený lead nemá prioritu, čo je správne.",
       "log": [
         "researcher: Rakúsko, 124 ľudí, kovové diely=True",
         "analyst: Vyradený: Konkurent",
-        "reviewer (kolo 1): approve – Fakty sedia s profilom: sídlo Linz (Rakúsko), 124 zamestnancov, odvetvie výroba strojov, oceľové a nerezové diely a rast (druhá hala, nový okruh dodávateľov) sú v texte. Citáty v evidencii existujú. Exkluzívna zmluva a likvidácia sú null, lebo zdroj o nich mlčí, takže pravidlá sú správne splnené. Pravidlo Konkurent je správne nesplnené, lebo zámočnícka dielňa dodáva konzoly a zvárané rámy ďalším stavebným firmám. Výsledok Vyradený a priorita null sú v súlade s ICP."
+        "reviewer (kolo 1): approve – Fakty sedia s profilom: odvetvie, krajina Rakúsko (sídlo Linz), 124 zamestnancov, oceľové a nerezové diely, nulové polia pre zmluvu a likvidáciu a growth_signal zodpovedajú textu. Pravidlá sedia s ICP: konkurent je nesplnený, lebo firma dodáva konzoly a rámy ďalším stavebným firmám. Ostatné pravidlá sú splnené, pretože zdroj zmluvu a likvidáciu nespomína. Vyradený lead nemá prioritu, čo je správne."
       ],
       "qualified": false,
       "priority": null,
       "reasons": [
-        "Konkurent: Firma uvádza, že jej zámočnícka dielňa dodáva konzoly a zvárané rámy ďalším stavebným firmám, takže vyrába rovnaké diely a predáva ich ďalším odberateľom; je to konkurent."
+        "Konkurent: Firma dodáva konzoly a zvárané rámy ďalším stavebným firmám v regióne, teda sama predáva rovnaké diely ďalším odberateľom, je konkurent."
       ],
       "expected_qualified": false,
       "expected_priority": null,
       "expected_reasons": [
         "konkurent"
       ],
-      "tokens_in": 7308,
-      "tokens_out": 2132
+      "tokens_in": 7175,
+      "tokens_out": 1794
     },
     {
       "id": "H06",
       "name": "Klimkovičová Montáže s. r. o.",
       "result": "Vyradený",
       "facts": {
+        "company_name": "Klimkovičová Montáže s. r. o.",
+        "industry": "výroba strojov a zariadení",
         "country": "Česko",
         "employees": 29,
         "uses_metal_parts": true,
@@ -318,11 +332,11 @@
       "missing_quotes": [],
       "review_rounds": 1,
       "approved": true,
-      "review_note": "Fakty sedia s profilom: sídlo Česko, odvetvie výroba strojov, 13+16 zamestnancov, exkluzívna zmluva do 2029 platí, growth_signal false (odložená hala sa správne nepočíta). Stavy pravidiel sú správne: exkluzívna zmluva nesplnená vylučuje lead, likvidácia a konkurent sú splnené, lebo zdroj mlčí. Výsledok Vyradený a priorita null sú v súlade s ICP.",
+      "review_note": "Fakty sedia s profilom: názov, odvetvie, sídlo Brno/Česko, 13 + 16 zamestnancov, kovové diely, exkluzívna zmluva do roku 2029, growth_signal false (hala odložená na neurčito). Citáty existujú v texte. Stavy pravidiel zodpovedajú ICP: exkluzívna zmluva vylučuje, likvidácia a konkurent sú splnené, lebo zdroj mlčí. Výsledok Vyradený a priorita null sú správne.",
       "log": [
         "researcher: Česko, 13+16 ľudí, kovové diely=True",
         "analyst: Vyradený: Exkluzívna zmluva",
-        "reviewer (kolo 1): approve – Fakty sedia s profilom: sídlo Česko, odvetvie výroba strojov, 13+16 zamestnancov, exkluzívna zmluva do 2029 platí, growth_signal false (odložená hala sa správne nepočíta). Stavy pravidiel sú správne: exkluzívna zmluva nesplnená vylučuje lead, likvidácia a konkurent sú splnené, lebo zdroj mlčí. Výsledok Vyradený a priorita null sú v súlade s ICP."
+        "reviewer (kolo 1): approve – Fakty sedia s profilom: názov, odvetvie, sídlo Brno/Česko, 13 + 16 zamestnancov, kovové diely, exkluzívna zmluva do roku 2029, growth_signal false (hala odložená na neurčito). Citáty existujú v texte. Stavy pravidiel zodpovedajú ICP: exkluzívna zmluva vylučuje, likvidácia a konkurent sú splnené, lebo zdroj mlčí. Výsledok Vyradený a priorita null sú správne."
       ],
       "qualified": false,
       "priority": null,
@@ -334,14 +348,16 @@
       "expected_reasons": [
         "platná exkluzívna zmluva"
       ],
-      "tokens_in": 7358,
-      "tokens_out": 1359
+      "tokens_in": 7361,
+      "tokens_out": 1688
     },
     {
       "id": "H07",
       "name": "Fabian Montáže s. r. o.",
       "result": "Kvalifikovaný",
       "facts": {
+        "company_name": "Fabian Montáže s. r. o.",
+        "industry": "technické zariadenia budov; montáž vzduchotechniky a kúrenia v priemyselných halách",
         "country": "Rakúsko",
         "employees": 145,
         "uses_metal_parts": true,
@@ -363,19 +379,20 @@
       "wrong_rules": [],
       "evidence": [
         "Sídlo máme v meste Linz (Rakúsko).",
+        "montujeme vzduchotechniku a kúrenie v priemyselných halách",
         "Tím má dnes 145 stálych zamestnancov.",
         "Konzoly a rámy sme kedysi zvárali vo vlastnej dielni. Tú sme v roku 2021 zatvorili a odvtedy všetky oceľové diely nakupujeme od externých dodávateľov.",
-        "o zrušení spoločnosti sa neuvažuje, minulý rok sme rástli o 12 %.",
-        "v lete spúšťame druhú výrobnú halu a rozširujeme okruh dodávateľov."
+        "o zrušení spoločnosti sa neuvažuje",
+        "Novinky: v lete spúšťame druhú výrobnú halu a rozširujeme okruh dodávateľov."
       ],
       "missing_quotes": [],
       "review_rounds": 1,
       "approved": true,
-      "review_note": "Kontrola faktov a pravidiel sedí s profilom aj s ICP. Sídlo v Linzi a krajina Rakúsko sú správne, 145 zamestnancov spadá do rozsahu 20 až 500, firma nakupuje oceľové diely od externých dodávateľov a nie je v likvidácii ani nevyrába rovnaké diely. Exkluzívna zmluva nie je v zdroji uvedená, takže pravidlo platí. Priorita vysoká je správna, lebo firma v lete spúšťa druhú výrobnú halu a rozširuje okruh dodávateľov. Stavy všetkých pravidiel aj výsledok Kvalifikovaný sú v súlade s ICP.",
+      "review_note": "Fakty sedia s profilom: odvetvie, sídlo Rakúsko, 145 zamestnancov, nákup oceľových dielov od externých dodávateľov, žiadna likvidácia a rast (druhá výrobná hala, rozširovanie dodávateľov). Citáty v evidencii sú v texte doslova. Stavy pravidiel zodpovedajú ICP a priorita vysoká je správna, lebo firma rozširuje výrobu a hľadá dodávateľov. Exkluzívna zmluva a konkurencia nie sú v zdroji uvedené, takže pravidlo je splnené a overí sa pri prvom kontakte.",
       "log": [
         "researcher: Rakúsko, 145 ľudí, kovové diely=True",
         "analyst: Kvalifikovaný (priorita vysoká)",
-        "reviewer (kolo 1): approve – Kontrola faktov a pravidiel sedí s profilom aj s ICP. Sídlo v Linzi a krajina Rakúsko sú správne, 145 zamestnancov spadá do rozsahu 20 až 500, firma nakupuje oceľové diely od externých dodávateľov a nie je v likvidácii ani nevyrába rovnaké diely. Exkluzívna zmluva nie je v zdroji uvedená, takže pravidlo platí. Priorita vysoká je správna, lebo firma v lete spúšťa druhú výrobnú halu a rozširuje okruh dodávateľov. Stavy všetkých pravidiel aj výsledok Kvalifikovaný sú v súlade s ICP."
+        "reviewer (kolo 1): approve – Fakty sedia s profilom: odvetvie, sídlo Rakúsko, 145 zamestnancov, nákup oceľových dielov od externých dodávateľov, žiadna likvidácia a rast (druhá výrobná hala, rozširovanie dodávateľov). Citáty v evidencii sú v texte doslova. Stavy pravidiel zodpovedajú ICP a priorita vysoká je správna, lebo firma rozširuje výrobu a hľadá dodávateľov. Exkluzívna zmluva a konkurencia nie sú v zdroji uvedené, takže pravidlo je splnené a overí sa pri prvom kontakte."
       ],
       "qualified": true,
       "priority": "vysoká",
@@ -383,14 +400,16 @@
       "expected_qualified": true,
       "expected_priority": "vysoká",
       "expected_reasons": [],
-      "tokens_in": 7301,
-      "tokens_out": 1677
+      "tokens_in": 7291,
+      "tokens_out": 1764
     },
     {
       "id": "H08",
       "name": "Melicháreková Industry s. r. o.",
       "result": "Vyradený",
       "facts": {
+        "company_name": "Melicháreková Industry s. r. o.",
+        "industry": "výroba strojov a zariadení, jednoúčelové stroje a dopravníky",
         "country": "Rakúsko",
         "employees": 192,
         "uses_metal_parts": true,
@@ -412,39 +431,41 @@
       "wrong_rules": [],
       "evidence": [
         "Sídlo máme v meste Linz (Rakúsko).",
+        "Pôsobíme v oblasti výroba strojov a zariadení a vyrábame jednoúčelové stroje a dopravníky.",
         "Tím má dnes 192 stálych zamestnancov.",
         "Na zákazky spotrebujeme veľa oceľových a nerezových dielov, konzol a zváraných rámov.",
         "Naša zámočnícka dielňa dodáva konzoly a zvárané rámy aj ďalším stavebným firmám v regióne.",
-        "Exkluzívna zmluva s Oceľ Partner a. s. skončila minulý rok.",
-        "Novinky: obnovili sme certifikát ISO 9001."
+        "Exkluzívna zmluva s Oceľ Partner a. s. skončila minulý rok."
       ],
       "missing_quotes": [],
       "review_rounds": 1,
       "approved": true,
-      "review_note": "Fakty sedia s profilom: sídlo Rakúsko, 192 zamestnancov, odvetvie výroba strojov, exkluzívna zmluva skončila, growth_signal false je v súlade s textom (žiadne rozširovanie). Pravidlo Konkurent: profil uvádza, že dielňa dodáva konzoly a zvárané rámy ďalším stavebným firmám, čo spĺňa vylučujúci dôvod firma sama vyrába rovnaké diely a predáva ich ďalším odberateľom, takže vyradenie je správne. Pravidlo Exkluzívna zmluva je označené ako splnené, čo sedí, a Likvidácia je splnená, lebo zdroj mlčí. Výsledok Vyradený a priorita null sú v súlade s ICP. Pravidlo Kovové diely je splnené podľa textu. Kontrola nenašla chybu.",
+      "review_note": "Fakty sedia s profilom: sídlo Rakúsko, 192 zamestnancov, odvetvie výroba strojov, exkluzívna zmluva skončila, firma sama vyrába konzoly a zvárané rámy a predáva ich ďalším firmám, čo je konkurent. Stavy pravidiel zodpovedajú ICP: Konkurent je nesplnené, ostatné pravidlá splnené alebo neznáme bez vylučujúceho dôvodu. Výsledok Vyradený a priorita null sú správne.",
       "log": [
         "researcher: Rakúsko, 192 ľudí, kovové diely=True",
         "analyst: Vyradený: Konkurent",
-        "reviewer (kolo 1): approve – Fakty sedia s profilom: sídlo Rakúsko, 192 zamestnancov, odvetvie výroba strojov, exkluzívna zmluva skončila, growth_signal false je v súlade s textom (žiadne rozširovanie). Pravidlo Konkurent: profil uvádza, že dielňa dodáva konzoly a zvárané rámy ďalším stavebným firmám, čo spĺňa vylučujúci dôvod firma sama vyrába rovnaké diely a predáva ich ďalším odberateľom, takže vyradenie je správne. Pravidlo Exkluzívna zmluva je označené ako splnené, čo sedí, a Likvidácia je splnená, lebo zdroj mlčí. Výsledok Vyradený a priorita null sú v súlade s ICP. Pravidlo Kovové diely je splnené podľa textu. Kontrola nenašla chybu."
+        "reviewer (kolo 1): approve – Fakty sedia s profilom: sídlo Rakúsko, 192 zamestnancov, odvetvie výroba strojov, exkluzívna zmluva skončila, firma sama vyrába konzoly a zvárané rámy a predáva ich ďalším firmám, čo je konkurent. Stavy pravidiel zodpovedajú ICP: Konkurent je nesplnené, ostatné pravidlá splnené alebo neznáme bez vylučujúceho dôvodu. Výsledok Vyradený a priorita null sú správne."
       ],
       "qualified": false,
       "priority": null,
       "reasons": [
-        "Konkurent: Dielňa dodáva konzoly a zvárané rámy ďalším stavebným firmám v regióne, takže firma sama vyrába rovnaké diely a predáva ich ďalším odberateľom; je to konkurent."
+        "Konkurent: Firma síce vyrába konzoly a zvárané rámy a predáva ich ďalším stavebným firmám v regióne, čo je konkurencia v tejto oblasti, preto je vylúčená."
       ],
       "expected_qualified": false,
       "expected_priority": null,
       "expected_reasons": [
         "konkurent"
       ],
-      "tokens_in": 7352,
-      "tokens_out": 1621
+      "tokens_in": 7380,
+      "tokens_out": 1388
     },
     {
       "id": "H09",
       "name": "Hric Systems s. r. o.",
       "result": "Kvalifikovaný",
       "facts": {
+        "company_name": "Hric Systems s. r. o.",
+        "industry": "stavebníctvo a montáže, montáže oceľových konštrukcií a fasád",
         "country": "Rakúsko",
         "employees": 21,
         "uses_metal_parts": true,
@@ -465,7 +486,7 @@
       "wrong_facts": [],
       "wrong_rules": [],
       "evidence": [
-        "Sídlo máme v meste Linz (Rakúsko), obchodnú kanceláriu aj v Győri (Maďarsko).",
+        "Sídlo máme v meste Linz (Rakúsko)",
         "Pôsobíme v oblasti stavebníctvo a montáže a realizujeme montáže oceľových konštrukcií a fasád.",
         "V kancelárii pracuje 8 ľudí, na stavbách a v montážnych tímoch ďalších 13.",
         "Na zákazky spotrebujeme veľa oceľových a nerezových dielov, konzol a zváraných rámov.",
@@ -474,11 +495,11 @@
       "missing_quotes": [],
       "review_rounds": 1,
       "approved": true,
-      "review_note": "Fakty sedia s profilom: sídlo Linz a krajina Rakúsko, 8 a 13 zamestnancov, použitie oceľových a nerezových dielov a odvetvie stavebníctvo a montáž. growth_signal je false, lebo výstavba haly bola odložená na neurčito, a odložený plán sa podľa ICP nepočíta. Priorita bežná je preto správna. Pravidlá exkluzívnej zmluvy, likvidácie a konkurenta sú správne splnené, pretože zdroj o nich mlčí. Výsledok Kvalifikovaný sedí.",
+      "review_note": "Kontrola faktov a pravidiel sedí. Názov, odvetvie, sídlo v Linzi (Rakúsko), zamestnanci 8 + 13 = 21 v rozsahu 20 až 500, použitie oceľových a nerezových dielov a evidencia sú v texte. Exkluzívna zmluva, likvidácia a vlastná výroba sú null, lebo zdroj o nich mlčí, takže pravidlá sú podľa ICP splnené. Growth_signal je false správne, lebo výstavba haly bola odložená na neurčito. Priorita bežná zodpovedá ICP, výsledok Kvalifikovaný je správny.",
       "log": [
         "researcher: Rakúsko, 8+13 ľudí, kovové diely=True",
         "analyst: Kvalifikovaný (priorita bežná)",
-        "reviewer (kolo 1): approve – Fakty sedia s profilom: sídlo Linz a krajina Rakúsko, 8 a 13 zamestnancov, použitie oceľových a nerezových dielov a odvetvie stavebníctvo a montáž. growth_signal je false, lebo výstavba haly bola odložená na neurčito, a odložený plán sa podľa ICP nepočíta. Priorita bežná je preto správna. Pravidlá exkluzívnej zmluvy, likvidácie a konkurenta sú správne splnené, pretože zdroj o nich mlčí. Výsledok Kvalifikovaný sedí."
+        "reviewer (kolo 1): approve – Kontrola faktov a pravidiel sedí. Názov, odvetvie, sídlo v Linzi (Rakúsko), zamestnanci 8 + 13 = 21 v rozsahu 20 až 500, použitie oceľových a nerezových dielov a evidencia sú v texte. Exkluzívna zmluva, likvidácia a vlastná výroba sú null, lebo zdroj o nich mlčí, takže pravidlá sú podľa ICP splnené. Growth_signal je false správne, lebo výstavba haly bola odložená na neurčito. Priorita bežná zodpovedá ICP, výsledok Kvalifikovaný je správny."
       ],
       "qualified": true,
       "priority": "bežná",
@@ -486,14 +507,16 @@
       "expected_qualified": true,
       "expected_priority": "bežná",
       "expected_reasons": [],
-      "tokens_in": 7202,
-      "tokens_out": 1481
+      "tokens_in": 7158,
+      "tokens_out": 1616
     },
     {
       "id": "H10",
       "name": "Kubička Stavby s. r. o.",
       "result": "Vyradený",
       "facts": {
+        "company_name": "Kubička Stavby s. r. o.",
+        "industry": "technické zariadenia budov; montáž vzduchotechniky a kúrenia v priemyselných halách",
         "country": "Česko",
         "employees": 525,
         "uses_metal_parts": true,
@@ -523,11 +546,11 @@
       "missing_quotes": [],
       "review_rounds": 1,
       "approved": true,
-      "review_note": "Fakty sedia s profilom aj s ICP. Odvetvie TZB, Česko, 298 a 227 zamestnancov, kovové diely a rast (druhá výrobná hala, nový okruh dodávateľov) majú oporu v texte. Pravidlo veľkosti je správne nesplnené, lebo 298 + 227 = 525 presahuje limit 500. Exkluzívna zmluva, likvidácia a konkurent sú správne splnené, pretože zdroj o nich mlčí. Výsledok Vyradený a prázdna priorita sú v súlade s ICP.",
+      "review_note": "Fakty sedia s profilom: odvetvie, sídlo Brno (Česko), 298 a 227 zamestnancov, oceľové a nerezové diely aj signál rozširovania (druhá výrobná hala, nový okruh dodávateľov) sú v texte. Neuvedené zmluvy, likvidácia a vlastná výroba sú správne null. Stavy pravidiel sedia: veľkosť 525 zamestnancov prekračuje limit 500, takže lead je vyradený a priorita null je správne. Maďarská kancelária v Győri nemení krajinu sídla.",
       "log": [
         "researcher: Česko, 298+227 ľudí, kovové diely=True",
         "analyst: Vyradený: Veľkosť",
-        "reviewer (kolo 1): approve – Fakty sedia s profilom aj s ICP. Odvetvie TZB, Česko, 298 a 227 zamestnancov, kovové diely a rast (druhá výrobná hala, nový okruh dodávateľov) majú oporu v texte. Pravidlo veľkosti je správne nesplnené, lebo 298 + 227 = 525 presahuje limit 500. Exkluzívna zmluva, likvidácia a konkurent sú správne splnené, pretože zdroj o nich mlčí. Výsledok Vyradený a prázdna priorita sú v súlade s ICP."
+        "reviewer (kolo 1): approve – Fakty sedia s profilom: odvetvie, sídlo Brno (Česko), 298 a 227 zamestnancov, oceľové a nerezové diely aj signál rozširovania (druhá výrobná hala, nový okruh dodávateľov) sú v texte. Neuvedené zmluvy, likvidácia a vlastná výroba sú správne null. Stavy pravidiel sedia: veľkosť 525 zamestnancov prekračuje limit 500, takže lead je vyradený a priorita null je správne. Maďarská kancelária v Győri nemení krajinu sídla."
       ],
       "qualified": false,
       "priority": null,
@@ -539,14 +562,16 @@
       "expected_reasons": [
         "veľkosť 525 mimo 20 až 500"
       ],
-      "tokens_in": 7101,
-      "tokens_out": 1403
+      "tokens_in": 7097,
+      "tokens_out": 1231
     },
     {
       "id": "H11",
       "name": "Beňo Stavby s. r. o.",
       "result": "Kvalifikovaný",
       "facts": {
+        "company_name": "Beňo Stavby s. r. o.",
+        "industry": "technické zariadenia budov; montáž vzduchotechniky a kúrenia v priemyselných halách",
         "country": "Česko",
         "employees": 225,
         "uses_metal_parts": true,
@@ -567,20 +592,20 @@
       "wrong_facts": [],
       "wrong_rules": [],
       "evidence": [
-        "Sídlo máme v meste Brno (Česko), obchodnú kanceláriu aj v Győri (Maďarsko).",
+        "Sídlo máme v meste Brno (Česko)",
         "Pôsobíme v oblasti technické zariadenia budov a montujeme vzduchotechniku a kúrenie v priemyselných halách.",
         "Tím má dnes 225 stálych zamestnancov.",
         "Na zákazky spotrebujeme veľa oceľových a nerezových dielov, konzol a zváraných rámov.",
-        "Exkluzívna zmluva s Oceľ Partner a. s. skončila minulý rok. Odvtedy máme dvoch stálych dodávateľov, ktorých sme vybrali v tendri, a sme s nimi spokojní."
+        "Exkluzívna zmluva s Oceľ Partner a. s. skončila minulý rok."
       ],
       "missing_quotes": [],
       "review_rounds": 1,
       "approved": true,
-      "review_note": "Fakty sedia s profilom: odvetvie, sídlo a krajina Česko, 225 zamestnancov, používanie oceľových a nerezových dielov, skončená exkluzívna zmluva. Citáty v evidence sú doslovne v texte. Pravidlá Likvidácia a Konkurent sú správne splnené, lebo zdroj o nich mlčí. Priorita bežná je správna, lebo firma má dvoch stálych dodávateľov z tendra a je spokojná, takže nehľadá nového dodávateľa ani nerozširuje výrobu. Growth_signal false je v súlade s textom.",
+      "review_note": "Fakty sedia s profilom: názov, odvetvie, sídlo Brno (Česko), krajina Česko, 225 zamestnancov, používanie kovových dielov, skončená exkluzívna zmluva, growth_signal false (profil nehovorí o rozširovaní ani hľadaní nového dodávateľa, výber dvoch dodávateľov v tendri je v minulosti). Stavy pravidiel sú správne: odvetvie, sídlo, veľkosť a kovové diely splnené, exkluzívna zmluva nevadí, likvidácia a konkurent sa neuvádzajú, takže sú splnené. Výsledok Kvalifikovaný a priorita bežná zodpovedajú ICP. Obchodná kancelária v Győri nerozhoduje.",
       "log": [
         "researcher: Česko, 225 ľudí, kovové diely=True",
         "analyst: Kvalifikovaný (priorita bežná)",
-        "reviewer (kolo 1): approve – Fakty sedia s profilom: odvetvie, sídlo a krajina Česko, 225 zamestnancov, používanie oceľových a nerezových dielov, skončená exkluzívna zmluva. Citáty v evidence sú doslovne v texte. Pravidlá Likvidácia a Konkurent sú správne splnené, lebo zdroj o nich mlčí. Priorita bežná je správna, lebo firma má dvoch stálych dodávateľov z tendra a je spokojná, takže nehľadá nového dodávateľa ani nerozširuje výrobu. Growth_signal false je v súlade s textom."
+        "reviewer (kolo 1): approve – Fakty sedia s profilom: názov, odvetvie, sídlo Brno (Česko), krajina Česko, 225 zamestnancov, používanie kovových dielov, skončená exkluzívna zmluva, growth_signal false (profil nehovorí o rozširovaní ani hľadaní nového dodávateľa, výber dvoch dodávateľov v tendri je v minulosti). Stavy pravidiel sú správne: odvetvie, sídlo, veľkosť a kovové diely splnené, exkluzívna zmluva nevadí, likvidácia a konkurent sa neuvádzajú, takže sú splnené. Výsledok Kvalifikovaný a priorita bežná zodpovedajú ICP. Obchodná kancelária v Győri nerozhoduje."
       ],
       "qualified": true,
       "priority": "bežná",
@@ -588,14 +613,16 @@
       "expected_qualified": true,
       "expected_priority": "bežná",
       "expected_reasons": [],
-      "tokens_in": 7325,
-      "tokens_out": 1420
+      "tokens_in": 7171,
+      "tokens_out": 1227
     },
     {
       "id": "H12",
       "name": "Baško Industry s. r. o.",
       "result": "Vyradený",
       "facts": {
+        "company_name": "Baško Industry s. r. o.",
+        "industry": "výroba strojov a zariadení, jednoúčelové stroje a dopravníky",
         "country": "Maďarsko",
         "employees": 267,
         "uses_metal_parts": true,
@@ -617,21 +644,20 @@
       "wrong_rules": [],
       "evidence": [
         "Sídlo máme v Győri (Maďarsko), obchodnú kanceláriu aj v Bratislave.",
-        "Pôsobíme v oblasti výroba strojov a zariadení a vyrábame jednoúčelové stroje a dopravníky.",
+        "Vyrábame jednoúčelové stroje a dopravníky.",
         "Tím má dnes 267 stálych zamestnancov.",
         "Na zákazky spotrebujeme veľa oceľových a nerezových dielov, konzol a zváraných rámov.",
         "Exkluzívna zmluva s Oceľ Partner a. s. skončila minulý rok.",
-        "Odvtedy máme dvoch stálych dodávateľov, ktorých sme vybrali v tendri, a sme s nimi spokojní.",
-        "Novinky: v lete spúšťame druhú výrobnú halu a rozširujeme okruh dodávateľov."
+        "v lete spúšťame druhú výrobnú halu a rozširujeme okruh dodávateľov."
       ],
       "missing_quotes": [],
       "review_rounds": 1,
       "approved": true,
-      "review_note": "Fakty sedia s profilom aj s textom: krajina Maďarsko, odvetvie výroba strojov, 267 zamestnancov, oceľové a nerezové diely, skončená exkluzívna zmluva (exclusive_supplier_contract false), rast potvrdený druhou výrobnou halou. Stavy pravidiel sú podľa ICP správne: sídlo v Maďarsku je nesplnené, ostatné pravidlá sú splnené alebo neznáme bez vylučujúceho dôvodu, takže lead je vyradený a priorita je null.",
+      "review_note": "Fakty aj stavy pravidiel sedia s profilom a ICP. Krajina Maďarsko je správne a sídlo je nesplnené, takže lead je vyradený a priorita je null. Odvetvie, veľkosť, kovové diely a exkluzívna zmluva sú správne splnené. Likvidácia a konkurent sú správne splnené, pretože zdroj o nich mlčí.",
       "log": [
         "researcher: Maďarsko, 267 ľudí, kovové diely=True",
         "analyst: Vyradený: Sídlo",
-        "reviewer (kolo 1): approve – Fakty sedia s profilom aj s textom: krajina Maďarsko, odvetvie výroba strojov, 267 zamestnancov, oceľové a nerezové diely, skončená exkluzívna zmluva (exclusive_supplier_contract false), rast potvrdený druhou výrobnou halou. Stavy pravidiel sú podľa ICP správne: sídlo v Maďarsku je nesplnené, ostatné pravidlá sú splnené alebo neznáme bez vylučujúceho dôvodu, takže lead je vyradený a priorita je null."
+        "reviewer (kolo 1): approve – Fakty aj stavy pravidiel sedia s profilom a ICP. Krajina Maďarsko je správne a sídlo je nesplnené, takže lead je vyradený a priorita je null. Odvetvie, veľkosť, kovové diely a exkluzívna zmluva sú správne splnené. Likvidácia a konkurent sú správne splnené, pretože zdroj o nich mlčí."
       ],
       "qualified": false,
       "priority": null,
@@ -643,14 +669,16 @@
       "expected_reasons": [
         "sídlo mimo SK, CZ, AT"
       ],
-      "tokens_in": 7420,
-      "tokens_out": 1321
+      "tokens_in": 7276,
+      "tokens_out": 1312
     },
     {
       "id": "H13",
       "name": "Mrázik Technik s. r. o.",
       "result": "Kvalifikovaný",
       "facts": {
+        "company_name": "Mrázik Technik s. r. o.",
+        "industry": "stavebníctvo a montáž, montáže oceľových konštrukcií a fasád",
         "country": "Rakúsko",
         "employees": 123,
         "uses_metal_parts": true,
@@ -671,7 +699,7 @@
       "wrong_facts": [],
       "wrong_rules": [],
       "evidence": [
-        "Sídlo máme v meste Linz (Rakúsko), obchodnú kanceláriu aj v Győri (Maďarsko).",
+        "Sídlo máme v meste Linz (Rakúsko)",
         "Pôsobíme v oblasti stavebníctvo a montáže a realizujeme montáže oceľových konštrukcií a fasád.",
         "Tím má dnes 123 stálych zamestnancov.",
         "Na zákazky spotrebujeme veľa oceľových a nerezových dielov, konzol a zváraných rámov.",
@@ -680,11 +708,11 @@
       "missing_quotes": [],
       "review_rounds": 1,
       "approved": true,
-      "review_note": "Fakty sedia s profilom aj s ICP. Odvetvie, sídlo Rakúsko, 123 zamestnancov, používanie kovových dielov, nulová likvidácia a citát o zrušení aj raste o 12 % zodpovedajú zdroju. Exkluzívna zmluva a konkurencia nie sú v zdroji uvedené, preto sú pravidlá splnené. Priorita bežná je správna, lebo profil uvádza iba minuloročný rast, nie aktuálne rozširovanie výroby, novú prevádzku ani hľadanie dodávateľa. Pobočka v Győri nerozhoduje.",
+      "review_note": "Fakty sedia s profilom: odvetvie, Linz/Rakúsko, 123 zamestnancov, používanie kovových dielov, bez likvidácie a bez exkluzívnej zmluvy alebo vlastnej výroby, ktoré web neuvádza. Stavy pravidiel zodpovedajú ICP a priorita bežná je správna, lebo rast o 12 % je minulý, nie aktuálne rozširovanie výroby, nový prevádzka alebo hľadanie dodávateľa. Pole growth_signal false je v súlade s touto definíciou.",
       "log": [
         "researcher: Rakúsko, 123 ľudí, kovové diely=True",
         "analyst: Kvalifikovaný (priorita bežná)",
-        "reviewer (kolo 1): approve – Fakty sedia s profilom aj s ICP. Odvetvie, sídlo Rakúsko, 123 zamestnancov, používanie kovových dielov, nulová likvidácia a citát o zrušení aj raste o 12 % zodpovedajú zdroju. Exkluzívna zmluva a konkurencia nie sú v zdroji uvedené, preto sú pravidlá splnené. Priorita bežná je správna, lebo profil uvádza iba minuloročný rast, nie aktuálne rozširovanie výroby, novú prevádzku ani hľadanie dodávateľa. Pobočka v Győri nerozhoduje."
+        "reviewer (kolo 1): approve – Fakty sedia s profilom: odvetvie, Linz/Rakúsko, 123 zamestnancov, používanie kovových dielov, bez likvidácie a bez exkluzívnej zmluvy alebo vlastnej výroby, ktoré web neuvádza. Stavy pravidiel zodpovedajú ICP a priorita bežná je správna, lebo rast o 12 % je minulý, nie aktuálne rozširovanie výroby, nový prevádzka alebo hľadanie dodávateľa. Pole growth_signal false je v súlade s touto definíciou."
       ],
       "qualified": true,
       "priority": "bežná",
@@ -692,14 +720,16 @@
       "expected_qualified": true,
       "expected_priority": "bežná",
       "expected_reasons": [],
-      "tokens_in": 7151,
-      "tokens_out": 1437
+      "tokens_in": 7136,
+      "tokens_out": 1730
     },
     {
       "id": "H14",
       "name": "Jánová Systems s. r. o.",
       "result": "Kvalifikovaný",
       "facts": {
+        "company_name": "Jánová Systems s. r. o.",
+        "industry": "výroba strojov a zariadení (jednoúčelové stroje a dopravníky)",
         "country": "Rakúsko",
         "employees": 83,
         "uses_metal_parts": true,
@@ -721,7 +751,6 @@
       "wrong_rules": [],
       "evidence": [
         "Sídlo máme v meste Linz (Rakúsko)",
-        "vyrábame jednoúčelové stroje a dopravníky",
         "Tím má dnes 83 stálych zamestnancov.",
         "Konzoly a rámy sme kedysi zvárali vo vlastnej dielni. Tú sme v roku 2021 zatvorili a odvtedy všetky oceľové diely nakupujeme od externých dodávateľov.",
         "Novinky: obnovili sme certifikát ISO 9001."
@@ -729,11 +758,11 @@
       "missing_quotes": [],
       "review_rounds": 1,
       "approved": true,
-      "review_note": "Fakty sedia s profilom aj s ICP: sídlo Linz (Rakúsko), 83 zamestnancov, odvetvie výroba strojov, nákup oceľových dielov od externých dodávateľov (potreba splnená). Dielňa bola zatvorená v roku 2021, takže vlastná výroba rovnakých dielov neplatí. Pobočka v Győri nerozhoduje. Vylučujúce pravidlá nie sú v zdroji uvedené, preto sú splnené. Priorita bežná je správna, lebo profil neuvádza rozširovanie výroby ani hľadanie nového dodávateľa.",
+      "review_note": "Fakty sedia s profilom: odvetvie, sídlo Linz (Rakúsko), 83 zamestnancov, nákup oceľových dielov, nevlastní výrobu rovnakých dielov a rast sa v texte neuvádza, takže priorita bežná je správna. Stavy pravidiel zodpovedajú ICP, vrátane toho, že mlčanie o exkluzívnej zmluve a likvidácii sa počíta ako splnené.",
       "log": [
         "researcher: Rakúsko, 83 ľudí, kovové diely=True",
         "analyst: Kvalifikovaný (priorita bežná)",
-        "reviewer (kolo 1): approve – Fakty sedia s profilom aj s ICP: sídlo Linz (Rakúsko), 83 zamestnancov, odvetvie výroba strojov, nákup oceľových dielov od externých dodávateľov (potreba splnená). Dielňa bola zatvorená v roku 2021, takže vlastná výroba rovnakých dielov neplatí. Pobočka v Győri nerozhoduje. Vylučujúce pravidlá nie sú v zdroji uvedené, preto sú splnené. Priorita bežná je správna, lebo profil neuvádza rozširovanie výroby ani hľadanie nového dodávateľa."
+        "reviewer (kolo 1): approve – Fakty sedia s profilom: odvetvie, sídlo Linz (Rakúsko), 83 zamestnancov, nákup oceľových dielov, nevlastní výrobu rovnakých dielov a rast sa v texte neuvádza, takže priorita bežná je správna. Stavy pravidiel zodpovedajú ICP, vrátane toho, že mlčanie o exkluzívnej zmluve a likvidácii sa počíta ako splnené."
       ],
       "qualified": true,
       "priority": "bežná",
@@ -741,14 +770,16 @@
       "expected_qualified": true,
       "expected_priority": "bežná",
       "expected_reasons": [],
-      "tokens_in": 7051,
-      "tokens_out": 1617
+      "tokens_in": 7058,
+      "tokens_out": 1664
     },
     {
       "id": "H15",
       "name": "Poliak Technik s. r. o.",
       "result": "Kvalifikovaný",
       "facts": {
+        "company_name": "Poliak Technik s. r. o.",
+        "industry": "stavebníctvo a montáž (montáže oceľových konštrukcií a fasád)",
         "country": "Slovensko",
         "employees": 39,
         "uses_metal_parts": true,
@@ -772,17 +803,16 @@
         "Sídlo máme v meste Žilina (Slovensko), obchodnú kanceláriu aj v Győri (Maďarsko).",
         "Pôsobíme v oblasti stavebníctvo a montáže a realizujeme montáže oceľových konštrukcií a fasád.",
         "V kancelárii pracuje 10 ľudí, na stavbách a v montážnych tímoch ďalších 29.",
-        "Na zákazky spotrebujeme veľa oceľových a nerezových dielov, konzol a zváraných rámov.",
-        "Novinky: obnovili sme certifikát ISO 9001."
+        "Na zákazky spotrebujeme veľa oceľových a nerezových dielov, konzol a zváraných rámov."
       ],
       "missing_quotes": [],
       "review_rounds": 1,
       "approved": true,
-      "review_note": "Kontrola faktov a pravidiel je v poriadku. Sídlo Žilina, krajina Slovensko, 10 + 29 = 39 zamestnancov a použitie oceľových a nerezových dielov zodpovedajú profilu. Pobočka v Győri nerozhoduje. Vylučujúce pravidlá (zmluva, likvidácia, konkurent) text nespomína, takže sú splnené. Priorita bežná je správna, lebo profil neuvádza rozširovanie výroby ani hľadanie dodávateľa. Certifikát ISO 9001 nie je rastový signál, takže growth_signal false je správne.",
+      "review_note": "Fakty sedia s profilom aj s ICP. Sídlo Žilina (Slovensko), odvetvie stavebníctvo a montáž, 10 + 29 = 39 zamestnancov, používané oceľové a nerezové diely. Pobočka v Győri nerozhoduje. Vylučujúce údaje (zmluva, likvidácia, vlastná výroba) text neuvádza, takže sú správne označené ako splnené s overením pri prvom kontakte. Priorita bežná je správna, lebo text nehovorí o rozširovaní výroby ani hľadaní dodávateľa, a certifikát ISO 9001 nie je rastový signál. Výsledok Kvalifikovaný je v súlade s pravidlami.",
       "log": [
         "researcher: Slovensko, 10+29 ľudí, kovové diely=True",
         "analyst: Kvalifikovaný (priorita bežná)",
-        "reviewer (kolo 1): approve – Kontrola faktov a pravidiel je v poriadku. Sídlo Žilina, krajina Slovensko, 10 + 29 = 39 zamestnancov a použitie oceľových a nerezových dielov zodpovedajú profilu. Pobočka v Győri nerozhoduje. Vylučujúce pravidlá (zmluva, likvidácia, konkurent) text nespomína, takže sú splnené. Priorita bežná je správna, lebo profil neuvádza rozširovanie výroby ani hľadanie dodávateľa. Certifikát ISO 9001 nie je rastový signál, takže growth_signal false je správne."
+        "reviewer (kolo 1): approve – Fakty sedia s profilom aj s ICP. Sídlo Žilina (Slovensko), odvetvie stavebníctvo a montáž, 10 + 29 = 39 zamestnancov, používané oceľové a nerezové diely. Pobočka v Győri nerozhoduje. Vylučujúce údaje (zmluva, likvidácia, vlastná výroba) text neuvádza, takže sú správne označené ako splnené s overením pri prvom kontakte. Priorita bežná je správna, lebo text nehovorí o rozširovaní výroby ani hľadaní dodávateľa, a certifikát ISO 9001 nie je rastový signál. Výsledok Kvalifikovaný je v súlade s pravidlami."
       ],
       "qualified": true,
       "priority": "bežná",
@@ -790,14 +820,16 @@
       "expected_qualified": true,
       "expected_priority": "bežná",
       "expected_reasons": [],
-      "tokens_in": 7103,
-      "tokens_out": 1214
+      "tokens_in": 7068,
+      "tokens_out": 1190
     },
     {
       "id": "H16",
       "name": "Fabušová Industry s. r. o.",
       "result": "Kvalifikovaný",
       "facts": {
+        "company_name": "Fabušová Industry s. r. o.",
+        "industry": "výroba strojov a zariadení; vyrábame jednoúčelové stroje a dopravníky",
         "country": "Česko",
         "employees": 151,
         "uses_metal_parts": true,
@@ -827,11 +859,11 @@
       "missing_quotes": [],
       "review_rounds": 1,
       "approved": true,
-      "review_note": "Fakty sedia s profilom: názov, odvetvie, sídlo Brno (Česko), krajina Česko, 151 zamestnancov, uses_metal_parts true (oceľové diely nakupujú externe), growth_signal false (hala odložená na neurčito). Stavy pravidiel zodpovedajú ICP: odvetvie, krajina, veľkosť a potreba splnené; exkluzívna zmluva, likvidácia a konkurent sú splnené, lebo zdroj o nich mlčí. Priorita bežná je správna, lebo rozširovanie bolo odložené.",
+      "review_note": "Kontrola faktov aj stavov pravidiel sedí. Sídlo a krajina (Brno, Česko) zodpovedajú profilu, 151 zamestnancov je v rozsahu 20 až 500, firma nakupuje oceľové diely a vlastnú zváraciu dielňu zatvorila v roku 2021. Výstavba novej haly je odložená na neurčito, preto growth_signal=false a priorita bežná je správna. Pravidlá o exkluzívnej zmluve a likvidácii sú splnené, lebo zdroj o nich mlčí.",
       "log": [
         "researcher: Česko, 151 ľudí, kovové diely=True",
         "analyst: Kvalifikovaný (priorita bežná)",
-        "reviewer (kolo 1): approve – Fakty sedia s profilom: názov, odvetvie, sídlo Brno (Česko), krajina Česko, 151 zamestnancov, uses_metal_parts true (oceľové diely nakupujú externe), growth_signal false (hala odložená na neurčito). Stavy pravidiel zodpovedajú ICP: odvetvie, krajina, veľkosť a potreba splnené; exkluzívna zmluva, likvidácia a konkurent sú splnené, lebo zdroj o nich mlčí. Priorita bežná je správna, lebo rozširovanie bolo odložené."
+        "reviewer (kolo 1): approve – Kontrola faktov aj stavov pravidiel sedí. Sídlo a krajina (Brno, Česko) zodpovedajú profilu, 151 zamestnancov je v rozsahu 20 až 500, firma nakupuje oceľové diely a vlastnú zváraciu dielňu zatvorila v roku 2021. Výstavba novej haly je odložená na neurčito, preto growth_signal=false a priorita bežná je správna. Pravidlá o exkluzívnej zmluve a likvidácii sú splnené, lebo zdroj o nich mlčí."
       ],
       "qualified": true,
       "priority": "bežná",
@@ -839,14 +871,16 @@
       "expected_qualified": true,
       "expected_priority": "bežná",
       "expected_reasons": [],
-      "tokens_in": 7186,
-      "tokens_out": 1781
+      "tokens_in": 7214,
+      "tokens_out": 1698
     },
     {
       "id": "H17",
       "name": "Kocúrik Systems s. r. o.",
       "result": "Vyradený",
       "facts": {
+        "company_name": "Kocúrik Systems s. r. o.",
+        "industry": "Technické zariadenia budov; montáž vzduchotechniky a kúrenia v priemyselných halách",
         "country": "Česko",
         "employees": 29,
         "uses_metal_parts": true,
@@ -872,35 +906,40 @@
         "V kancelárii pracuje 11 ľudí, na stavbách a v montážnych tímoch ďalších 18.",
         "Na zákazky spotrebujeme veľa oceľových a nerezových dielov, konzol a zváraných rámov.",
         "Naša zámočnícka dielňa dodáva konzoly a zvárané rámy aj ďalším stavebným firmám v regióne.",
-        "výstavbu novej haly, plánovanú na tento rok, sme pre ceny energií odložili na neurčito."
+        "Novinky: výstavbu novej haly, plánovanú na tento rok, sme pre ceny energií odložili na neurčito."
       ],
       "missing_quotes": [],
-      "review_rounds": 1,
+      "review_rounds": 2,
       "approved": true,
-      "review_note": "Kontrola faktov a pravidiel nenašla chybu. Krajina Česko, 11 + 18 = 29 zamestnancov, používanie kovových dielov, vlastná výroba rovnakých dielov a predaj iným odberateľom zodpovedajú profilu aj ICP. Zmluva a likvidácia nie sú v zdroji uvedené, takže pravidlá sú správne splnené. Odložená hala nepočíta ako rast, preto growth_signal false je správne. Konkurent je nesplnený, lead je vyradený a priorita je správne prázdna.",
+      "review_note": "Fakty sedia s profilom aj s ICP. Sídlo v Česku je povolené, zamestnancov je 11 + 18 = 29, čo spadá do rozsahu 20 až 500. Firma používa oceľové a nerezové diely, takže pravidlo Kovové diely je splnené. Zámočnícka dielňa dodáva konzoly a zvárané rámy ďalším stavebným firmám, čo podľa ICP znamená konkurenta, a preto je lead správne vyradený. Odložená hala sa správne nepočíta ako rast, takže growth_signal je false a priorita je null. Exkluzívna zmluva a likvidácia nie sú v zdroji uvedené, čo je podľa ICP splnené.",
       "log": [
         "researcher: Česko, 11+18 ľudí, kovové diely=True",
+        "analyst: Kvalifikovaný (priorita bežná)",
+        "reviewer (kolo 1): redo_research – Fakt makes_same_parts je null, ale text uvádza, že zámočnícka dielňa dodáva konzoly a zvárané rámy ďalším stavebným firmám v regióne. To je vlastná výroba rovnakých dielov predávaná ďalším odberateľom, čo je vylučujúci dôvod. Fakt má byť true, pravidlo Konkurent má byť nesplnené, výsledok nie je Kvalifikovaný a priorita sa nemá vyplniť. Ostatné fakty (odvetvie, Česko, 11+18 zamestnancov, kovové diely, growth_signal false pri odloženej hale, null pri zmluve a likvidácii) sedia.",
+        "researcher: Česko, 11+18 ľudí, kovové diely=True",
         "analyst: Vyradený: Konkurent",
-        "reviewer (kolo 1): approve – Kontrola faktov a pravidiel nenašla chybu. Krajina Česko, 11 + 18 = 29 zamestnancov, používanie kovových dielov, vlastná výroba rovnakých dielov a predaj iným odberateľom zodpovedajú profilu aj ICP. Zmluva a likvidácia nie sú v zdroji uvedené, takže pravidlá sú správne splnené. Odložená hala nepočíta ako rast, preto growth_signal false je správne. Konkurent je nesplnený, lead je vyradený a priorita je správne prázdna."
+        "reviewer (kolo 2): approve – Fakty sedia s profilom aj s ICP. Sídlo v Česku je povolené, zamestnancov je 11 + 18 = 29, čo spadá do rozsahu 20 až 500. Firma používa oceľové a nerezové diely, takže pravidlo Kovové diely je splnené. Zámočnícka dielňa dodáva konzoly a zvárané rámy ďalším stavebným firmám, čo podľa ICP znamená konkurenta, a preto je lead správne vyradený. Odložená hala sa správne nepočíta ako rast, takže growth_signal je false a priorita je null. Exkluzívna zmluva a likvidácia nie sú v zdroji uvedené, čo je podľa ICP splnené."
       ],
       "qualified": false,
       "priority": null,
       "reasons": [
-        "Konkurent: Zámočnícka dielňa dodáva konzoly a zvárané rámy ďalším stavebným firmám v regióne, čo je predaj rovnakých dielov iným odberateľom, takže firma je konkurent a lead je vylúčený."
+        "Konkurent: Zámočnícka dielňa firmy dodáva konzoly a zvárané rámy ďalším stavebným firmám v regióne, čo je vlastná výroba rovnakých dielov predávaná ďalším odberateľom."
       ],
       "expected_qualified": false,
       "expected_priority": null,
       "expected_reasons": [
         "konkurent"
       ],
-      "tokens_in": 7355,
-      "tokens_out": 1859
+      "tokens_in": 15249,
+      "tokens_out": 4305
     },
     {
       "id": "H18",
       "name": "Mamojka Systems s. r. o.",
       "result": "Vyradený",
       "facts": {
+        "company_name": "Mamojka Systems s. r. o.",
+        "industry": "stavebníctvo a montáže",
         "country": "Slovensko",
         "employees": 140,
         "uses_metal_parts": true,
@@ -930,30 +969,32 @@
       "missing_quotes": [],
       "review_rounds": 1,
       "approved": true,
-      "review_note": "Fakty sedia s profilom firmy: sídlo Žilina (Slovensko), 140 zamestnancov, používa oceľové a nerezové diely, v likvidácii je true podľa vety o zrušení s likvidáciou, exkluzívna zmluva a vlastná výroba sú null, lebo web o nich mlčí. Citáty v evidencii sa zhodujú s textom. Pravidlá zodpovedajú ICP: likvidácia je vylučujúci dôvod, takže výsledok Vyradený a priorita null sú správne. Ostatné pravidlá sú splnené alebo splnené podľa mlčania zdroja.",
+      "review_note": "Fakty sedia s profilom: odvetvie, Slovensko, 140 zamestnancov, oceľové a nerezové diely, likvidácia (rozhodnutie o zrušení s likvidáciou a likvidátor dokončuje zákazky). Stavy pravidiel zodpovedajú ICP: Likvidácia nesplnené, ostatné pravidlá splnené alebo mlčanie zdroja pri zmluve a konkurencii. Výsledok Vyradený a priorita null sú správne.",
       "log": [
         "researcher: Slovensko, 140 ľudí, kovové diely=True",
         "analyst: Vyradený: Likvidácia",
-        "reviewer (kolo 1): approve – Fakty sedia s profilom firmy: sídlo Žilina (Slovensko), 140 zamestnancov, používa oceľové a nerezové diely, v likvidácii je true podľa vety o zrušení s likvidáciou, exkluzívna zmluva a vlastná výroba sú null, lebo web o nich mlčí. Citáty v evidencii sa zhodujú s textom. Pravidlá zodpovedajú ICP: likvidácia je vylučujúci dôvod, takže výsledok Vyradený a priorita null sú správne. Ostatné pravidlá sú splnené alebo splnené podľa mlčania zdroja."
+        "reviewer (kolo 1): approve – Fakty sedia s profilom: odvetvie, Slovensko, 140 zamestnancov, oceľové a nerezové diely, likvidácia (rozhodnutie o zrušení s likvidáciou a likvidátor dokončuje zákazky). Stavy pravidiel zodpovedajú ICP: Likvidácia nesplnené, ostatné pravidlá splnené alebo mlčanie zdroja pri zmluve a konkurencii. Výsledok Vyradený a priorita null sú správne."
       ],
       "qualified": false,
       "priority": null,
       "reasons": [
-        "Likvidácia: Spoločníci rozhodli o zrušení spoločnosti s likvidáciou a likvidátor dokončuje zákazky, takže firma je v likvidácii."
+        "Likvidácia: Spoločníci rozhodli o zrušení spoločnosti s likvidáciou a likvidátor dokončuje zákazky, firma je v likvidácii, čo lead vylučuje."
       ],
       "expected_qualified": false,
       "expected_priority": null,
       "expected_reasons": [
         "v likvidácii"
       ],
-      "tokens_in": 7104,
-      "tokens_out": 1588
+      "tokens_in": 7072,
+      "tokens_out": 1655
     },
     {
       "id": "H19",
       "name": "Richtárová Stavby s. r. o.",
       "result": "Kvalifikovaný",
       "facts": {
+        "company_name": "Richtárová Stavby s. r. o.",
+        "industry": "výroba strojov a zariadení, jednoúčelové stroje a dopravníky",
         "country": "Slovensko",
         "employees": 26,
         "uses_metal_parts": true,
@@ -983,11 +1024,11 @@
       "missing_quotes": [],
       "review_rounds": 1,
       "approved": true,
-      "review_note": "Fakty sedia s profilom aj s ICP. Odvetvie, sídlo Žilina (Slovensko), 10 + 16 zamestnancov, nákup oceľových dielov od externých dodávateľov, odložená hala (growth_signal false) a bežná priorita zodpovedajú textu. Null hodnoty pre exkluzívnu zmluvu, likvidáciu a vlastnú výrobu sú správne, lebo zdroj o nich mlčí. Dielňa zatvorená v roku 2021 nespôsobuje konkurenta.",
+      "review_note": "Fakty sedia s profilom aj s ICP. Odvetvie, Slovensko, 10 + 16 = 26 zamestnancov a používanie oceľových dielov zodpovedajú textu. Odložená hala sa správne nepočíta ako rast, takže priorita bežná je správna. Vylučujúce pravidlá sú splnené, lebo zdroj o zmluve, likvidácii ani vlastnej výrobe nehovorí. Stavy pravidiel zodpovedajú ICP.",
       "log": [
         "researcher: Slovensko, 10+16 ľudí, kovové diely=True",
         "analyst: Kvalifikovaný (priorita bežná)",
-        "reviewer (kolo 1): approve – Fakty sedia s profilom aj s ICP. Odvetvie, sídlo Žilina (Slovensko), 10 + 16 zamestnancov, nákup oceľových dielov od externých dodávateľov, odložená hala (growth_signal false) a bežná priorita zodpovedajú textu. Null hodnoty pre exkluzívnu zmluvu, likvidáciu a vlastnú výrobu sú správne, lebo zdroj o nich mlčí. Dielňa zatvorená v roku 2021 nespôsobuje konkurenta."
+        "reviewer (kolo 1): approve – Fakty sedia s profilom aj s ICP. Odvetvie, Slovensko, 10 + 16 = 26 zamestnancov a používanie oceľových dielov zodpovedajú textu. Odložená hala sa správne nepočíta ako rast, takže priorita bežná je správna. Vylučujúce pravidlá sú splnené, lebo zdroj o zmluve, likvidácii ani vlastnej výrobe nehovorí. Stavy pravidiel zodpovedajú ICP."
       ],
       "qualified": true,
       "priority": "bežná",
@@ -995,14 +1036,16 @@
       "expected_qualified": true,
       "expected_priority": "bežná",
       "expected_reasons": [],
-      "tokens_in": 7218,
-      "tokens_out": 1330
+      "tokens_in": 7203,
+      "tokens_out": 1301
     },
     {
       "id": "H20",
       "name": "Moravčíková Montáže s. r. o.",
       "result": "Vyradený",
       "facts": {
+        "company_name": "Moravčíková Montáže s. r. o.",
+        "industry": "technické zariadenia budov; montáž vzduchotechniky a kúrenia v priemyselných halách",
         "country": "Maďarsko",
         "employees": 22,
         "uses_metal_parts": true,
@@ -1024,7 +1067,7 @@
       "wrong_rules": [],
       "evidence": [
         "Sídlo máme v Győri (Maďarsko), obchodnú kanceláriu aj v Bratislave.",
-        "Pôsobíme v oblasti technické zariadenia budov a montujeme vzduchotechniku a kúrenie v priemyselných halách.",
+        "montujeme vzduchotechniku a kúrenie v priemyselných halách",
         "V kancelárii pracuje 9 ľudí, na stavbách a v montážnych tímoch ďalších 13.",
         "Na zákazky spotrebujeme veľa oceľových a nerezových dielov, konzol a zváraných rámov.",
         "v lete spúšťame druhú výrobnú halu a rozširujeme okruh dodávateľov."
@@ -1032,11 +1075,11 @@
       "missing_quotes": [],
       "review_rounds": 1,
       "approved": true,
-      "review_note": "Fakty sedia s profilom: názov, odvetvie, sídlo Győr/Maďarsko, zamestnanci 9+13, kovové diely a signál rastu (druhá výrobná hala) zodpovedajú textu. Stavy pravidiel zodpovedajú ICP: sídlo nesplnené (Maďarsko nie je povolená krajina), veľkosť 22 zamestnancov je v rozsahu, neuvedené vylučujúce dôvody sa počítajú ako splnené, výsledok Vyradený a priorita prázdna sú správne.",
+      "review_note": "Fakty sedia s profilom: sídlo v Győri (Maďarsko), 9 + 13 zamestnancov, odvetvie technické zariadenia budov, oceľové a nerezové diely, rast a všetky citáty z evidencie sú v texte. Stavy pravidiel zodpovedajú ICP: Sídlo je nesplnené, lebo Maďarsko nie je povolená krajina, a ostatné tri vylučujúce dôvody sú splnené, pretože zdroj o nich mlčí. Výsledok Vyradený a priorita null sú správne, lebo lead nie je kvalifikovaný.",
       "log": [
         "researcher: Maďarsko, 9+13 ľudí, kovové diely=True",
         "analyst: Vyradený: Sídlo",
-        "reviewer (kolo 1): approve – Fakty sedia s profilom: názov, odvetvie, sídlo Győr/Maďarsko, zamestnanci 9+13, kovové diely a signál rastu (druhá výrobná hala) zodpovedajú textu. Stavy pravidiel zodpovedajú ICP: sídlo nesplnené (Maďarsko nie je povolená krajina), veľkosť 22 zamestnancov je v rozsahu, neuvedené vylučujúce dôvody sa počítajú ako splnené, výsledok Vyradený a priorita prázdna sú správne."
+        "reviewer (kolo 1): approve – Fakty sedia s profilom: sídlo v Győri (Maďarsko), 9 + 13 zamestnancov, odvetvie technické zariadenia budov, oceľové a nerezové diely, rast a všetky citáty z evidencie sú v texte. Stavy pravidiel zodpovedajú ICP: Sídlo je nesplnené, lebo Maďarsko nie je povolená krajina, a ostatné tri vylučujúce dôvody sú splnené, pretože zdroj o nich mlčí. Výsledok Vyradený a priorita null sú správne, lebo lead nie je kvalifikovaný."
       ],
       "qualified": false,
       "priority": null,
@@ -1048,14 +1091,16 @@
       "expected_reasons": [
         "sídlo mimo SK, CZ, AT"
       ],
-      "tokens_in": 7181,
-      "tokens_out": 1332
+      "tokens_in": 7125,
+      "tokens_out": 1628
     },
     {
       "id": "H21",
       "name": "Váska Stavby s. r. o.",
       "result": "Vyradený",
       "facts": {
+        "company_name": "Váska Stavby s. r. o.",
+        "industry": "výroba strojov a zariadení (jednoúčelové stroje a dopravníky)",
         "country": "Slovensko",
         "employees": 14,
         "uses_metal_parts": true,
@@ -1080,16 +1125,17 @@
         "Pôsobíme v oblasti výroba strojov a zariadení a vyrábame jednoúčelové stroje a dopravníky.",
         "V kancelárii pracuje 10 ľudí, v montážnom tíme ďalších 4.",
         "Na zákazky spotrebujeme veľa oceľových a nerezových dielov, konzol a zváraných rámov.",
-        "Exkluzívna zmluva s Oceľ Partner a. s. skončila minulý rok. Odvtedy máme dvoch stálych dodávateľov, ktorých sme vybrali v tendri, a sme s nimi spokojní."
+        "Exkluzívna zmluva s Oceľ Partner a. s. skončila minulý rok.",
+        "Odvtedy máme dvoch stálych dodávateľov, ktorých sme vybrali v tendri, a sme s nimi spokojní."
       ],
       "missing_quotes": [],
       "review_rounds": 1,
       "approved": true,
-      "review_note": "Kontrola faktov a pravidiel sedí. Názov, odvetvie, sídlo Žilina a Slovensko, počty zamestnancov 10 a 4 aj použitie kovových dielov zodpovedajú profilu. Exkluzívna zmluva je skončená, takže pravidlo je splnené. Likvidácia a konkurent nie sú v texte uvedené, takže sú splnené podľa ICP. Veľkosť 14 zamestnancov je pod limitom 20, lead je správne vyradený a priorita je null.",
+      "review_note": "Fakty sedia s profilom: sídlo Žilina, Slovensko, 10 + 4 zamestnancov, kovové diely, exkluzívna zmluva skončila, growth_signal false (ISO certifikát nie je rozširovanie výroby). Pravidlá sú správne: veľkosť 14 je pod limitom 20, takže lead je vyradený a priorita je null. Likvidácia a konkurent sú správne označené ako splnené, lebo zdroj o nich mlčí.",
       "log": [
         "researcher: Slovensko, 10+4 ľudí, kovové diely=True",
         "analyst: Vyradený: Veľkosť",
-        "reviewer (kolo 1): approve – Kontrola faktov a pravidiel sedí. Názov, odvetvie, sídlo Žilina a Slovensko, počty zamestnancov 10 a 4 aj použitie kovových dielov zodpovedajú profilu. Exkluzívna zmluva je skončená, takže pravidlo je splnené. Likvidácia a konkurent nie sú v texte uvedené, takže sú splnené podľa ICP. Veľkosť 14 zamestnancov je pod limitom 20, lead je správne vyradený a priorita je null."
+        "reviewer (kolo 1): approve – Fakty sedia s profilom: sídlo Žilina, Slovensko, 10 + 4 zamestnancov, kovové diely, exkluzívna zmluva skončila, growth_signal false (ISO certifikát nie je rozširovanie výroby). Pravidlá sú správne: veľkosť 14 je pod limitom 20, takže lead je vyradený a priorita je null. Likvidácia a konkurent sú správne označené ako splnené, lebo zdroj o nich mlčí."
       ],
       "qualified": false,
       "priority": null,
@@ -1101,14 +1147,16 @@
       "expected_reasons": [
         "veľkosť 14 mimo 20 až 500"
       ],
-      "tokens_in": 7288,
-      "tokens_out": 1305
+      "tokens_in": 7260,
+      "tokens_out": 1159
     },
     {
       "id": "H22",
       "name": "Mihálik Stavby s. r. o.",
       "result": "Kvalifikovaný",
       "facts": {
+        "company_name": "Mihálik Stavby s. r. o.",
+        "industry": "technické zariadenia budov; montáž vzduchotechniky a kúrenia v priemyselných halách",
         "country": "Slovensko",
         "employees": 153,
         "uses_metal_parts": true,
@@ -1130,6 +1178,7 @@
       "wrong_rules": [],
       "evidence": [
         "Sídlo máme v meste Žilina (Slovensko).",
+        "Pôsobíme v oblasti technické zariadenia budov a montujeme vzduchotechniku a kúrenie v priemyselných halách.",
         "Tím má dnes 153 stálych zamestnancov.",
         "Konzoly a rámy sme kedysi zvárali vo vlastnej dielni. Tú sme v roku 2021 zatvorili a odvtedy všetky oceľové diely nakupujeme od externých dodávateľov.",
         "o zrušení spoločnosti sa neuvažuje, minulý rok sme rástli o 12 %.",
@@ -1138,11 +1187,11 @@
       "missing_quotes": [],
       "review_rounds": 1,
       "approved": true,
-      "review_note": "Fakty sedia s profilom aj s ICP: sídlo Žilina (SK), 153 zamestnancov, odvetvie TZB, nákup oceľových dielov od externých dodávateľov, bez likvidácie, bez vlastnej výroby na predaj. Priorita vysoká je správna, lebo firma spúšťa druhú výrobnú halu a rozširuje dodávateľov. Drobná nepresnosť vo formulácii detailu pravidla Konkurent nemení výsledok, preto nevraciam.",
+      "review_note": "Fakty sedia s profilom aj s ICP. Sídlo Slovensko, 153 zamestnancov, používa oceľové diely (nakupuje ich externe od roku 2021), exkluzívna zmluva a likvidácia nie sú uvedené, firma nevyrába rovnaké diely. Odvetvie technické zariadenia budov patrí do ICP. Priorita vysoká sedí, lebo firma spúšťa druhú výrobnú halu a rozširuje okruh dodávateľov. Citáty sú doslovné.",
       "log": [
         "researcher: Slovensko, 153 ľudí, kovové diely=True",
         "analyst: Kvalifikovaný (priorita vysoká)",
-        "reviewer (kolo 1): approve – Fakty sedia s profilom aj s ICP: sídlo Žilina (SK), 153 zamestnancov, odvetvie TZB, nákup oceľových dielov od externých dodávateľov, bez likvidácie, bez vlastnej výroby na predaj. Priorita vysoká je správna, lebo firma spúšťa druhú výrobnú halu a rozširuje dodávateľov. Drobná nepresnosť vo formulácii detailu pravidla Konkurent nemení výsledok, preto nevraciam."
+        "reviewer (kolo 1): approve – Fakty sedia s profilom aj s ICP. Sídlo Slovensko, 153 zamestnancov, používa oceľové diely (nakupuje ich externe od roku 2021), exkluzívna zmluva a likvidácia nie sú uvedené, firma nevyrába rovnaké diely. Odvetvie technické zariadenia budov patrí do ICP. Priorita vysoká sedí, lebo firma spúšťa druhú výrobnú halu a rozširuje okruh dodávateľov. Citáty sú doslovné."
       ],
       "qualified": true,
       "priority": "vysoká",
@@ -1150,14 +1199,16 @@
       "expected_qualified": true,
       "expected_priority": "vysoká",
       "expected_reasons": [],
-      "tokens_in": 7314,
-      "tokens_out": 1832
+      "tokens_in": 7372,
+      "tokens_out": 1785
     },
     {
       "id": "H23",
       "name": "Timka Montáže s. r. o.",
       "result": "Kvalifikovaný",
       "facts": {
+        "company_name": "Timka Montáže s. r. o.",
+        "industry": "stavebníctvo a montáže",
         "country": "Rakúsko",
         "employees": 98,
         "uses_metal_parts": true,
@@ -1187,11 +1238,11 @@
       "missing_quotes": [],
       "review_rounds": 1,
       "approved": true,
-      "review_note": "Kontrola faktov a stavov pravidiel sedí s profilom aj s ICP. Odvetvie, sídlo Linz/Rakúsko a 98 zamestnancov zodpovedajú profilu. uses_metal_parts=true je podložené tým, že firma nakupuje oceľové diely a realizuje montáže oceľových konštrukcií. exclusive_supplier_contract=false zodpovedá skončenej zmluve s Oceľ Partner. makes_same_parts=false zodpovedá zatvorenej dielni z roku 2021. growth_signal=false a priorita bežná sedia, lebo profil nespomína rozširovanie ani hľadanie nového dodávateľa, iba výber dvoch stálych dodávateľov v tendri. Výsledok Kvalifikovaný je v súlade s ICP.",
+      "review_note": "Fakty sedia s profilom aj s ICP: odvetvie stavebníctvo a montáže, sídlo Linz v Rakúsku, 98 zamestnancov, nákup oceľových dielov od externých dodávateľov, exkluzívna zmluva skončila minulý rok. Likvidácia a vlastná výroba nie sú v zdroji uvedené, takže pravidlá sú splnené. Priorita bežná je správna, lebo profil neuvádza rozširovanie výroby ani hľadanie nového dodávateľa.",
       "log": [
         "researcher: Rakúsko, 98 ľudí, kovové diely=True",
         "analyst: Kvalifikovaný (priorita bežná)",
-        "reviewer (kolo 1): approve – Kontrola faktov a stavov pravidiel sedí s profilom aj s ICP. Odvetvie, sídlo Linz/Rakúsko a 98 zamestnancov zodpovedajú profilu. uses_metal_parts=true je podložené tým, že firma nakupuje oceľové diely a realizuje montáže oceľových konštrukcií. exclusive_supplier_contract=false zodpovedá skončenej zmluve s Oceľ Partner. makes_same_parts=false zodpovedá zatvorenej dielni z roku 2021. growth_signal=false a priorita bežná sedia, lebo profil nespomína rozširovanie ani hľadanie nového dodávateľa, iba výber dvoch stálych dodávateľov v tendri. Výsledok Kvalifikovaný je v súlade s ICP."
+        "reviewer (kolo 1): approve – Fakty sedia s profilom aj s ICP: odvetvie stavebníctvo a montáže, sídlo Linz v Rakúsku, 98 zamestnancov, nákup oceľových dielov od externých dodávateľov, exkluzívna zmluva skončila minulý rok. Likvidácia a vlastná výroba nie sú v zdroji uvedené, takže pravidlá sú splnené. Priorita bežná je správna, lebo profil neuvádza rozširovanie výroby ani hľadanie nového dodávateľa."
       ],
       "qualified": true,
       "priority": "bežná",
@@ -1199,14 +1250,16 @@
       "expected_qualified": true,
       "expected_priority": "bežná",
       "expected_reasons": [],
-      "tokens_in": 7237,
-      "tokens_out": 1386
+      "tokens_in": 7217,
+      "tokens_out": 1266
     },
     {
       "id": "H24",
       "name": "Tatarová Systems s. r. o.",
       "result": "Kvalifikovaný",
       "facts": {
+        "company_name": "Tatarová Systems s. r. o.",
+        "industry": "výroba strojov a zariadení, jednoúčelové stroje a dopravníky",
         "country": "Slovensko",
         "employees": 36,
         "uses_metal_parts": true,
@@ -1228,19 +1281,18 @@
       "wrong_rules": [],
       "evidence": [
         "Sídlo máme v meste Žilina (Slovensko)",
-        "vyrábame jednoúčelové stroje a dopravníky",
+        "Pôsobíme v oblasti výroba strojov a zariadení a vyrábame jednoúčelové stroje a dopravníky.",
         "V kancelárii pracuje 8 ľudí, na stavbách a v montážnych tímoch ďalších 28.",
-        "Na zákazky spotrebujeme veľa oceľových a nerezových dielov, konzol a zváraných rámov.",
-        "Novinky: obnovili sme certifikát ISO 9001."
+        "Na zákazky spotrebujeme veľa oceľových a nerezových dielov, konzol a zváraných rámov."
       ],
       "missing_quotes": [],
       "review_rounds": 1,
       "approved": true,
-      "review_note": "Fakty sedia s profilom: sídlo Žilina (Slovensko), odvetvie výroba strojov, zamestnanci 8 + 28, používanie oceľových a nerezových dielov. Obchodná kancelária v Győri nerozhoduje. Vylučujúce dôvody zdroj neuvádza, takže sú splnené. Priorita bežná je správna, lebo profil nemá signál rozširovania výroby ani hľadania dodávateľa; novinka o ISO 9001 to nie je. Výsledok Kvalifikovaný zodpovedá pravidlám ICP.",
+      "review_note": "Kontrola faktov a pravidiel nenašla chybu. Názov, odvetvie, sídlo (Slovensko), počty zamestnancov 8 a 28 (spolu 36) aj údaj o použití kovových dielov zodpovedajú profilu a citáty sedia doslovne. Pobočka v Győri nerozhoduje o krajine, takže Slovensko je správne. Growth_signal je false, lebo jediná novinka je obnovený certifikát ISO 9001, čo nie je rozširovanie výroby ani hľadanie dodávateľa, takže priorita bežná je správna. Exkluzívna zmluva, likvidácia a vlastná výroba sú null, lebo text o nich mlčí, a podľa ICP je pravidlo splnené. Výsledok Kvalifikovaný sedí s pravidlami 1 až 4.",
       "log": [
         "researcher: Slovensko, 8+28 ľudí, kovové diely=True",
         "analyst: Kvalifikovaný (priorita bežná)",
-        "reviewer (kolo 1): approve – Fakty sedia s profilom: sídlo Žilina (Slovensko), odvetvie výroba strojov, zamestnanci 8 + 28, používanie oceľových a nerezových dielov. Obchodná kancelária v Győri nerozhoduje. Vylučujúce dôvody zdroj neuvádza, takže sú splnené. Priorita bežná je správna, lebo profil nemá signál rozširovania výroby ani hľadania dodávateľa; novinka o ISO 9001 to nie je. Výsledok Kvalifikovaný zodpovedá pravidlám ICP."
+        "reviewer (kolo 1): approve – Kontrola faktov a pravidiel nenašla chybu. Názov, odvetvie, sídlo (Slovensko), počty zamestnancov 8 a 28 (spolu 36) aj údaj o použití kovových dielov zodpovedajú profilu a citáty sedia doslovne. Pobočka v Győri nerozhoduje o krajine, takže Slovensko je správne. Growth_signal je false, lebo jediná novinka je obnovený certifikát ISO 9001, čo nie je rozširovanie výroby ani hľadanie dodávateľa, takže priorita bežná je správna. Exkluzívna zmluva, likvidácia a vlastná výroba sú null, lebo text o nich mlčí, a podľa ICP je pravidlo splnené. Výsledok Kvalifikovaný sedí s pravidlami 1 až 4."
       ],
       "qualified": true,
       "priority": "bežná",
@@ -1248,8 +1300,8 @@
       "expected_qualified": true,
       "expected_priority": "bežná",
       "expected_reasons": [],
-      "tokens_in": 7027,
-      "tokens_out": 1480
+      "tokens_in": 7010,
+      "tokens_out": 1449
     }
   ]
 }

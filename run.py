@@ -64,7 +64,7 @@ def evaluate(t: dict, single: bool) -> dict:
         for key in ("exclusive_supplier_contract", "in_liquidation", "makes_same_parts"):
             got[key] = bool(got[key])         # the answer key does not tell "denied" from "not mentioned"
         statuses = {c.rule: c.status for c in v.criteria}
-        row |= {"result": v.result, "facts": {k: got[k] for k in expected_facts(t["facts"])}, "rules": statuses,
+        row |= {"result": v.result, "facts": {k: got[k] for k in ["company_name", "industry", *expected_facts(t["facts"])]}, "rules": statuses,
                 "wrong_facts": differences(got, expected_facts(t["facts"])),
                 "wrong_rules": differences(statuses, expected_rules(t["facts"])),
                 "evidence": facts.evidence, "missing_quotes": missing_quotes(facts.evidence, load_profile(t["id"])),
