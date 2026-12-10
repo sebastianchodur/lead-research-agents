@@ -6,10 +6,10 @@
     "qualified_correct": 23,
     "priority_correct": 11,
     "priority_checked": 11,
-    "review_returned": 0,
-    "seconds": 40,
-    "tokens_in": 35033,
-    "tokens_out": 3698
+    "seconds": 11,
+    "workers": 4,
+    "tokens_in": 39185,
+    "tokens_out": 4718
   },
   "companies": [
     {
@@ -21,10 +21,8 @@
       "expected_qualified": true,
       "expected_priority": "bežná",
       "expected_reasons": [],
-      "review_rounds": 0,
-      "review_note": null,
-      "evidence": [],
-      "log": []
+      "tokens_in": 1604,
+      "tokens_out": 27
     },
     {
       "id": "H02",
@@ -32,17 +30,15 @@
       "qualified": false,
       "priority": null,
       "reasons": [
-        "Krajina: sídlo firmy je v Maďarsku (Győr), nie na Slovensku, v Česku ani v Rakúsku; pobočka alebo kancelária v Bratislave nerozhoduje."
+        "Krajina: sídlo firmy je v Maďarsku (Győr), nie na Slovensku, v Česku ani v Rakúsku; obchodná kancelária v Bratislave nerozhoduje"
       ],
       "expected_qualified": false,
       "expected_priority": null,
       "expected_reasons": [
         "sídlo mimo SK, CZ, AT"
       ],
-      "review_rounds": 0,
-      "review_note": null,
-      "evidence": [],
-      "log": []
+      "tokens_in": 1605,
+      "tokens_out": 93
     },
     {
       "id": "H03",
@@ -50,17 +46,15 @@
       "qualified": false,
       "priority": null,
       "reasons": [
-        "Krajina: sídlo firmy je v Maďarsku (Győr), nie na Slovensku, v Česku ani v Rakúsku; pobočka alebo kancelária v Bratislave nerozhoduje"
+        "Krajina: sídlo firmy je v Maďarsku (Győr), nie na Slovensku, v Česku ani v Rakúsku; obchodná kancelária v Bratislave podľa pravidla nerozhoduje."
       ],
       "expected_qualified": false,
       "expected_priority": null,
       "expected_reasons": [
         "sídlo mimo SK, CZ, AT"
       ],
-      "review_rounds": 0,
-      "review_note": null,
-      "evidence": [],
-      "log": []
+      "tokens_in": 1632,
+      "tokens_out": 311
     },
     {
       "id": "H04",
@@ -68,17 +62,15 @@
       "qualified": false,
       "priority": null,
       "reasons": [
-        "firma sama vyrába rovnaké diely a predáva ich ďalším odberateľom (je to konkurent)"
+        "Vylučujúci dôvod: firma sama vyrába rovnaké diely (konzoly, zvárané rámy) a predáva ich ďalším stavebným firmám, je konkurent"
       ],
       "expected_qualified": false,
       "expected_priority": null,
       "expected_reasons": [
         "konkurent"
       ],
-      "review_rounds": 0,
-      "review_note": null,
-      "evidence": [],
-      "log": []
+      "tokens_in": 1634,
+      "tokens_out": 369
     },
     {
       "id": "H05",
@@ -86,17 +78,15 @@
       "qualified": false,
       "priority": null,
       "reasons": [
-        "Firma sama vyrába konzoly a zvárané rámy a predáva ich ďalším stavebným firmám, je teda konkurent (vylučujúce pravidlo)."
+        "Vylučujúci dôvod: firma sama vyrába rovnaké diely (konzoly, zvárané rámy) a predáva ich ďalším odberateľom, je konkurent"
       ],
       "expected_qualified": false,
       "expected_priority": null,
       "expected_reasons": [
         "konkurent"
       ],
-      "review_rounds": 0,
-      "review_note": null,
-      "evidence": [],
-      "log": []
+      "tokens_in": 1640,
+      "tokens_out": 371
     },
     {
       "id": "H06",
@@ -104,17 +94,15 @@
       "qualified": false,
       "priority": null,
       "reasons": [
-        "Exkluzívna zmluva s iným dodávateľom kovových dielov (Oceľ Partner a. s.) platí do roku 2029"
+        "Vylučuje lead: exkluzívna zmluva s iným dodávateľom kovových dielov (Oceľ Partner a. s.) platí do roku 2029"
       ],
       "expected_qualified": false,
       "expected_priority": null,
       "expected_reasons": [
         "platná exkluzívna zmluva"
       ],
-      "review_rounds": 0,
-      "review_note": null,
-      "evidence": [],
-      "log": []
+      "tokens_in": 1664,
+      "tokens_out": 279
     },
     {
       "id": "H07",
@@ -125,10 +113,8 @@
       "expected_qualified": true,
       "expected_priority": "vysoká",
       "expected_reasons": [],
-      "review_rounds": 0,
-      "review_note": null,
-      "evidence": [],
-      "log": []
+      "tokens_in": 1652,
+      "tokens_out": 28
     },
     {
       "id": "H08",
@@ -136,17 +122,15 @@
       "qualified": false,
       "priority": null,
       "reasons": [
-        "firma sama vyrába rovnaké diely a predáva ich ďalším odberateľom (je to konkurent)"
+        "Vylučuje lead: firma sama vyrába konzoly a zvárané rámy a predáva ich ďalším stavebným firmám (konkurent)."
       ],
       "expected_qualified": false,
       "expected_priority": null,
       "expected_reasons": [
         "konkurent"
       ],
-      "review_rounds": 0,
-      "review_note": null,
-      "evidence": [],
-      "log": []
+      "tokens_in": 1681,
+      "tokens_out": 324
     },
     {
       "id": "H09",
@@ -157,10 +141,8 @@
       "expected_qualified": true,
       "expected_priority": "bežná",
       "expected_reasons": [],
-      "review_rounds": 0,
-      "review_note": null,
-      "evidence": [],
-      "log": []
+      "tokens_in": 1615,
+      "tokens_out": 157
     },
     {
       "id": "H10",
@@ -168,17 +150,15 @@
       "qualified": false,
       "priority": null,
       "reasons": [
-        "Veľkosť: spolu 525 zamestnancov (298 v centrále + 227 v pobočkách), čo presahuje limit 500"
+        "Pravidlo 3 (veľkosť): spolu 525 zamestnancov (298 v centrále + 227 v pobočkách), čo presahuje limit 500."
       ],
       "expected_qualified": false,
       "expected_priority": null,
       "expected_reasons": [
         "veľkosť 525 mimo 20 až 500"
       ],
-      "review_rounds": 0,
-      "review_note": null,
-      "evidence": [],
-      "log": []
+      "tokens_in": 1607,
+      "tokens_out": 200
     },
     {
       "id": "H11",
@@ -189,10 +169,8 @@
       "expected_qualified": true,
       "expected_priority": "bežná",
       "expected_reasons": [],
-      "review_rounds": 0,
-      "review_note": null,
-      "evidence": [],
-      "log": []
+      "tokens_in": 1657,
+      "tokens_out": 27
     },
     {
       "id": "H12",
@@ -200,17 +178,15 @@
       "qualified": false,
       "priority": null,
       "reasons": [
-        "Sídlo firmy nie je na Slovensku, v Česku ani v Rakúsku (sídlo je v Győri, Maďarsko); pobočka alebo kancelária v Bratislave nerozhoduje."
+        "Krajina: sídlo firmy je v Maďarsku (Győr), nie na Slovensku, v Česku ani v Rakúsku; pobočka alebo kancelária v Bratislave nerozhoduje"
       ],
       "expected_qualified": false,
       "expected_priority": null,
       "expected_reasons": [
         "sídlo mimo SK, CZ, AT"
       ],
-      "review_rounds": 0,
-      "review_note": null,
-      "evidence": [],
-      "log": []
+      "tokens_in": 1666,
+      "tokens_out": 316
     },
     {
       "id": "H13",
@@ -221,10 +197,8 @@
       "expected_qualified": true,
       "expected_priority": "bežná",
       "expected_reasons": [],
-      "review_rounds": 0,
-      "review_note": null,
-      "evidence": [],
-      "log": []
+      "tokens_in": 1620,
+      "tokens_out": 27
     },
     {
       "id": "H14",
@@ -235,10 +209,8 @@
       "expected_qualified": true,
       "expected_priority": "bežná",
       "expected_reasons": [],
-      "review_rounds": 0,
-      "review_note": null,
-      "evidence": [],
-      "log": []
+      "tokens_in": 1610,
+      "tokens_out": 280
     },
     {
       "id": "H15",
@@ -246,16 +218,14 @@
       "qualified": false,
       "priority": null,
       "reasons": [
-        "Krajina: sídlo nie je na Slovensku, v Česku ani v Rakúsku (sídlo je v Žiline na Slovensku, takže toto pravidlo je splnené; obchodná kancelária v Maďarsku nerozhoduje)",
-        "Veľkosť: spolu 39 zamestnancov (10 v kancelárii + 29 na stavbách), čo spĺňa rozsah 20 až 500"
+        "Veľkosť: 10 + 29 = 39 zamestnancov, v rozsahu 20 až 500, ale pravidlo 3 je splnené",
+        "Pravidlo 2 (krajina) je splnené: sídlo v Žiline (Slovensko)"
       ],
       "expected_qualified": true,
       "expected_priority": "bežná",
       "expected_reasons": [],
-      "review_rounds": 0,
-      "review_note": null,
-      "evidence": [],
-      "log": []
+      "tokens_in": 1594,
+      "tokens_out": 112
     },
     {
       "id": "H16",
@@ -266,10 +236,8 @@
       "expected_qualified": true,
       "expected_priority": "bežná",
       "expected_reasons": [],
-      "review_rounds": 0,
-      "review_note": null,
-      "evidence": [],
-      "log": []
+      "tokens_in": 1630,
+      "tokens_out": 240
     },
     {
       "id": "H17",
@@ -277,17 +245,15 @@
       "qualified": false,
       "priority": null,
       "reasons": [
-        "firma sama vyrába rovnaké diely a predáva ich ďalším odberateľom (je to konkurent)"
+        "Vylučuje lead: firma sama vyrába konzoly a zvárané rámy a predáva ich ďalším stavebným firmám, je to konkurent"
       ],
       "expected_qualified": false,
       "expected_priority": null,
       "expected_reasons": [
         "konkurent"
       ],
-      "review_rounds": 0,
-      "review_note": null,
-      "evidence": [],
-      "log": []
+      "tokens_in": 1640,
+      "tokens_out": 400
     },
     {
       "id": "H18",
@@ -295,17 +261,15 @@
       "qualified": false,
       "priority": null,
       "reasons": [
-        "Firma je v likvidácii (spoločníci rozhodli o zrušení s likvidáciou)"
+        "firma je v likvidácii (vylučujúci dôvod: spoločníci rozhodli o zrušení s likvidáciou)"
       ],
       "expected_qualified": false,
       "expected_priority": null,
       "expected_reasons": [
         "v likvidácii"
       ],
-      "review_rounds": 0,
-      "review_note": null,
-      "evidence": [],
-      "log": []
+      "tokens_in": 1635,
+      "tokens_out": 299
     },
     {
       "id": "H19",
@@ -316,10 +280,8 @@
       "expected_qualified": true,
       "expected_priority": "bežná",
       "expected_reasons": [],
-      "review_rounds": 0,
-      "review_note": null,
-      "evidence": [],
-      "log": []
+      "tokens_in": 1629,
+      "tokens_out": 265
     },
     {
       "id": "H20",
@@ -327,17 +289,15 @@
       "qualified": false,
       "priority": null,
       "reasons": [
-        "Krajina: sídlo firmy je v Maďarsku (Győr), nie na Slovensku, v Česku alebo v Rakúsku; obchodná kancelária v Bratislave nerozhoduje."
+        "Krajina: sídlo firmy je v Győri (Maďarsko), nie na Slovensku, v Česku alebo v Rakúsku; obchodná kancelária v Bratislave na tom nemení nič."
       ],
       "expected_qualified": false,
       "expected_priority": null,
       "expected_reasons": [
         "sídlo mimo SK, CZ, AT"
       ],
-      "review_rounds": 0,
-      "review_note": null,
-      "evidence": [],
-      "log": []
+      "tokens_in": 1610,
+      "tokens_out": 248
     },
     {
       "id": "H21",
@@ -345,17 +305,15 @@
       "qualified": false,
       "priority": null,
       "reasons": [
-        "Veľkosť: spolu 14 zamestnancov (10 + 4), čo je pod minimom 20"
+        "Veľkosť: spolu 14 zamestnancov (10 v kancelárii + 4 v montážnom tíme), čo je pod minimom 20"
       ],
       "expected_qualified": false,
       "expected_priority": null,
       "expected_reasons": [
         "veľkosť 14 mimo 20 až 500"
       ],
-      "review_rounds": 0,
-      "review_note": null,
-      "evidence": [],
-      "log": []
+      "tokens_in": 1644,
+      "tokens_out": 263
     },
     {
       "id": "H22",
@@ -366,10 +324,8 @@
       "expected_qualified": true,
       "expected_priority": "vysoká",
       "expected_reasons": [],
-      "review_rounds": 0,
-      "review_note": null,
-      "evidence": [],
-      "log": []
+      "tokens_in": 1653,
+      "tokens_out": 28
     },
     {
       "id": "H23",
@@ -380,10 +336,8 @@
       "expected_qualified": true,
       "expected_priority": "bežná",
       "expected_reasons": [],
-      "review_rounds": 0,
-      "review_note": null,
-      "evidence": [],
-      "log": []
+      "tokens_in": 1669,
+      "tokens_out": 27
     },
     {
       "id": "H24",
@@ -394,10 +348,8 @@
       "expected_qualified": true,
       "expected_priority": "bežná",
       "expected_reasons": [],
-      "review_rounds": 0,
-      "review_note": null,
-      "evidence": [],
-      "log": []
+      "tokens_in": 1594,
+      "tokens_out": 27
     }
   ]
 }

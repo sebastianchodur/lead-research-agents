@@ -19,6 +19,7 @@ import pandas as pd
 import streamlit as st
 
 from agents import ICP, app as graph, fit_score, initial_state
+from rules import missing_quotes, read_limits
 from scraper import as_profile, fetch_company
 
 DEMO_PORT = 8765
@@ -63,10 +64,11 @@ def evaluate(url: str, icp: str, box) -> dict:
             for key, value in changes.items():
                 final[key] = final[key] + value if key in ("log", "tokens_in", "tokens_out") else value
     v = final["verdict"]
-    result = "Kvalifikovaný" if v.qualified else "Overiť" if v.needs_check else "Vyradený"
-    return {"url": url, "error": None, "name": final["facts"].company_name, "result": result,
+    return {"url": url, "error": None, "name": final["facts"].company_name, "result": v.result,
             "priority": v.priority, "score": fit_score(v), "reasons": v.reasons, "criteria": v.criteria,
-            "evidence": final["facts"].evidence, "pages": [p["url"] for p in site["pages"]],
+            "evidence": final["facts"].evidence,
+            "missing_quotes": missing_quotes(final["facts"].evidence, final["profile"]),
+            "approved": final["review"].decision == "approve", "note": final["review"].note, "pages": [p["url"] for p in site["pages"]],
             "log": final["log"], "tokens": final["tokens_in"] + final["tokens_out"]}
 
 
@@ -78,11 +80,18 @@ st.write("Vložte weby firiem. Aplikácia ich prečíta, traja AI agenti každú
 with st.sidebar:
     st.subheader("Profil ideálneho zákazníka")
     icp = st.text_area("Pravidlá, podľa ktorých agenti rozhodujú", ICP, height=420)
+    try:
+        limits = read_limits(icp)
+        st.caption(f"Program kontroluje: {', '.join(limits.countries)}; "
+                   f"{limits.min_employees} až {limits.max_employees} zamestnancov.")
+    except ValueError as e:
+        limits = None
+        st.error(str(e))
     st.caption("Zmena platí pre ďalšie vyhodnotenie. Agenti: Researcher, Analyst, Reviewer (Claude Haiku).")
 
 urls_text = st.text_area("Weby firiem, jedna adresa na riadok", "\n".join(demo_urls()), height=200,
                          help="Predvyplnené sú ukážkové weby fiktívnych firiem.")
-if st.button("Vyhodnotiť", type="primary"):
+if st.button("Vyhodnotiť", type="primary", disabled=limits is None):
     urls = [u.strip() for u in urls_text.splitlines() if u.strip()]
     results = []
     progress = st.progress(0.0, text="Vyhodnocujem")
@@ -109,9 +118,9 @@ if results:
 
     table = pd.DataFrame([{
         "Firma": r["name"], "Výsledok": r["result"], "Priorita": r["priority"] or "",
-        "Zhoda s profilom": r["score"],
-        "Dôvod": "; ".join(r["reasons"]) or ("chýba: " + ", ".join(c.rule for c in r["criteria"] if c.status == "neznáme")
-                                             if r["result"] == "Overiť" else "spĺňa všetky pravidlá"),
+        "Zhoda s profilom": r["score"], "Reviewer": "schválil" if r["approved"] else "neschválil",
+        "Dôvod": " ".join(r["reasons"]) or ("chýba: " + ", ".join(c.rule for c in r["criteria"] if c.status == "neznáme")
+                                            if r["result"] == "Overiť" else "spĺňa všetky pravidlá"),
         "Web": r["url"],
     } for r in ok])
     st.dataframe(
@@ -128,11 +137,13 @@ if results:
     st.subheader("Detail firmy")
     for r in ok:
         with st.expander(f"{r['name']} – {r['result']}, zhoda {r['score']} %"):
-            st.dataframe(pd.DataFrame([{"Pravidlo": c.rule, "Stav": c.status, "Na čom to stojí": c.detail}
-                                       for c in r["criteria"]]), hide_index=True, use_container_width=True)
+            st.table(pd.DataFrame([{"Pravidlo": c.rule, "Stav": c.status, "Na čom to stojí": c.detail}
+                                   for c in r["criteria"]]).set_index("Pravidlo"))
+            if not r["approved"]:
+                st.warning(f"Reviewer výsledok neschválil: {r['note']}")
             st.markdown("**Citáty z webu**")
             for q in r["evidence"]:
-                st.markdown(f"> {q}")
+                st.markdown(f"> {q}" + (" (na webe sa doslova nenašlo)" if q in r["missing_quotes"] else ""))
             st.markdown("**Prečítané stránky:** " + ", ".join(r["pages"]))
             st.markdown("**Záznam agentov**")
             st.code("\n".join(r["log"]), language=None, wrap_lines=True)

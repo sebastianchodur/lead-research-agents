@@ -14,19 +14,26 @@ Run:  uv run scraper.py https://example.com
 import re
 import sys
 import time
+from itertools import zip_longest
 from urllib import robotparser
 from urllib.parse import urljoin, urlparse
 
 from playwright.sync_api import Error as PlaywrightError
 from playwright.sync_api import sync_playwright
 
-USER_AGENT = "Mozilla/5.0 (compatible; lead-research-demo/1.0)"
+BOT_NAME = "lead-research-demo"                # the name robots.txt rules are matched against
+USER_AGENT = f"Mozilla/5.0 (compatible; {BOT_NAME}/1.0)"
 MAX_SUBPAGES = 4
 MAX_CHARS_PER_PAGE = 4000
 DELAY_SECONDS = 1.0
-# words in a link's text or address that point to pages with company facts
-KEYWORDS = re.compile(r"o-nas|o nás|onas|about|o-firme|o firme|spolo[cč]nos|company|kontakt|contact|"
-                      r"kari[eé]r|career|pr[aá]ca|jobs|novinky|aktuality|news|referenc", re.I)
+# words in a link's text or address that point to pages with company facts, the most useful kind first
+KINDS = [re.compile(words, re.I) for words in (
+    r"o-nas|o nás|onas|about|o-firme|o firme|o-spolo[cč]nosti|o spolo[cč]nosti|profil|company",
+    r"kontakt|contact",
+    r"kari[eé]r|career|pr[aá]ca|jobs",
+    r"novinky|aktuality|news",
+    r"referenc|spolo[cč]nos",
+)]
 SKIP = re.compile(r"\.(pdf|jpe?g|png|gif|zip|docx?|xlsx?)$|mailto:|tel:|#", re.I)
 
 
@@ -40,7 +47,29 @@ def allowed(url: str, cache: dict) -> bool:
             rp = None
         cache[root] = rp
     rp = cache[root]
-    return rp is None or rp.can_fetch(USER_AGENT, url)
+    return rp is None or rp.can_fetch(BOT_NAME, url)
+
+
+def site_name(url: str) -> str:
+    """example.com and www.example.com are the same site."""
+    return urlparse(url).netloc.lower().removeprefix("www.")
+
+
+def pick_links(links: list[tuple[str, str]], base: str) -> list[str]:
+    """Addresses worth reading from (href, label) pairs, same site only. One page of every kind
+    comes first, so five "about us" links do not push out the contact page."""
+    groups = [[] for _ in KINDS]
+    seen = {base.split("#")[0].rstrip("/")}
+    for href, label in links:
+        full = urljoin(base, href).split("#")[0]
+        if site_name(full) != site_name(base) or SKIP.search(href) or full.rstrip("/") in seen:
+            continue
+        words = urlparse(full).path + " " + label
+        kind = next((i for i, pattern in enumerate(KINDS) if pattern.search(words)), None)
+        if kind is not None:
+            seen.add(full.rstrip("/"))
+            groups[kind].append(full)
+    return [url for row in zip_longest(*groups) for url in row if url]
 
 
 def page_text(page) -> str:
@@ -54,7 +83,6 @@ def fetch_company(url: str, on_page=None) -> dict:
     on_page(url) is called before each page is opened (for progress in the app)."""
     if not url.startswith("http"):
         url = "https://" + url
-    domain = urlparse(url).netloc
     robots, pages, skipped = {}, [], []
     with sync_playwright() as p:
         browser = p.chromium.launch()
@@ -64,18 +92,14 @@ def fetch_company(url: str, on_page=None) -> dict:
                 return {"url": url, "pages": [], "skipped": [url], "error": "robots.txt zakazuje túto stránku"}
             if on_page:
                 on_page(url)
-            page.goto(url, wait_until="domcontentloaded", timeout=20000)
+            response = page.goto(url, wait_until="domcontentloaded", timeout=20000)
+            if response and response.status >= 400:
+                return {"url": url, "pages": [], "skipped": [url], "error": f"web vrátil chybu {response.status}"}
             pages.append({"url": page.url, "text": page_text(page)})
-
-            candidates = []
-            for link in page.locator("a[href]").all():
-                href = link.get_attribute("href") or ""
-                label = (link.inner_text() or "").strip()
-                full = urljoin(page.url, href).split("#")[0]
-                if (urlparse(full).netloc == domain and not SKIP.search(href)
-                        and KEYWORDS.search(href + " " + label) and full not in candidates
-                        and full.rstrip("/") != page.url.rstrip("/")):
-                    candidates.append(full)
+            # read all links at once; textContent also covers menus that are collapsed
+            links = page.eval_on_selector_all(
+                "a[href]", "els => els.map(a => [a.getAttribute('href'), (a.textContent || '').trim()])")
+            candidates = pick_links(links, page.url)
 
             for sub in candidates[:MAX_SUBPAGES]:
                 if not allowed(sub, robots):
@@ -85,7 +109,10 @@ def fetch_company(url: str, on_page=None) -> dict:
                 if on_page:
                     on_page(sub)
                 try:
-                    page.goto(sub, wait_until="domcontentloaded", timeout=20000)
+                    response = page.goto(sub, wait_until="domcontentloaded", timeout=20000)
+                    if response and response.status >= 400:
+                        skipped.append(sub)
+                        continue
                     pages.append({"url": page.url, "text": page_text(page)})
                 except PlaywrightError:
                     skipped.append(sub)

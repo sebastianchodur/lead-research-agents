@@ -16,7 +16,7 @@ uv run streamlit run app.py
 - **Progress:** for each company the app shows which pages it reads and what each agent decided.
 - **Result:** counts, a table sorted by result, priority and fit score, CSV download.
 - **Detail:** every ICP rule with its status (met, not met, unknown) and why, the quotes from the website, the pages read and the full agent log.
-- **ICP in the sidebar:** the rules can be edited in the app; the agents use the edited text for the next run.
+- **ICP in the sidebar:** the rules can be edited in the app and apply to the next run. The country list and the headcount limits are read from the same text and shown below it; if they cannot be read, the app says so and does not start.
 
 ![Detail of a company whose website does not say how many people work there](docs/app_detail.png)
 
@@ -24,7 +24,7 @@ On the 8 demo websites the app returns what the answer key expects: 3 qualified,
 
 ### Reading websites
 
-[`scraper.py`](scraper.py) opens the start page and up to 4 pages on the same domain whose link looks like "o nás", "kontakt", "kariéra", "novinky" or their English versions. It checks `robots.txt` before every page, waits 1 second between pages and keeps at most 4,000 characters of text per page. Each page is passed to the Researcher with its address, so a quote can be traced back to the page.
+[`scraper.py`](scraper.py) opens the start page and up to 4 pages on the same domain whose link looks like "o nás", "kontakt", "kariéra", "novinky" or their English versions, one page of each kind first. It checks `robots.txt` before every page, waits 1 second between pages and keeps at most 4,000 characters of text per page. Each page is passed to the Researcher with its address, so a quote can be traced back to the page.
 
 Real websites rarely state everything the ICP asks about. The agents therefore mark a rule as **unknown** instead of guessing, and a company with nothing failed but something unknown goes to "to check". Two rules in the ICP came out of testing the app: an exclusion counts only when the website states it (no company writes "we are not in liquidation"), and only rules 1 to 4 can be unknown.
 
@@ -33,16 +33,18 @@ Real websites rarely state everything the ICP asks about. The agents therefore m
 ```mermaid
 flowchart LR
     S([start]) --> R[Researcher<br>facts + quotes]
-    R --> A[Analyst<br>applies the ICP]
-    A --> V{Reviewer}
+    R --> A[Analyst<br>rates the rules]
+    A --> C[Code<br>limits + decision]
+    C --> V{Reviewer}
     V -.approve.-> E([end])
     V -.facts wrong.-> R
-    V -.decision wrong.-> A
+    V -.rating wrong.-> A
 ```
 
 - **Researcher** reads the company profile and extracts the facts: country of the headquarters, total number of employees, whether the company buys metal parts, an active exclusive supplier contract, liquidation, whether it is a competitor, signs of growth. Every fact comes with a verbatim quote.
-- **Analyst** gets only the facts and the ICP, rates every rule as met, not met or unknown, then decides: qualified, to check or not, and the priority. The fit score in the app is the share of rules met.
-- **Reviewer** checks facts and decision against the original profile. It approves, or hands the work back to the Researcher (facts do not match the text) or to the Analyst (decision does not follow the ICP), with a note. At most 2 review rounds.
+- **Analyst** gets only the facts and the ICP and rates the rules that need judgement (industry, need for metal parts, exclusions) as met, not met or unknown, plus the priority.
+- **Code** ([`rules.py`](rules.py)) adds up the headcount, compares headcount and country with the limits, and derives the decision from the rule statuses, so the decision can never contradict them. An exclusion the website does not mention counts as met. The fit score is the share of rules met.
+- **Reviewer** checks facts and decision against the original profile. It approves, or hands the work back to the Researcher (facts do not match the text) or to the Analyst (a rating does not follow the ICP), with a note. At most 2 review rounds; a result that is still not approved is marked in the app. Quotes are checked by code: one that is not on the website word for word is pointed out.
 
 Each agent is one Claude call with structured output, validated against a Pydantic model, so the graph state always holds typed data. The state uses LangGraph reducers to add up tokens and append to the log; the Reviewer's handoff is `Command(goto=...)`.
 
@@ -55,29 +57,50 @@ Two sets of 24 fictional companies, each a short "About us" profile in Slovak, w
 
 ## Results
 
-Claude Haiku 5.5, effort `low`. The baseline is one agent that reads the profile and the ICP and decides in a single call.
+Claude Haiku 5.5, effort `low`, 4 companies at a time. The baseline is one agent that reads the profile and the ICP and decides in a single call. Facts and rules are counted one by one, 7 of each per company.
 
-| Test set | Approach | Qualified yes/no | Priority | Time | Tokens in / out |
-|---|---|---|---|---|---|
-| Easy | 3 agents | 24 / 24 | 12 / 12 | 134 s | 112,934 / 15,483 |
-| Hard, run 1 | 1 agent | 21 / 24 | 10 / 10 | 36 s | 35,033 / 3,367 |
-| Hard, run 2 | 1 agent | 23 / 24 | 11 / 11 | 40 s | 35,033 / 3,698 |
-| Hard, run 1 | 3 agents | 24 / 24 | 12 / 12 | 154 s | 114,895 / 20,559 |
-| Hard, run 2 | 3 agents | 24 / 24 | 12 / 12 | 162 s | 114,953 / 21,503 |
-| Hard, run 3 | 3 agents, per-rule ratings | 24 / 24 | 12 / 12 | 223 s | 168,025 / 37,675 |
-
-Run 3 is the version used by the app: the Analyst rates every rule separately, which costs about 45 % more tokens.
+| Test set | Approach | Qualified yes/no | Priority | Facts | Rules | Tokens in / out |
+|---|---|---|---|---|---|---|
+| Hard, run 1 | 1 agent | 22 / 24 | 11 / 11 | | | 39,185 / 4,752 |
+| Hard, run 2 | 1 agent | 23 / 24 | 11 / 11 | | | 39,185 / 4,718 |
+| Hard, run 1 | 3 agents | 24 / 24 | 12 / 12 | 168 / 168 | 168 / 168 | 173,216 / 36,389 |
+| Hard, run 2 | 3 agents | 24 / 24 | 12 / 12 | 168 / 168 | 168 / 168 | 173,483 / 35,781 |
+| Hard, run 3 | 3 agents | 24 / 24 | 12 / 12 | 168 / 168 | 168 / 168 | 189,757 / 41,699 |
+| Hard, run 4 | 3 agents | 24 / 24 | 12 / 12 | 168 / 168 | 168 / 168 | 173,274 / 35,836 |
+| Easy, run 1 | 3 agents | 24 / 24 | 12 / 12 | 168 / 168 | 168 / 168 | 185,998 / 36,989 |
+| Easy, run 2 | 3 agents | 24 / 24 | 12 / 12 | 168 / 168 | 168 / 168 | 183,614 / 36,732 |
 
 Priority is counted only for companies that both the model and the answer key call qualified.
 
-The single agent failed where a fact had to be worked out first. It qualified a company with 298 employees at headquarters and 227 in branches (525 in total, over the limit), and it rejected a company based in Žilina because it also has an office in Hungary, while its own reason said the headquarters is what counts. With three agents the Researcher writes the total and the headquarters country into the facts before anyone decides, and these mistakes did not occur. The price is about 3.3x more input tokens and 4x the time; for 24 companies that is roughly 2 US cents.
+The single agent qualified a company with 298 employees at headquarters and 227 in branches (525 in total, over the limit). In both runs it also rejected a suitable company from Žilina; in the saved run its own reasons say that the rules were met. Three agents use about 4.5x more input tokens; 24 companies cost roughly 4 US cents.
+
+The test companies are short, fictional texts written for this project, and the agents were improved on the same set. The numbers show that the known mistakes are gone, not how accurate the app is on real websites.
+
+### Right decision, wrong details
+
+An earlier version already decided 24 / 24, and only that was measured. Counting every fact and rule over three runs showed what the total was hiding: 7 of 504 facts and 3 of 504 rule statuses were wrong. The country was "not stated" although the text said "Linz (Rakúsko)", and 525 employees were rated as within the limit of 500. A salesperson would see these in the detail of the company.
+
+- The Researcher first copies the sentence about the headquarters, then names the country. It lists headcounts without adding them up.
+- Sums, limits and the decision moved from the model to code.
+- The facts now separate "the website denies it" from "the website does not mention it". Before, the Analyst wrote that a company "states it has no exclusive contract" when the website said nothing.
 
 ### What the Reviewer did
 
-In the final runs the Reviewer approved everything in the first round, so the accuracy gain comes from splitting extraction from the decision, not from the review loop. Two things it showed during development:
+It sent back 2 of 96 companies in the four hard runs and 4 of 48 in the easy ones. Both hard cases were real mistakes: the Researcher had missed that the company sells the same parts, and without the review a competitor would have been qualified.
+
+Two lessons from development:
 
 - **Decision before reasoning gives false alarms.** In the first version the structured output had `decision` before `note`. The Reviewer sent 2 correct leads back and wrote in its own note that the decision was right. Putting `note` first, so the model writes the check before it decides, removed this.
 - **It found an ambiguous test case.** It raised the priority of two companies whose profile said "since then we choose suppliers in a tender", reading it as "looking for a new supplier", which the ICP rewards. That reading is defensible, so the sentence in the test data was made unambiguous instead of tuning the agents to the answer key.
+
+### Trial on real websites
+
+The app was tried on 8 public company websites. There is no answer key for them, so this is not an accuracy measurement, and the companies and results are not published. It showed problems the fictional websites could not:
+
+- The scraper took the first matching links, so several similar pages pushed out the contact page. It now reads one page of each kind first. For one company this found the headquarters and the headcount, both unknown before.
+- Links were dropped when a website redirected to its `www` address. Found while preparing the trial and fixed.
+- The Analyst called one company a competitor although the facts did not say so. Silence about an exclusion is now handled by code.
+- Only 3 of the 8 websites stated the headcount on the pages read. Most suitable companies will therefore end up in "to check".
 
 ## Running it
 
@@ -85,6 +108,7 @@ In the final runs the Reviewer approved everything in the first round, so the ac
 uv sync
 uv run playwright install chromium
 cp .env.example .env               # Anthropic API key
+uv run pytest                      # 30 tests, no API calls
 uv run streamlit run app.py        # web app
 uv run scraper.py <url>            # just read one website
 uv run generate_companies.py       # easy set
@@ -109,4 +133,4 @@ Python 3.13, uv, LangGraph, Anthropic API (Claude Haiku 5.5, structured outputs)
 
 - Read only public pages, respect `robots.txt` and the site's terms, and keep the request rate low (the scraper does the first and the last by default).
 - Treat the result as a suggestion for a salesperson, not a decision: the quotes are there so it can be checked in a minute.
-- Headcount is often missing on websites; a company register would be a better source for it than the website.
+- Headcount is often missing on websites (see the trial above); a company register would be a better source for it than the website.
