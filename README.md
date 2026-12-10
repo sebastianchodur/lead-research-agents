@@ -6,6 +6,26 @@ Paste a list of websites. The app opens each site with Playwright, finds the "ab
 
 ![The app after evaluating 8 demo websites](docs/app.png)
 
+## How it works
+
+```mermaid
+flowchart LR
+    S([start]) --> R[Researcher<br>facts + quotes]
+    R --> A[Analyst<br>rates the rules]
+    A --> C[Code<br>limits + decision]
+    C --> V{Reviewer}
+    V -.approve.-> E([end])
+    V -.facts wrong.-> R
+    V -.rating wrong.-> A
+```
+
+- **Researcher** reads the company profile and extracts the facts: country of the headquarters, total number of employees, whether the company buys metal parts, an active exclusive supplier contract, liquidation, whether it is a competitor, signs of growth. Every fact comes with a verbatim quote.
+- **Analyst** gets only the facts and the ICP and rates the rules that need judgement (industry, need for metal parts, exclusions) as met, not met or unknown, plus the priority.
+- **Code** ([`rules.py`](rules.py)) adds up the headcount, compares headcount and country with the limits, and derives the decision from the rule statuses, so the decision can never contradict them. An exclusion the website does not mention counts as met. The fit score is the share of rules met.
+- **Reviewer** checks facts and decision against the original profile. It approves, or hands the work back to the Researcher (facts do not match the text) or to the Analyst (a rating does not follow the ICP), with a note. At most 2 review rounds; a result that is still not approved is marked in the app. Quotes are checked by code: one that is not on the website word for word is pointed out.
+
+Each agent is one Claude call with structured output, validated against a Pydantic model, so the graph state always holds typed data. The state uses LangGraph reducers to add up tokens and append to the log; the Reviewer's handoff is `Command(goto=...)`.
+
 ## Web app
 
 ```bash
@@ -27,26 +47,6 @@ On the 8 demo websites the app returns what the answer key expects: 3 qualified,
 [`scraper.py`](scraper.py) opens the start page and up to 4 pages on the same domain whose link looks like "o nás", "kontakt", "kariéra", "novinky" or their English versions, one page of each kind first. It checks `robots.txt` before every page, waits 1 second between pages and keeps at most 4,000 characters of text per page. Each page is passed to the Researcher with its address, so a quote can be traced back to the page.
 
 Real websites rarely state everything the ICP asks about. The agents therefore mark a rule as **unknown** instead of guessing, and a company with nothing failed but something unknown goes to "to check". Two rules in the ICP came out of testing the app: an exclusion counts only when the website states it (no company writes "we are not in liquidation"), and only rules 1 to 4 can be unknown.
-
-## How it works
-
-```mermaid
-flowchart LR
-    S([start]) --> R[Researcher<br>facts + quotes]
-    R --> A[Analyst<br>rates the rules]
-    A --> C[Code<br>limits + decision]
-    C --> V{Reviewer}
-    V -.approve.-> E([end])
-    V -.facts wrong.-> R
-    V -.rating wrong.-> A
-```
-
-- **Researcher** reads the company profile and extracts the facts: country of the headquarters, total number of employees, whether the company buys metal parts, an active exclusive supplier contract, liquidation, whether it is a competitor, signs of growth. Every fact comes with a verbatim quote.
-- **Analyst** gets only the facts and the ICP and rates the rules that need judgement (industry, need for metal parts, exclusions) as met, not met or unknown, plus the priority.
-- **Code** ([`rules.py`](rules.py)) adds up the headcount, compares headcount and country with the limits, and derives the decision from the rule statuses, so the decision can never contradict them. An exclusion the website does not mention counts as met. The fit score is the share of rules met.
-- **Reviewer** checks facts and decision against the original profile. It approves, or hands the work back to the Researcher (facts do not match the text) or to the Analyst (a rating does not follow the ICP), with a note. At most 2 review rounds; a result that is still not approved is marked in the app. Quotes are checked by code: one that is not on the website word for word is pointed out.
-
-Each agent is one Claude call with structured output, validated against a Pydantic model, so the graph state always holds typed data. The state uses LangGraph reducers to add up tokens and append to the log; the Reviewer's handoff is `Command(goto=...)`.
 
 ## Test data
 
@@ -103,6 +103,12 @@ The app was tried on 8 public company websites. There is no answer key for them,
 - The Analyst called one company a competitor although the facts did not say so. Silence about an exclusion is now handled by code.
 - Only 3 of the 8 websites stated the headcount on the pages read. Most suitable companies will therefore end up in "to check".
 
+## Before using it on real companies
+
+- Read only public pages, respect `robots.txt` and the site's terms, and keep the request rate low (the scraper does the first and the last by default).
+- Treat the result as a suggestion for a salesperson, not a decision: the quotes are there so it can be checked in a minute.
+- Headcount is often missing on websites (see the trial above); a company register would be a better source for it than the website.
+
 ## Running it
 
 ```bash
@@ -122,7 +128,26 @@ uv run run.py --hard --single      # hard set, 1 agent (baseline)
 
 `run.py` writes the full results (verdict, reasons, quotes, agent log) to `results/*.json` and the lead list to `results/qualified_leads_*.md` via [`report.py`](report.py).
 
-## LangGraph basics
+## Project structure
+
+```
+app.py                  Streamlit web app
+scraper.py              reads company websites
+agents.py               LangGraph graph: Researcher, Analyst, Reviewer
+rules.py                limits, decision and quote check in code
+icp.md                  ideal customer profile
+run.py                  runs a test set and compares it with the answers
+report.py               lead list in Markdown
+generate_companies.py   easy test set
+generate_hard.py        hard test set
+make_demo_sites.py      demo websites from the hard set
+demo_sites/             8 websites of fictional companies
+data/, results/         test sets and saved results
+tests/                  30 tests without API calls
+learning/               LangGraph basics
+```
+
+## Learning experiments
 
 [`learning/learn_langgraph.py`](learning/learn_langgraph.py) shows the mechanics without an LLM, on an order-approval example: state, nodes, a reducer, a conditional edge with a loop limit and a handoff with `Command`. It also prints the graph as a Mermaid diagram.
 
@@ -130,8 +155,11 @@ uv run run.py --hard --single      # hard set, 1 agent (baseline)
 
 Python 3.13, uv, LangGraph, Anthropic API (Claude Haiku 5.5, structured outputs), Pydantic, Playwright, Streamlit, pandas, Faker.
 
-## Before using it on real companies
+## Related projects
 
-- Read only public pages, respect `robots.txt` and the site's terms, and keep the request rate low (the scraper does the first and the last by default).
-- Treat the result as a suggestion for a salesperson, not a decision: the quotes are there so it can be checked in a minute.
-- Headcount is often missing on websites (see the trial above); a company register would be a better source for it than the website.
+Part of a series of automation projects for a manufacturing company, all with fictional data or test websites:
+
+- [invoice-data-pipeline](https://github.com/sebastianchodur/invoice-data-pipeline): reads PDF invoices with an LLM, validates them and loads them into PostgreSQL with a dashboard
+- [policy-rag-assistant](https://github.com/sebastianchodur/policy-rag-assistant): answers questions about internal policies with citations (RAG)
+- [price-monitor-agent](https://github.com/sebastianchodur/price-monitor-agent): a browser agent that checks prices in online shops every day
+- [offer-generator](https://github.com/sebastianchodur/offer-generator): turns a customer's request into a priced offer that a salesperson approves
